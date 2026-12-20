@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Every number Recomp works out: the formula, the data it uses, the published source and its limits.">
-<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:aef83918605507866d6de95ae3db75a185d94b2df6f47da21d152bb5164a21a0">
+<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:ecb4dbf9680df7289c7a1be3f1169a97066a8fc49db5f5bd7a1a914247b90778">
 <title>Recomp: methods and sources</title>
 <style>:root{color-scheme:light dark;--fg:#1c1c1e;--muted:#6c6c70;--bg:#fff;--card:#f2f2f7;--line:#d1d1d6;--accent:#1f8a5b}
 @media (prefers-color-scheme:dark){:root{--fg:#f2f2f7;--muted:#a1a1a6;--bg:#000;--card:#1c1c1e;--line:#38383a;--accent:#3ccf8e}}
@@ -975,6 +975,8 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li><strong>Context, not inputs:</strong> protein per kg of body weight on logged days is shown beside the estimate (lean gains from training levelled off above about 1.62 g/kg a day in <a class="cite" href="#ref-118">Morton et al. 2018</a>), but it doesn't move the numbers: no study gives a per-week figure for how much protein shifts the split.
 </li>
 <li><strong>History and Premium:</strong> each week ending today, 7 days earlier and so on (26 weeks). Neighbouring weeks share a week of weigh-ins and food, so the chart is smoother than independent weeks would be. Free shows the current week (the 7 days ending today, <code>FeatureGate.freeHistoryDays</code>); earlier weeks are Premium (<code>FeatureGate.fullHistory</code>).
+</li>
+<li><strong>On Today's This week's recomp</strong> the score's line names its sources (weigh-ins, food, body readings) and sits under the body line's weight trend, which is the change in the smoothed trend weight over the last month, the same measure as Progress › Weight trend (<code>RecompPillars.weightTrendPerWeek</code>). When the pooled weight change (fat + lean) and the 14-day weigh-in trend have likely ranges that don't overlap (usually a food log pulling against the scale), the line says so in words (<code>Week.disagreesWithWeighIns</code>).
 </li>
 <li><strong>Widgets and watch</strong> get only the current week's best estimates and SDs in the snapshot (<code>Snapshot.recompWeek</code>, not part of the synced data).
 </li>
