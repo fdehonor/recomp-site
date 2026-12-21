@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Every number Recomp works out: the formula, the data it uses, the published source and its limits.">
-<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:ecb4dbf9680df7289c7a1be3f1169a97066a8fc49db5f5bd7a1a914247b90778">
+<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:0f056ce58af7bb0063e1bf0ef3859c316ea64fc6eae1a1cfe6b94f6957856fea">
 <title>Recomp: methods and sources</title>
 <style>:root{color-scheme:light dark;--fg:#1c1c1e;--muted:#6c6c70;--bg:#fff;--card:#f2f2f7;--line:#d1d1d6;--accent:#1f8a5b}
 @media (prefers-color-scheme:dark){:root{--fg:#f2f2f7;--muted:#a1a1a6;--bg:#000;--card:#1c1c1e;--line:#38383a;--accent:#3ccf8e}}
@@ -51,6 +51,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li class="l2"><a href="#2-energy-in-a-pound-of-weight-change">2. Energy in a pound of weight change</a></li>
 <li class="l2"><a href="#3-weekly-check-in">3. Weekly check-in</a></li>
 <li class="l3"><a href="#goal-phases-goals-goal">Goal phases</a></li>
+<li class="l3"><a href="#physique-goal-its-plan-and-timeline-physiqueplan-swift-physi">Physique goal, its plan and timeline</a></li>
 <li class="l3"><a href="#health-screening-screening-limits">Health screening</a></li>
 <li class="l3"><a href="#rollover-calories-targetflex-opt-in-off-daily-or-weekly">Rollover calories (opt-in: off, daily or weekly)</a></li>
 <li class="l3"><a href="#calories-burned-are-never-added-back-fixed-rule">Calories burned are never added back (fixed rule)</a></li>
@@ -87,6 +88,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li class="l2"><a href="#activities-activity-swift-activityload-swift-activitygait-sw">Activities</a></li>
 <li class="l3"><a href="#gps-accuracy-activitygps-swift">GPS accuracy</a></li>
 <li class="l3"><a href="#stride-and-walking-measures-activitygait-swift">Stride and walking measures</a></li>
+<li class="l3"><a href="#timer-sessions-sauna-and-cold-water-activitycatalog-swift-ac">Timer sessions, sauna and cold water</a></li>
 <li class="l2"><a href="#running-and-endurance-endurancelibrary-swift-enduranceplan-s">Running and endurance</a></li>
 <li class="l3"><a href="#running-a-session-in-recomp-and-logging-it-endurancerun-swif">Running a session in Recomp and logging it</a></li>
 <li class="l2"><a href="#exercise-demonstrations-exercisedemo-swift-exercisedemodata-">Exercise demonstrations</a></li>
@@ -122,7 +124,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Unknown weight:</strong> steps are not costed. There is no assumed body weight.
 </li>
-<li>**Workouts you describe or enter yourself (<code>WorkoutEstimate</code>):<span class="formula">** (MET − 1) × kg × hours at your trend weight</span>, with METs by type and effort from the Compendium of Physical Activities (Ainsworth et al., Med Sci Sports Exerc 2011; 2024 update, Herrmann et al., J Sport Health Sci 2024). Shown as an estimate.
+<li><strong>Workouts you describe or enter yourself (<code>WorkoutEstimate</code>):</strong> <span class="formula">(MET − 1) × kg × hours at your trend weight</span>, with METs by type and effort from the Compendium of Physical Activities (Ainsworth et al., Med Sci Sports Exerc 2011; 2024 update, Herrmann et al., J Sport Health Sci 2024). Shown as an estimate.
 </li>
 </ul>
 <h3 id="digestion-thermic-effect-of-food">Digestion (thermic effect of food)</h3>
@@ -174,11 +176,11 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Floors:</strong> 1,200 kcal, resting − 200, and 30 kcal per kg of estimated lean mass (Loucks &amp; Thuma 2003), as in the check-in.
 </li>
-<li><strong>Protein:</strong> the lower of 1.6 g per kg of body weight (<a class="cite" href="#ref-118">Morton et al. 2018</a>) and 2.3 g per kg of estimated lean mass (<a class="cite" href="#ref-71">Helms et al. 2014</a>); <a class="cite" href="#ref-81">KDOQI 2020</a> for kidney disease; none on dialysis.
+<li><strong>Protein:</strong> the lower of 1.6 g per kg of body weight (<a class="cite" href="#ref-123">Morton et al. 2018</a>) and 2.3 g per kg of estimated lean mass (<a class="cite" href="#ref-73">Helms et al. 2014</a>); <a class="cite" href="#ref-84">KDOQI 2020</a> for kidney disease; none on dialysis.
 </li>
 <li><strong>Fat:</strong> 30% of calories, inside the National Academies' 20–35% range. <strong>Carbs:</strong> the rest, at 4 kcal/g.
 </li>
-<li><strong>Expected rate:</strong> the goal's planned weekly change; when a floor holds the target up, <span class="formula">(average target − maintenance) × 7 ÷ energy per lb instead</span>, so the slower rate shows. Shown with its share of body weight and the paces' sources (Helms, Aragon &amp; Fitschen 2014; <a class="cite" href="#ref-86">Iraki et al. 2019</a>); hidden where the health answers hide pace numbers. Weeks to a goal weight are linear at today's weight.
+<li><strong>Expected rate:</strong> the goal's planned weekly change; when a floor holds the target up, <span class="formula">(average target − maintenance) × 7 ÷ energy per lb instead</span>, so the slower rate shows. Shown with its share of body weight and the paces' sources (Helms, Aragon &amp; Fitschen 2014; <a class="cite" href="#ref-89">Iraki et al. 2019</a>); hidden where the health answers hide pace numbers. Weeks to a goal weight are linear at today's weight.
 </li>
 <li><strong>Burned calories:</strong> the plan carries the "never eat back" note (below, section 3), with its sources and the three exceptions; also in Settings › Goal and targets › Burned calories.
 </li>
@@ -195,7 +197,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Where it's used:</strong> pace, goal dates, check-in targets, the story's weekly rate, and calibration from weigh-ins.
 </li>
-<li><strong>The 3,500 kcal per lb of fat <em>tissue</em> figure</strong> (<a class="cite" href="#ref-197">Wishnofsky 1958</a>) appears only in educational text about fat itself.
+<li><strong>The 3,500 kcal per lb of fat <em>tissue</em> figure</strong> (<a class="cite" href="#ref-211">Wishnofsky 1958</a>) appears only in educational text about fat itself.
 </li>
 </ul>
 <h2 id="3-weekly-check-in">3. Weekly check-in</h2>
@@ -261,9 +263,37 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </ul>
 <p>Body fat for these comes from the between-scan estimate, else the last scan, else Deurenberg from BMI (labelled as estimated).</p>
 <p>Goal targets can be typed exactly or stepped: weight by 5 lb (2.5 kg), body fat by 1 point, length by 1 week.</p>
+<h3 id="physique-goal-its-plan-and-timeline-physiqueplan-swift-physi">Physique goal, its plan and timeline (<code>PhysiquePlan.swift</code>, <code>PhysiquePlanViews.swift</code>)</h3>
+<p>You can pick a direction: lean, athletic, muscular or strong. It is a direction, not a promise of a look: how a body looks depends on genetics, where fat is stored and much else no app measures, and every timeline is an estimate shown as a range. Recomp turns the direction into a plan with the engines it already has:</p>
+<ul>
+<li><strong>Phase:</strong> lean loses fat until body fat reaches your long-term aim, then maintains (Helms, Aragon &amp; Fitschen, JISSN 2014;11:20); athletic and strong recomp (Barakat et al., Strength Cond J 2020;42(5):7–21); muscular builds in a small surplus (Iraki et al., Sports 2019;7:154), losing fat first when more than 4 points above the aim (the same ceiling the phase suggestions use). Starting the suggested phase is your choice; it changes the goal and pace at once, and calories and macros follow from the goal phases above at your next weekly check-in, which keeps recalibrating them. There is no second calorie adjuster, and burned calories are never added back.
+</li>
+<li><strong>Training split:</strong> the muscle-growth planner's split for the days a week you train (2–6; 3 when not answered), so every muscle is trained at least twice a week (Schoenfeld, Ogborn and Krieger, Sports Med 2016;46:1689–97). Volume level from training experience: beginner under 6 months, standard to 2 years, advanced after. Lean steps down one level, since a third of the training volume kept muscle for 32 weeks in young adults (Bickel, Cross &amp; Bamman, Med Sci Sports Exerc 2011;43:1177–87). Strong puts each day's first barbell lift at 3–6 reps with 3 minutes' rest: heavier loads built more strength for similar growth (Schoenfeld et al., J Strength Cond Res 2017;31:3508–23). The level steps and the rep range are coaching choices.
+</li>
+<li><strong>Weekly sets:</strong> each guided muscle's target is the plan's fractional sets held inside 10–20 hard sets (Schoenfeld, Ogborn and Krieger, J Sports Sci 2017;35:1073–82; <a class="cite" href="#ref-8">Baz-Valle 2022</a>; <a class="cite" href="#ref-147">Pelland 2026</a>).
+</li>
+<li><strong>Timeline:</strong> weeks to the phase's end weight or body fat (lean mass held), always as a range:
+<ul>
+<li>Loss at 0.5–1% of body weight a week (Helms, Aragon &amp; Fitschen 2014), at today's weight, rounded to the nearest week (7.3 lb at 0.5–1% of 177 lb is about 4–8 weeks). The fast end is never over 1%, your safe ceiling, a health-screening cap or 2.5 lb a week; with no deficit allowed there is no loss timeline.
+</li>
+<li>Gain at 0.25–0.5% of body weight a week (<a class="cite" href="#ref-89">Iraki et al. 2019</a>).
+</li>
+<li>Muscle a month by training age, from two practitioner models as commonly summarised. They are coaches' rules of thumb, not trial results, and are labelled so. Alan Aragon's model: about 1–1.5% of body weight a month for beginners, 0.5–1% for intermediates, 0.25–0.5% for advanced lifters. Lyle McDonald's model (men): about 20–25 lb in the first year of proper training, 10–12 lb in the second, 5–6 lb in the third, 2–3 lb a year after; women about half. The range shown spans both models for your experience (unknown reads as some experience, said on screen). It is shown only for build and recomp phases; in a recomp at maintenance expect the low end (<a class="cite" href="#ref-6">Barakat et al. 2020</a>). A fat-loss phase shows keeping muscle instead of a gain figure: in an energy deficit lean mass gains shrink, and past about 500 kcal a day they don't happen on average (Murphy &amp; Koehler, Scand J Med Sci Sports 2022;32:125–37).
+</li>
+<li>Hidden with an eating-disorder history, like every pace number.
+</li>
+</ul>
+</li>
+<li><strong>Goal card on Today</strong> (inside "This week's recomp"): the share of the way from the start to the goal weight, or to the goal body fat (labelled estimated when it comes from BMI), or through a phase's weeks. A goal set in onboarding without a start weight starts from the first trend weight. The pace is the same number as Progress › Weight trend: the smoothed trend weight's change over the last month, per week. Bands (coaching choices): within the larger of 0.25 lb a week or a quarter of the plan is on plan, since a month's trend still carries water and food weight; beyond that, further in the plan's direction is ahead and less far is behind; the other way by more than the band is the other way from plan. Losing faster than 1% a week or 2.5 lb, or gaining faster than 0.5% a week, is past the safe range. The change this month is the same trend's change over that month.
+</li>
+<li><strong>Weekly sets adapt</strong> from last calendar week's logged hard sets (the same reader, <code>MuscleMap.loggedSets</code>, as Today's Training row, which shows this week's; the plan's Done column is that same count) against each target: 90% or more adds 2 sets (up to 20), 60–90% holds, under 60% eases to what was done plus 2 (never under 10). Adding sets through a block grew muscle as well or better in some groups (<a class="cite" href="#ref-39">Enes 2024, 2025</a>). When a deload is due (readiness, stalled lifts) the week takes half the sets (Bell et al., Sports Med Open 2023;9:87). The 90%, 60% and 2-set steps are coaching choices.
+</li>
+<li><strong>Missed sessions slide:</strong> a planned session from the last 3 days with no training logged that day moves to the first free day in the next 7 (no session planned, nothing logged), keeping its time, with a "moved from" note. If you trained on a free day in between, it counts as moved there. Older misses stay in the past. These are coaching choices. A planned session makes its day a training day for the targets, as before; moving it moves that, and burned calories still never raise the allowance.
+</li>
+</ul>
 <h3 id="health-screening-screening-limits">Health screening (<code>Screening.limits</code>)</h3>
 <p>Optional questions (onboarding and Settings → Health questions) adjust the check-in, the protein range and the assistant's change bounds. "Prefer not to say" applies no limit but suggests checking targets with a clinician. Where no guideline gives a number, the app takes the conservative path and sets none.</p>
-<div class="table"><table><thead><tr><th scope="col">Answer</th><th scope="col">What changes</th><th scope="col">Source</th></tr></thead><tbody><tr><td>Pregnant</td><td>No deficit: calories never below burn.</td><td>IOM, <em>Weight Gain During Pregnancy: Reexamining the Guidelines</em> (2009); ACOG Committee Opinion 548</td></tr><tr><td>Breastfeeding</td><td>Loss at most 1 lb (0.45 kg) a week; at least 1,800 kcal a day.</td><td>Academy of Nutrition and Dietetics, "Losing weight while breastfeeding" (<a href="https://eatright.org">eatright.org</a>); Lovelady et al., N Engl J Med 2000;342:449–53 (about 0.5 kg/week with no effect on infant growth)</td></tr><tr><td>Eating-disorder history</td><td>No deficit; deficit numbers, pace goals and streaks hidden; a note to involve their care team. No guideline sets a safe deficit here, so this is the conservative choice.</td><td>NICE NG69 (2017, updated 2020)</td></tr><tr><td>Kidney disease, not on dialysis</td><td>Protein 0.55–0.8 g/kg body weight instead of the Helms/Morton ranges.</td><td>KDOQI nutrition guideline 2020 update (Ikizler et al., Am J Kidney Dis 2020;76(3 Suppl 1):S1–S107): 0.55–0.6 g/kg without diabetes, 0.6–0.8 with diabetes, supervised</td></tr><tr><td>On dialysis</td><td>No protein range suggested; the assistant can't change protein. KDOQI gives 1.0–1.2 g/kg for stable patients, but the care team sets it.</td><td><a class="cite" href="#ref-81">KDOQI 2020</a></td></tr><tr><td>Insulin or sulfonylurea</td><td>Hypoglycaemia note; calorie cuts (check-in or assistant) need a "checked with my clinician" confirmation.</td><td>ADA Standards of Care in Diabetes 2025, Section 6 (Glycemic Goals and Hypoglycemia)</td></tr><tr><td>GLP-1 medicine</td><td>A note to hit the protein target and strength-train on 2+ days a week. About a quarter of the weight lost was lean mass in SURMOUNT-1's DXA substudy, a similar share to placebo.</td><td>Jastreboff et al., N Engl J Med 2022;387:205–16; Wilding et al., N Engl J Med 2021;384:989–1002; GLP-1 nutrition advisory (ACLM, ASN, OMA, TOS), Obesity 2025;33:1475–1503; <a class="cite" href="#ref-20">WHO 2020</a> physical activity guidelines</td></tr><tr><td>Under 18 (or age under 18)</td><td>No deficit.</td><td>AAP clinical report, Golden et al., Pediatrics 2016;138(3):e20161649</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Answer</th><th scope="col">What changes</th><th scope="col">Source</th></tr></thead><tbody><tr><td>Pregnant</td><td>No deficit: calories never below burn.</td><td>IOM, <em>Weight Gain During Pregnancy: Reexamining the Guidelines</em> (2009); ACOG Committee Opinion 548</td></tr><tr><td>Breastfeeding</td><td>Loss at most 1 lb (0.45 kg) a week; at least 1,800 kcal a day.</td><td>Academy of Nutrition and Dietetics, "Losing weight while breastfeeding" (<a href="https://eatright.org">eatright.org</a>); Lovelady et al., N Engl J Med 2000;342:449–53 (about 0.5 kg/week with no effect on infant growth)</td></tr><tr><td>Eating-disorder history</td><td>No deficit; deficit numbers, pace goals and streaks hidden; a note to involve their care team. No guideline sets a safe deficit here, so this is the conservative choice.</td><td>NICE NG69 (2017, updated 2020)</td></tr><tr><td>Kidney disease, not on dialysis</td><td>Protein 0.55–0.8 g/kg body weight instead of the Helms/Morton ranges.</td><td>KDOQI nutrition guideline 2020 update (Ikizler et al., Am J Kidney Dis 2020;76(3 Suppl 1):S1–S107): 0.55–0.6 g/kg without diabetes, 0.6–0.8 with diabetes, supervised</td></tr><tr><td>On dialysis</td><td>No protein range suggested; the assistant can't change protein. KDOQI gives 1.0–1.2 g/kg for stable patients, but the care team sets it.</td><td><a class="cite" href="#ref-84">KDOQI 2020</a></td></tr><tr><td>Insulin or sulfonylurea</td><td>Hypoglycaemia note; calorie cuts (check-in or assistant) need a "checked with my clinician" confirmation.</td><td>ADA Standards of Care in Diabetes 2025, Section 6 (Glycemic Goals and Hypoglycemia)</td></tr><tr><td>GLP-1 medicine</td><td>A note to hit the protein target and strength-train on 2+ days a week. About a quarter of the weight lost was lean mass in SURMOUNT-1's DXA substudy, a similar share to placebo.</td><td>Jastreboff et al., N Engl J Med 2022;387:205–16; Wilding et al., N Engl J Med 2021;384:989–1002; GLP-1 nutrition advisory (ACLM, ASN, OMA, TOS), Obesity 2025;33:1475–1503; <a class="cite" href="#ref-21">WHO 2020</a> physical activity guidelines</td></tr><tr><td>Under 18 (or age under 18)</td><td>No deficit.</td><td>AAP clinical report, Golden et al., Pediatrics 2016;138(3):e20161649</td></tr></tbody></table></div>
 <h3 id="rollover-calories-targetflex-opt-in-off-daily-or-weekly">Rollover calories (<code>TargetFlex</code>, opt-in: off, daily or weekly)</h3>
 <p>Off by default; only you can switch it on, in Settings › Goal and targets › Calorie rollover. One mode at a time: switching records the day (<code>Targets.rolloverSince</code>, syncFormat 20) and earlier days never carry, so the modes can't stack. An older <code>rollover = true</code> reads as Daily.</p>
 <ul>
@@ -368,12 +398,12 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Max heart rate:</strong> 208 − 0.7 × age (Tanaka et al., J Am Coll Cardiol 2001).
 </li>
-<li>**BMI (<code>BMI.swift</code>):<span class="formula">** kg ÷ m² from your height and trend weight</span>, with the WHO adult categories (Technical Report Series 894, 2000). Not shown under 18, in pregnancy or with an eating-disorder history. Its limits are stated with it: it can't tell muscle from fat (Rothman, Int J Obes 2008;32:S56–S59), and BMI ≥ 30 missed about half of people with excess body fat (Romero-Corral et al., Int J Obes 2008;32:959–66). With a scan, the card points to measured body fat instead.
+<li><strong>BMI (<code>BMI.swift</code>):</strong> <span class="formula">kg ÷ m² from your height and trend weight</span>, with the WHO adult categories (Technical Report Series 894, 2000). Not shown under 18, in pregnancy or with an eating-disorder history. Its limits are stated with it: it can't tell muscle from fat (Rothman, Int J Obes 2008;32:S56–S59), and BMI ≥ 30 missed about half of people with excess body fat (Romero-Corral et al., Int J Obes 2008;32:959–66). With a scan, the card points to measured body fat instead.
 </li>
 </ul>
 <h3 id="dexa-dexa-swift-dexareport-swift-dexacalibration-swift-dexaa">DEXA (<code>Dexa.swift</code>, <code>DexaReport.swift</code>, <code>DexaCalibration.swift</code>, <code>DexaAnalysis.swift</code>)</h3>
 <ul>
-<li><strong>Real change:</strong> a change counts only when it is at least the least significant change, 2.77 × precision error at 95% (ISCD, Precision Assessment FAQs). Precision: total fat CV 0.82%, % fat CV 0.86%, lean RMS-SD 0.244 kg, BMC RMS-SD 0.015 kg (Hind et al., Eur J Clin Nutr 2011;65:140–2; Horizon A agrees: fat CV 0.77–0.78%, lean 0.40–0.52%, Nowitz &amp; Monahan, J Med Imaging Radiat Oncol 2018;62:179–82); total-body BMD RMS-SD 0.007 g/cm² (Hind et al., J Clin Densitom 2010;13:413–7); regions: each arm 4%, each leg 2.5%, other regions 2% CV (upper bounds, Hind &amp; Oldroyd, Eur J Clin Nutr 2013;67:1331–3), android fat 2.32% and gynoid fat 0.96% (<a class="cite" href="#ref-78">Hind 2011</a>); VAT 16.2% same day (Dordevic et al., Nutrients 2018;10:1484). No verdict where no figure was found (total mass, regional BMC). Long-term figures (Powers et al. 2015: 505 g fat, 760 g lean) are quoted in the analysis text, not used for the verdict.
+<li><strong>Real change:</strong> a change counts only when it is at least the least significant change, 2.77 × precision error at 95% (ISCD, Precision Assessment FAQs). Precision: total fat CV 0.82%, % fat CV 0.86%, lean RMS-SD 0.244 kg, BMC RMS-SD 0.015 kg (Hind et al., Eur J Clin Nutr 2011;65:140–2; Horizon A agrees: fat CV 0.77–0.78%, lean 0.40–0.52%, Nowitz &amp; Monahan, J Med Imaging Radiat Oncol 2018;62:179–82); total-body BMD RMS-SD 0.007 g/cm² (Hind et al., J Clin Densitom 2010;13:413–7); regions: each arm 4%, each leg 2.5%, other regions 2% CV (upper bounds, Hind &amp; Oldroyd, Eur J Clin Nutr 2013;67:1331–3), android fat 2.32% and gynoid fat 0.96% (<a class="cite" href="#ref-80">Hind 2011</a>); VAT 16.2% same day (Dordevic et al., Nutrients 2018;10:1484). No verdict where no figure was found (total mass, regional BMC). Long-term figures (Powers et al. 2015: 505 g fat, 760 g lean) are quoted in the analysis text, not used for the verdict.
 </li>
 <li><strong>Comparability (ISCD, <em>2023 ISCD Official Positions – Adult</em>, 2023):</strong> scans from different makers are not judged (cross-calibration needed); a different model is flagged; a different provider on the same make and model is allowed with a caution.
 </li>
@@ -383,7 +413,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Calibration:</strong> <span class="formula">each source's offset = DEXA − mean of its readings within 7 days of the scan</span>; its SD combines the source's own scatter (from your readings, or the existing bioimpedance precision when there are too few) and DEXA's. After the scan the offset is applied at 0.5^(days ÷ 84) and the faded part is added to the uncertainty; readings show a 95% range. The 7 days and the 84-day half-life are modelling choices. Bioimpedance readings are water-corrected first.
 </li>
-<li><strong>What changed:</strong> rate per week, lean per unit of fat lost, average energy balance from the tissue change (<a class="cite" href="#ref-64">Hall 2007</a> energy densities; an estimate), logged intake and protein per kg (against <a class="cite" href="#ref-118">Morton et al. 2018</a>'s 1.62 g/kg), hard sets per region per week (TrainingVolume; shoulders with the trunk, glutes with the legs).
+<li><strong>What changed:</strong> rate per week, lean per unit of fat lost, average energy balance from the tissue change (<a class="cite" href="#ref-65">Hall 2007</a> energy densities; an estimate), logged intake and protein per kg (against <a class="cite" href="#ref-123">Morton et al. 2018</a>'s 1.62 g/kg), hard sets per region per week (TrainingVolume; shoulders with the trunk, glutes with the legs).
 </li>
 <li><strong>Rescan:</strong> weeks until the current rate (between the last two comparable scans, else the weight trend split by Forbes' fat share) beats the fat or lean LSC, kept within 6–26 weeks (design judgment).
 </li>
@@ -411,7 +441,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>What we claim:</strong> when calories are matched, eating in a window gives about the same fat loss as ordinary calorie restriction (Liu et al., NEJM 2022;386:1495–1504). Without calorie counting, 16:8 didn't beat three meals a day (Lowe et al., JAMA Intern Med 2020;180:1491–9, TREAT). We make no claims about autophagy, insulin or "metabolic" effects. Calorie targets don't change.
 </li>
-<li><strong>Hidden</strong> when the health answers say pregnancy (<a class="cite" href="#ref-85">IOM 2009</a>; ACOG 548), an eating-disorder history (NICE NG69) or insulin or a sulfonylurea (hypoglycaemia risk, ADA Standards of Care 2025, Section 6), and for under-18s (the answer, or an age under 18; AAP, Golden et al., Pediatrics 2016). These are the screening's own sources.
+<li><strong>Hidden</strong> when the health answers say pregnancy (<a class="cite" href="#ref-88">IOM 2009</a>; ACOG 548), an eating-disorder history (NICE NG69) or insulin or a sulfonylurea (hypoglycaemia risk, ADA Standards of Care 2025, Section 6), and for under-18s (the answer, or an age under 18; AAP, Golden et al., Pediatrics 2016). These are the screening's own sources.
 </li>
 <li><strong>Live Activity</strong> (<code>FastingActivity.swift</code>): a running fast shows on the Lock Screen and in the Dynamic Island with time fasted and a countdown to your eating window's next opening, from the fast you started and the window you set. The opening it counts to is the first one at least half your planned fast (24 h minus the window) after the start, a design choice so a fast started just before the window runs to the next day's. Same gating as the card, plus a device-only switch in Settings › Fasting. No benefits are shown.
 </li>
@@ -455,7 +485,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 </ul>
 <h3 id="trainer-programs-strength-progress-and-clinical-tools-traini">Trainer programs, strength progress and clinical tools (<code>Training.swift</code>)</h3>
-<p>Sources were checked against their PubMed abstracts (the <a class="cite" href="#ref-173">Stratford 1995</a> paper isn't indexed there; it was checked against the PSFS form and the Shirley Ryan AbilityLab Rehabilitation Measures Database).</p>
+<p>Sources were checked against their PubMed abstracts (the <a class="cite" href="#ref-183">Stratford 1995</a> paper isn't indexed there; it was checked against the PSFS form and the Shirley Ryan AbilityLab Rehabilitation Measures Database).</p>
 <ul>
 <li><strong>Weekly sets per muscle:</strong> each added weekly set raised hypertrophy (about 0.37% a set), and 10 or more sets a week trended above fewer (P = 0.074) (Schoenfeld, Ogborn and Krieger, J Sports Sci 2017;35:1073–82). Shown as a guide of about 10, not a threshold.
 <ul>
@@ -472,6 +502,8 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li><strong>Rest:</strong> 3 minutes beat 1 minute for strength and some hypertrophy measures (Schoenfeld et al., J Strength Cond Res 2016;30:1805–12). Shorter rest on small exercises is a coaching choice.
 </li>
 <li><strong>Progression:</strong> double progression (<code>Progression.suggest</code>): every set at the top of the rep range, then the smallest load step (5/10 lb or 2.5/5 kg). A coaching method, not a trial result. A trainer's starting load is used until there's history.
+</li>
+<li><strong>First-time starting loads (<code>StartingLoad.swift</code>):</strong> with no history and no trainer load there is no number ("Pick a starting weight"), never a fixed default. When you've logged a related upper-body lift, Recomp shows a labelled estimate ("≈ 22.5 lb each") that is never prefilled into your sets. It scales your best estimated 1RM (Epley) by the ratio of the mean machine 1RMs that Elsangedy et al. measured in the same 12 sedentary men (J Phys Ther Sci 2016;28(6):1795–1800): chest press 68.5 kg, seated row 72.8, overhead press 44.0, biceps curl 48.3, triceps pushdown 64.2. It uses the nearest movement first (a curl from a row before a bench press). For dumbbells, both dumbbells together came to 17% less than the barbell in the chest press (Saeterbakken, van den Tillaar &amp; Fimland, J Sports Sci 2011;29(5):533–538), <span class="formula">so a dumbbell estimate is 0.83 × the bilateral figure split between the hands</span>; carrying that gap to other dumbbell lifts is an assumption. The 1RM is turned back into a load for the top of the rep range plus 2 reps (Epley) and rounded down to a real step. Group means on machines make this rough, which is why it is shown as an estimate with its source lift. Lower-body lifts get no estimate. Dumbbell loads are recorded and shown per hand (the dumbbell you pick up).
 </li>
 <li><strong>Templates:</strong> three built-ins (full body 3 days; upper/lower 4 days; machines and cables 3 days, without barbell spinal loading). Each gives every major muscle about 10+ weekly sets, 2+ times a week, which the tests check. Exercise choices are coaching choices.
 </li>
@@ -502,9 +534,9 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <ul>
 <li><strong>Saved gyms:</strong> named lists of equipment (barbell, dumbbells, kettlebells, bench, pull-up bar, dip bars, cable station, weight machines, medicine ball, sled). What each library exercise needs is a description of the exercise, not research; the judgment calls (split squats, lunges and step-ups work unloaded; a 45° back extension needs its bench) are coaching choices. Custom exercises are never hidden. Gyms sync; which one is current is a per-device setting.
 </li>
-<li><strong>Where the gym applies:</strong> the muscle-growth planner and the ready-made programs pick from what it has, in the planner's evidence order (Docs/HypertrophyEvidence.md section 10); exercise swaps list what it has first; a routine can be copied for another gym, each missing exercise swapped for the next option in the same planner slot, else any same-muscle exercise, taking that exercise's reps, reps in reserve and rest. Machines, cables and free weights grew muscle the same (<a class="cite" href="#ref-68">Haugen 2023</a>; <a class="cite" href="#ref-167">Schwanbeck 2020</a>; <a class="cite" href="#ref-99">Larsen 2025</a>), so a swap to what you have isn't expected to cost growth.
+<li><strong>Where the gym applies:</strong> the muscle-growth planner and the ready-made programs pick from what it has, in the planner's evidence order (Docs/HypertrophyEvidence.md section 10); exercise swaps list what it has first; a routine can be copied for another gym, each missing exercise swapped for the next option in the same planner slot, else any same-muscle exercise, taking that exercise's reps, reps in reserve and rest. Machines, cables and free weights grew muscle the same (<a class="cite" href="#ref-70">Haugen 2023</a>; <a class="cite" href="#ref-176">Schwanbeck 2020</a>; <a class="cite" href="#ref-103">Larsen 2025</a>), so a swap to what you have isn't expected to cost growth.
 </li>
-<li><strong>Ready-made programs:</strong> seven fixed splits (full body 2 and 3 days, a first program at beginner volume, upper/lower 4 days, a 5-day upper/lower + push/pull/legs, push/pull/legs 6 days, and a home program capped at dumbbells, kettlebells, a bench and a pull-up bar), built by the planner (<code>Hypertrophy.build</code>), so every number comes from Docs/HypertrophyEvidence.md: about 10–20 fractional weekly sets per muscle (<a class="cite" href="#ref-164">Schoenfeld 2017</a>; <a class="cite" href="#ref-8">Baz-Valle 2022</a>; <a class="cite" href="#ref-141">Pelland 2026</a>), every major muscle at least twice a week (<a class="cite" href="#ref-166">Schoenfeld 2016</a>; frequency itself adds nothing with sets equal, <a class="cite" href="#ref-160">Schoenfeld 2019</a>), at most 8 direct sets per muscle per session (coaching choice from <a class="cite" href="#ref-141">Remmert 2026</a>), 0–2 reps in reserve (<a class="cite" href="#ref-146">Refalo 2023, 2024</a>; <a class="cite" href="#ref-150">Robinson 2024</a>), rest of at least 90 s (<a class="cite" href="#ref-170">Singer 2024</a>), double progression (<a class="cite" href="#ref-4">ACSM 2009</a>; <a class="cite" href="#ref-142">Plotkin 2022</a>), and a deload week every fifth week (<a class="cite" href="#ref-12">Bell 2022, 2023</a>; adding sets in weeks 3–4, <a class="cite" href="#ref-38">Enes 2024, 2025</a>; the first program holds sets steady). A three-day push/pull/legs is left out because it trains each muscle once a week. Which program suits whom is coaching judgment. The tests check every program for these ranges.
+<li><strong>Ready-made programs:</strong> seven fixed splits (full body 2 and 3 days, a first program at beginner volume, upper/lower 4 days, a 5-day upper/lower + push/pull/legs, push/pull/legs 6 days, and a home program capped at dumbbells, kettlebells, a bench and a pull-up bar), built by the planner (<code>Hypertrophy.build</code>), so every number comes from Docs/HypertrophyEvidence.md: about 10–20 fractional weekly sets per muscle (<a class="cite" href="#ref-171">Schoenfeld 2017</a>; <a class="cite" href="#ref-8">Baz-Valle 2022</a>; <a class="cite" href="#ref-147">Pelland 2026</a>), every major muscle at least twice a week (<a class="cite" href="#ref-175">Schoenfeld 2016</a>; frequency itself adds nothing with sets equal, <a class="cite" href="#ref-169">Schoenfeld 2019</a>), at most 8 direct sets per muscle per session (coaching choice from <a class="cite" href="#ref-147">Remmert 2026</a>), 0–2 reps in reserve (<a class="cite" href="#ref-153">Refalo 2023, 2024</a>; <a class="cite" href="#ref-158">Robinson 2024</a>), rest of at least 90 s (<a class="cite" href="#ref-180">Singer 2024</a>), double progression (<a class="cite" href="#ref-4">ACSM 2009</a>; <a class="cite" href="#ref-149">Plotkin 2022</a>), and a deload week every fifth week (<a class="cite" href="#ref-12">Bell 2022, 2023</a>; adding sets in weeks 3–4, <a class="cite" href="#ref-39">Enes 2024, 2025</a>; the first program holds sets steady). A three-day push/pull/legs is left out because it trains each muscle once a week. Which program suits whom is coaching judgment. The tests check every program for these ranges.
 </li>
 </ul>
 <h3 id="personal-records-exercise-progress-and-the-exercise-library-">Personal records, exercise progress and the exercise library (<code>PersonalRecords.swift</code>, <code>ExerciseFilters.swift</code>, <code>ExerciseCatalog.swift</code>)</h3>
@@ -573,7 +605,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </ul>
 <h2 id="equation-lab">Equation lab</h2>
 <p>Body insights › How accurate is Recomp for you? › Equation lab puts the published alternatives through the accuracy record's out-of-sample test on the person's own history, changing one equation at a time from what they use now (<code>EquationLab</code>, <code>Targets.equations</code>).</p>
-<div class="table"><table><thead><tr><th scope="col">Equation</th><th scope="col">Options</th></tr></thead><tbody><tr><td class="formula">Resting burn</td><td>Recomp default (<a class="cite" href="#ref-31">Cunningham 1991</a> from lean mass with a scan, <span class="formula">Mifflin–St Jeor before) · Mifflin–St Jeor always (Am J Clin Nutr 1990</span>;51:241–7) · Harris–Benedict revised by Roza &amp; Shizgal (Am J Clin Nutr 1984;40:168–82) · <a class="cite" href="#ref-30">Cunningham 1980</a>, 500 + 22 × FFM kg (Am J Clin Nutr 1980;33:2372–4)</td></tr><tr><td class="formula">Energy per lb of change</td><td><span class="formula">Forbes curve with Hall's tissue energies (default) · flat 3</span>,500 kcal (Wishnofsky, Am J Clin Nutr 1958;6:542–6)</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Equation</th><th scope="col">Options</th></tr></thead><tbody><tr><td class="formula">Resting burn</td><td>Recomp default (<a class="cite" href="#ref-32">Cunningham 1991</a> from lean mass with a scan, <span class="formula">Mifflin–St Jeor before) · Mifflin–St Jeor always (Am J Clin Nutr 1990</span>;51:241–7) · Harris–Benedict revised by Roza &amp; Shizgal (Am J Clin Nutr 1984;40:168–82) · <a class="cite" href="#ref-31">Cunningham 1980</a>, 500 + 22 × FFM kg (Am J Clin Nutr 1980;33:2372–4)</td></tr><tr><td class="formula">Energy per lb of change</td><td><span class="formula">Forbes curve with Hall's tissue energies (default) · flat 3</span>,500 kcal (Wishnofsky, Am J Clin Nutr 1958;6:542–6)</td></tr></tbody></table></div>
 <p><strong>When it recommends a switch:</strong> a paired comparison on non-overlapping 4-week windows only (weekly forecasts share 21 of 28 days). It needs at least 6 such windows (about 6 months), misses at least 10% smaller on average, a mean gain more than twice its standard error, and a raw (uncalibrated) miss no more than 10% above the current equations', so calibration isn't what makes it win. Otherwise the difference is reported as noise. The person confirms any switch, and can return to the defaults at any time; every number in the app then uses the chosen equations.</p>
 <p><strong>What the tests showed:</strong> with steady, clean data, calibration learns a constant gap between an equation and the person completely, so the choice stops mattering. Equations differ in how they scale with weight (for example, Harris–Benedict's 13.4 vs Mifflin–St Jeor's 10 kcal per kg), which calibration can't absorb during a large weight change. So the lab matters most early on and across big changes.</p>
 <h2 id="your-patterns">Your patterns</h2>
@@ -629,7 +661,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <ul>
 <li>Apple Maps (MKLocalSearch) finds restaurants, cafés, bakeries and food markets in a 3 km square around a single when-in-use location reading; neither is stored.
 </li>
-<li>Places are listed nearest first by straight-line distance, places without one last. Distances computed in Recomp use the haversine formula (<a class="cite" href="#ref-171">Sinnott 1984</a>, <em>Sky and Telescope</em> 68:159) on a sphere of the IUGG mean Earth radius, 6,371,008.8 m (<a class="cite" href="#ref-117">Moritz 2000</a>, <em>Journal of Geodesy</em> 74:128). Miles are international miles, 1,609.344 m.
+<li>Places are listed nearest first by straight-line distance, places without one last. Distances computed in Recomp use the haversine formula (<a class="cite" href="#ref-181">Sinnott 1984</a>, <em>Sky and Telescope</em> 68:159) on a sphere of the IUGG mean Earth radius, 6,371,008.8 m (<a class="cite" href="#ref-122">Moritz 2000</a>, <em>Journal of Geodesy</em> 74:128). Miles are international miles, 1,609.344 m.
 </li>
 <li>Distances are rounded as map apps do (10 m steps under 1 km; tenths of a km or mile up to 10; 50 ft steps under 0.1 mi), a design choice.
 </li>
@@ -675,7 +707,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Tagging:</strong> entries from a photo, a description or an estimated menu dish carry <code>FoodEntry.source</code>. The Food tab shows the share of the day's calories that came from them, next to the logging-accuracy note.
 </li>
-<li><strong>Assistant meals:</strong> a meal the assistant estimates from your description (any provider) is labelled an AI estimate with the same ± 35.8% range, its items are checked against 4/4/9 kcal per gram (Atwater general factors, <a class="cite" href="#ref-45">FAO 2003</a>; a mismatch is flagged, not rejected), and it's logged as a description estimate only when you tap Add to log or your own message asks to add it (<code>AssistantMeal.swift</code>).
+<li><strong>Assistant meals:</strong> a meal the assistant estimates from your description (any provider) is labelled an AI estimate with the same ± 35.8% range, its items are checked against 4/4/9 kcal per gram (Atwater general factors, <a class="cite" href="#ref-46">FAO 2003</a>; a mismatch is flagged, not rejected), and it's logged as a description estimate only when you tap Add to log or your own message asks to add it (<code>AssistantMeal.swift</code>).
 </li>
 </ul>
 <h2 id="nutrition-facts-panel">Nutrition Facts panel</h2>
@@ -722,7 +754,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <ul>
 <li><strong>What's read:</strong> only the page's <a href="https://schema.org">schema.org</a> Recipe data (JSON-LD): name, servings (recipeYield), ingredient lines and NutritionInformation. A page without it is reported as having no recipe data; Recomp doesn't guess from the page's text.
 </li>
-<li><strong>Site-published nutrition:</strong> used only when the site publishes calories, protein, carbohydrate and fat, as one serving labelled with the site's domain and "as published by the site, not checked by Recomp". Recomp doesn't verify it. It is sanity-checked like the chain menus: calories within max(25 kcal, 20%) of 4 kcal/g protein + 4 kcal/g carbohydrate + 9 kcal/g fat (Atwater general factors; <a class="cite" href="#ref-45">FAO 2003</a>, <em>Food energy: methods of analysis and conversion factors</em>), with a warning when they disagree. Kilojoules are converted at 4.184 kJ/kcal (<a class="cite" href="#ref-45">FAO 2003</a>).
+<li><strong>Site-published nutrition:</strong> used only when the site publishes calories, protein, carbohydrate and fat, as one serving labelled with the site's domain and "as published by the site, not checked by Recomp". Recomp doesn't verify it. It is sanity-checked like the chain menus: calories within max(25 kcal, 20%) of 4 kcal/g protein + 4 kcal/g carbohydrate + 9 kcal/g fat (Atwater general factors; <a class="cite" href="#ref-46">FAO 2003</a>, <em>Food energy: methods of analysis and conversion factors</em>), with a warning when they disagree. Kilojoules are converted at 4.184 kJ/kcal (<a class="cite" href="#ref-46">FAO 2003</a>).
 </li>
 <li><strong>Matching the ingredients:</strong> each line goes to the recipe builder with its amount and unit taken off as search words; you pick the food and amount. Nothing is matched automatically, so the result is as accurate as the foods you pick (see the recipe builder).
 </li>
@@ -756,7 +788,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <ul>
 <li><strong>Source:</strong> each chain's own nutrition document or nutrition calculator on its own site or content server. The address, title and printed date are kept with the numbers. The app shows "&lt;Chain&gt; nutrition facts, &lt;month year&gt;", or the date retrieved when the document prints none. Third-party databases weren't used. A table hosted by Nutritionix is used only where the chain's own nutrition page links to or embeds it (Taco Bell, KFC, Pizza Hut, Papa Murphy's, Jet's Pizza and others), because that table is then the chain's published data.
 </li>
-<li><strong>Checks</strong> (<code>Scripts/build-chain-menus.py</code>, run before every rebuild of the file): required fields, kcal &gt; 0, no duplicate items, saturated fat ≤ fat, sugars and fiber ≤ carbohydrate. Published calories must also be within max(25 kcal, 20%) of 4 kcal/g protein + 4 kcal/g carbohydrate + 9 kcal/g fat (Atwater general factors; <a class="cite" href="#ref-45">FAO 2003</a>, <em>Food energy: methods of analysis and conversion factors</em>).
+<li><strong>Checks</strong> (<code>Scripts/build-chain-menus.py</code>, run before every rebuild of the file): required fields, kcal &gt; 0, no duplicate items, saturated fat ≤ fat, sugars and fiber ≤ carbohydrate. Published calories must also be within max(25 kcal, 20%) of 4 kcal/g protein + 4 kcal/g carbohydrate + 9 kcal/g fat (Atwater general factors; <a class="cite" href="#ref-46">FAO 2003</a>, <em>Food energy: methods of analysis and conversion factors</em>).
 <ul>
 <li>Items over that limit are left out when the chain's own document contradicts itself. Each one is listed in the chain's source file under <code>excluded</code>, with the reason.
 </li>
@@ -848,7 +880,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>One record per barcode:</strong> USDA keeps the newest record per GTIN. UPC-A, EAN-13 and GTIN-14 forms of one code are treated as the same product; UPC-E scans are expanded to UPC-A (GS1 General Specifications, zero suppression).
 </li>
-<li><strong>Plausibility check:</strong> a product is left out when its stated energy disagrees with the Atwater general factors (4 kcal/g protein and carbohydrate, 9 kcal/g fat; <a class="cite" href="#ref-45">FAO 2003</a>, <em>Food energy: methods of analysis and conversion factors</em>, Food and Nutrition Paper 77) by more than the larger of 50 kcal per 100 g and 35%, or when amounts are impossible (a macro over 100 g per 100 g, macros over 105 g, energy over 950 kcal per 100 g). The tolerance allows for fiber, sugar alcohols and alcohol, which the general factors miss; its size is design judgment. Counts of what was left out are stored in the file's <code>meta</code> table.
+<li><strong>Plausibility check:</strong> a product is left out when its stated energy disagrees with the Atwater general factors (4 kcal/g protein and carbohydrate, 9 kcal/g fat; <a class="cite" href="#ref-46">FAO 2003</a>, <em>Food energy: methods of analysis and conversion factors</em>, Food and Nutrition Paper 77) by more than the larger of 50 kcal per 100 g and 35%, or when amounts are impossible (a macro over 100 g per 100 g, macros over 105 g, energy over 950 kcal per 100 g). The tolerance allows for fiber, sugar alcohols and alcohol, which the general factors miss; its size is design judgment. Counts of what was left out are stored in the file's <code>meta</code> table.
 </li>
 <li><strong>Label nutrients beyond the panel (USDA Branded, file schema 3):</strong> cholesterol, trans fat, calcium, iron, potassium and vitamin C, each reported on 45–86% of the 429,482 products kept, have their own columns. Everything else Recomp tracks that a Branded record reports in g, mg or µg (monounsaturated and polyunsaturated fat, vitamin D in µg, vitamin A RAE, B vitamins, folate forms, minerals, fiber types, lactose, amino acids, caffeine…) is kept sparsely in one column, on 142,130 products. Figures given only in IU (vitamins A, D, E on older labels) are left out rather than converted. A figure above 100 g per 100 g, or a vitamin or mineral above 50 times its daily value (or goal), is dropped as a unit mix-up. The file grew from 84.4 MB to 92.3 MB, under the 95 MB per-file cap, so nothing was left out for size. Open Food Facts rows still carry only the panel nutrients they had.
 </li>
@@ -972,7 +1004,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>The range.</strong> "Likely" is the best estimate ± 1 SD: about a 2-in-3 chance for a normal distribution. A change counts as down or up only when its whole likely range is; otherwise it's "about steady". Verdicts: recomposing, losing mostly fat, losing fat and some lean, lean slipping, gaining mostly lean, gaining fat and lean, gaining mostly fat, holding steady.
 </li>
-<li><strong>Context, not inputs:</strong> protein per kg of body weight on logged days is shown beside the estimate (lean gains from training levelled off above about 1.62 g/kg a day in <a class="cite" href="#ref-118">Morton et al. 2018</a>), but it doesn't move the numbers: no study gives a per-week figure for how much protein shifts the split.
+<li><strong>Context, not inputs:</strong> protein per kg of body weight on logged days is shown beside the estimate (lean gains from training levelled off above about 1.62 g/kg a day in <a class="cite" href="#ref-123">Morton et al. 2018</a>), but it doesn't move the numbers: no study gives a per-week figure for how much protein shifts the split.
 </li>
 <li><strong>History and Premium:</strong> each week ending today, 7 days earlier and so on (26 weeks). Neighbouring weeks share a week of weigh-ins and food, so the chart is smoother than independent weeks would be. Free shows the current week (the 7 days ending today, <code>FeatureGate.freeHistoryDays</code>); earlier weeks are Premium (<code>FeatureGate.fullHistory</code>).
 </li>
@@ -1004,11 +1036,11 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Training load (TRIMP):</strong> Banister's training impulse (Banister, in MacDougall et al., <em>Physiological Testing of the High-Performance Athlete</em>, 1991; Morton, Fitz-Clarke &amp; Banister, J Appl Physiol 1990;69:1171–7): <span class="formula">Σ minutes × HRr × k·e^(b·HRr)</span>, <span class="formula">with HRr = (HR − rest)/(max − rest) clamped to 0–1</span>, <span class="formula">k = 0.64 and b = 1.92 for men</span>, 0.86 and 1.67 for women (the sex in your profile). Readings 30 s apart at most count. Activities with no heart rate get no TRIMP; the page counts them and says so instead of estimating one.
 </li>
-<li><strong>Fitness and fatigue:</strong> Banister's impulse-response model (Banister et al., Aust J Sports Med 1975;7:57–61; <a class="cite" href="#ref-119">Morton et al. 1990</a>): each day's TRIMP feeds a slow and a fast exponential, written as weighted daily averages x_t = x_(t−1)·e^(−1/τ) + w_t·(1 − e^(−1/τ)) with τ = 42 days (fitness) and 7 days (fatigue), the population defaults used for CTL and ATL (Allen &amp; Coggan, <em>Training and Racing with a Power Meter</em>). <span class="formula">Form = fitness − fatigue</span>. Not fitted to you, so the page says to read the shape.
+<li><strong>Fitness and fatigue:</strong> Banister's impulse-response model (Banister et al., Aust J Sports Med 1975;7:57–61; <a class="cite" href="#ref-124">Morton et al. 1990</a>): each day's TRIMP feeds a slow and a fast exponential, written as weighted daily averages x_t = x_(t−1)·e^(−1/τ) + w_t·(1 − e^(−1/τ)) with τ = 42 days (fitness) and 7 days (fatigue), the population defaults used for CTL and ATL (Allen &amp; Coggan, <em>Training and Racing with a Power Meter</em>). <span class="formula">Form = fitness − fatigue</span>. Not fitted to you, so the page says to read the shape.
 </li>
 <li><strong>Acute:chronic workload ratio:</strong> the last 7 days' TRIMP over the weekly average of the 21 days before (the uncoupled form, Lolli et al., Br J Sports Med 2019;53:921–2), shown after 4 weeks of history. Bands from Gabbett (Br J Sports Med 2016;50:273–80): under 0.8 lower, 0.8–1.3 in line, 1.3–1.5 higher, over 1.5 a spike. Shown as context with the caveat that the ratio's link to injury is disputed (Impellizzeri et al., Int J Sports Physiol Perform 2020;15:907–13).
 </li>
-<li><strong>Weekly goals:</strong> distance and moving time of activities starting in the current calendar week (the locale's first weekday), against goals you set. The goal footer cites the <a class="cite" href="#ref-20">WHO 2020</a> guidelines: 150–300 min moderate or 75–150 min vigorous activity a week for adults (Bull et al., Br J Sports Med 2020;54:1451–62).
+<li><strong>Weekly goals:</strong> distance and moving time of activities starting in the current calendar week (the locale's first weekday), against goals you set. The goal footer cites the <a class="cite" href="#ref-21">WHO 2020</a> guidelines: 150–300 min moderate or 75–150 min vigorous activity a week for adults (Bull et al., Br J Sports Med 2020;54:1451–62).
 </li>
 <li><strong>Community posts:</strong> an activity post carries only the type, distance (rounded to 10 m) and moving time (to 1 s); each reader's app works out pace in their units. Never a route, map, start point, place, time of day or heart rate. The usual caption filter, on-device screening, rate limit, reports, blocks and bans apply. A post is dropped unless it is 100 m–1,000 km, 1 minute–7 days and no faster than the GPS limits above.
 </li>
@@ -1020,7 +1052,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Prefer the watch:</strong> with a paired Apple Watch that has Recomp, the Record page leads with "Start on Apple Watch" (<code>HKHealthStore.startWatchApp</code>); the watch records with <code>HKWorkoutSession</code>, <code>HKLiveWorkoutBuilder</code> and <code>HKWorkoutRouteBuilder</code> and mirrors live numbers to the iPhone. "Record on iPhone" is the fallback.
 </li>
-<li>**Point filter (<code>GPSGate</code>):<strong> a fix is left out of distance and the map when its horizontal accuracy is negative (Apple: "a negative value indicates that the latitude and longitude are invalid"; the value is "the radius of uncertainty"), worse than </strong>25 m<strong>, more than </strong>10 s<strong> old on arrival, not newer than the last trusted fix, faster than 12 m/s on foot or 25 m/s on a bike from the last trusted fix, or speeding up by more than </strong><span class="formula">6 m/s²</span><strong> (on foot) or </strong><span class="formula">4 m/s²** (bike) beyond the new fix's own accuracy ÷ time</span>. After 5 refusals in a row the next accurate fix starts afresh (the earlier fix was the bad one). 25 m is judgment informed by Merry et al. (PLoS One 2019;14:e0219890, PMID 31318933), where an iPhone 6 averaged 7–13 m of horizontal error in an urban environment; acceleration limits and the 10 s age are judgment. Benson et al. (J Sports Sci 2015, PMID 25555093) found an iPhone GPS app underestimated a 2.4 km track distance with ≤3% between-trial variation, so GPS distance is reported as measured, not as exact.
+<li><strong>Point filter (<code>GPSGate</code>):</strong> a fix is left out of distance and the map when its horizontal accuracy is negative (Apple: "a negative value indicates that the latitude and longitude are invalid"; the value is "the radius of uncertainty"), worse than <strong>25 m</strong>, more than <strong>10 s</strong> old on arrival, not newer than the last trusted fix, faster than 12 m/s on foot or 25 m/s on a bike from the last trusted fix, or speeding up by more than <strong class="formula">6 m/s²</strong> (on foot) or <strong class="formula">4 m/s²</strong> <span class="formula">(bike) beyond the new fix's own accuracy ÷ time</span>. After 5 refusals in a row the next accurate fix starts afresh (the earlier fix was the bad one). 25 m is judgment informed by Merry et al. (PLoS One 2019;14:e0219890, PMID 31318933), where an iPhone 6 averaged 7–13 m of horizontal error in an urban environment; acceleration limits and the 10 s age are judgment. Benson et al. (J Sports Sci 2015, PMID 25555093) found an iPhone GPS app underestimated a 2.4 km track distance with ≤3% between-trial variation, so GPS distance is reported as measured, not as exact.
 </li>
 <li><strong>Smoothing:</strong> a Kalman filter per horizontal axis with position and velocity, constant-velocity model and white-acceleration process noise (0.5 m²/s³ walking and hiking, 1 running, 2 riding: judgment), measurement standard deviation = the fix's horizontal accuracy (Apple doesn't state the radius's confidence level, so one standard deviation is an assumption). It restarts after a gap, a pause or a fresh start. The smoothed line is used for the map, splits and the iPhone's recorded distance. <strong>The route saved to Apple Health is the raw fixes</strong> (every valid fix in time order, including ones the filter left out), never smoothed.
 </li>
@@ -1047,6 +1079,28 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li><strong>Trends:</strong> the same period comparison and 7-day moving average as the metric analysis pages (<code>MetricAnalysis</code>), over W / M / 6M / Y. Cadence trends use one value per run.
 </li>
 </ul>
+<h3 id="timer-sessions-sauna-and-cold-water-activitycatalog-swift-ac">Timer sessions, sauna and cold water (<code>ActivityCatalog.swift</code>, <code>ActivitySessions.swift</code>, <code>TimedSessionViews.swift</code>)</h3>
+<p>Any activity can be logged: 76 in a searchable picker (cardio, sports, mind and body, water, winter, recovery, other), with your favorites and recent ones first (both kept on this device). Run, walk, hike, ride, mountain bike and Nordic walk record with GPS as above; everything else is a timer session: start, pause, finish, optional notes, and live heart rate when Apple Watch records it. Sessions are saved in Recomp's own log (<code>AppData.timedSessions</code>, synced: activity, times, pauses, notes, where the Health copy is) and shown in Activities › Timer sessions and Recovery › Sauna and cold. Tests: <code>ActivityCatalogTests</code>.</p>
+<ul>
+<li><strong>Apple Health types:</strong> each activity names its <code>HKWorkoutActivityType</code> (the raw values are checked against HealthKit's constants in the tests). A session saved to Health carries its catalogue id in the workout's metadata, so it reads back as the same activity (yoga, power yoga and hot yoga share one Health type); another app's workout reads as the one primary activity for its type. Saving is optional: the workout has its time and pauses but no energy samples, since Recomp's figure is an estimate. With Apple Watch heart rate, the watch saves its own workout instead. Heart rate is Health data, so it is never in the synced log, an export or a backup: the history reads it back from Health on the device when it is shown.
+</li>
+<li><strong>Workouts in Recomp's data:</strong> workouts other apps saved to Health stay on the device that read them (a backup-excluded file, never synced or exported); the engine on that device uses them as before. Workouts Recomp recorded itself (GPS runs, walks and rides, and the watch app's workouts, told apart by the Health source's bundle id) sync with their activity and times only: heart rate, zones and Health's calories are read back from Health on each device when shown. A watch run's heart rate and energy stay on the iPhone it was sent to; its distance, splits and effort sync. Age, sex and height read from Health stay on the device too; values you type or confirm sync (Docs/SyncPolicy.md, "Device-only"). Tests: <code>DeviceOnlyHealthTests</code>.
+</li>
+<li><strong>Sauna and cold water are never saved to Health.</strong> HealthKit has no workout type for either, and saving them as "Other" would count heat or cold as exercise in Health and Fitness.
+</li>
+<li><strong>Energy (information only):</strong> <span class="formula">(MET − 1) × kg × hours at your trend weight</span>, the same net-of-rest formula as <code>WorkoutEstimate</code>, with each activity's MET, code and description from the 2024 Adult Compendium of Physical Activities (Herrmann et al., J Sport Health Sci 2024;13(1):6–12), read from the Compendium's site in December 2026. Shown as "kcal est." with the MET and code. No estimate without a weigh-in, for a MET of 1 or less (meditation), or where the Compendium has no entry (pickleball, curling, hand cycling, cool-down). <strong>Calories burned are never added to the daily allowance.</strong> A timer session is not an input to the targets, and it never counts toward the day's workout minutes, so it can't make a training day; neither does a new kind Recomp's watch records. The three existing exceptions (planned training days, the energy-availability floor, low readiness +150 kcal) don't apply to them. Other apps' workouts read as before.
+</li>
+<li><strong>Sauna: no calories, a note before the first session, a time limit.</strong> The note: keep sessions short (Finnish sessions are generally 5–20 minutes at 80–100 °C, Hussain &amp; Cohen, Evid Based Complement Alternat Med 2018;2018:1857413), drink before and after, no alcohol (alcohol during sauna raises the risk of hypotension, arrhythmia and sudden death; unstable angina, recent myocardial infarction and severe aortic stenosis are contraindications: Hannuksela &amp; Ellahham, Am J Med 2001;110:118–26), and blood-pressure medicine may cause light-headedness on standing afterwards (Kukkonen-Harjula &amp; Kauppinen, Int J Circumpolar Health 2006;65:195–205). "Why?" also gives the Kuopio cohort finding as an association only: in 2,315 Finnish men followed for a median 20.7 years, 4–7 sessions a week went with fewer fatal cardiovascular events and deaths than one (Laukkanen et al., JAMA Intern Med 2015;175:542–8). The suggested 15-minute limit sits inside the 5–20 minute range and the study's 11–19 minute band; the app says it's a caution, not a prescription.
+</li>
+<li><strong>Cold water: no calories, a note before the first session, a time limit.</strong> The note: never alone; cold shock (a gasp, uncontrollable hyperventilation and tachycardia) can kill long before hypothermia and probably causes most open-water immersion deaths (Tipton, Clin Sci 1989;77:581–8); the cold-shock and diving responses together may explain arrhythmias in healthy volunteers (Shattock &amp; Tipton, J Physiol 2012;590:3219–30); cold water is "threat or treatment" by circumstance (Tipton et al., Exp Physiol 2017;102:1335–55). If you lift for muscle, avoid it right after strength training: 10 minutes of cold water after each of 2 sessions a week for 12 weeks blunted gains in muscle and strength against an active cool-down in 21 active men (Roberts et al., J Physiol 2015;593:4285–301). The suggested 2-minute limit stays inside the 2–3 minute immersions of the cold-shock studies (Tipton et al., Eur J Appl Physiol 2000;83:17–21); design judgment, labelled as a caution.
+</li>
+<li><strong>On Apple Watch:</strong> the timed setup shows the suggested limit with a "Why?" page: for sauna, a general guideline for healthy adults of a round of up to about 20 minutes (Finnish sessions usually 5–20 minutes, Hussain &amp; Cohen 2018; the Kuopio cohort grouped sessions as under 11, 11–19 and over 19 minutes, <a class="cite" href="#ref-104">Laukkanen et al. 2015</a>), with 15 inside both; for cold water, the cold-shock studies' 3-minute immersions (<a class="cite" href="#ref-193">Tipton et al. 2000</a>) and the first-minute gasp (<a class="cite" href="#ref-195">Tipton 1989</a>), with 2 inside what was studied and not a tested safe limit. Both say "Not medical advice. Leave sooner if you feel unwell." The watch's limit tap comes only while Recomp is open, and the setup says so. <code>SafetyNote.limitWhy</code>, <code>WatchRecordTests</code>.
+</li>
+<li><strong>Zones on a watch session's detail:</strong> the iPhone reads the session's heart rate from Health by its workout id and shows minutes per heart-rate-reserve zone as above (each reading covers the time to the next, capped at 30 s), with "Below zones" when there's time there, so the rows add up to the time with heart rate; whole minutes are rounded to add up to the total. A line under them says what they're based on: an estimated max heart rate (208 − 0.7 × age, <a class="cite" href="#ref-189">Tanaka 2001</a>) and the resting heart rate used, or the max or lactate-threshold heart rate you set. Read for display only, never stored or synced. <code>ZoneDisplay</code>, <code>WatchRecordTests</code>.
+</li>
+<li><strong>Shown once:</strong> each note shows before the first session of its kind until "I understand" is tapped (a device setting), and stays one tap away from the session's setup.
+</li>
+</ul>
 <h2 id="running-and-endurance-endurancelibrary-swift-enduranceplan-s">Running and endurance (<code>EnduranceLibrary.swift</code>, <code>EndurancePlan.swift</code>, <code>EndurancePaces.swift</code>, <code>EnduranceSessionMatch.swift</code>)</h2>
 <p>Train › More › Running and endurance: a library of session types for running, cycling, rowing, swimming, the elliptical, stairs, walking and rucking, and plans (Couch to 5K, 5K, 10K, half marathon, marathon, cycling base) built from your current weekly time in the sport, the days you can train and an optional race date. Plan sessions show on the Train tab and can be marked done, or are completed by a matching workout in Apple Health. Tests: <code>EnduranceTests</code>.</p>
 <ul>
@@ -1060,7 +1114,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <ul>
 <li>Easy and long runs, endurance rides: about 80% of sessions in successful endurance athletes are low intensity (Seiler, Int J Sports Physiol Perform 2010;5:276–91, descriptive). Weekly volume and long runs go with faster marathons in observational data (Tanda, J Hum Sport Exerc 2011;6:511–20); no trial isolates the long run.
 </li>
-<li>Recovery runs, fartlek, strides: coaching tradition (<a class="cite" href="#ref-32">Daniels 2014</a>); we found no trials of them on their own, and the app says so.
+<li>Recovery runs, fartlek, strides: coaching tradition (<a class="cite" href="#ref-33">Daniels 2014</a>); we found no trials of them on their own, and the app says so.
 </li>
 <li>Tempo and threshold repeats: training raises the lactate threshold, most in less-fit people (Londeree, Med Sci Sports Exerc 1997;29:837–43, meta-analysis). The ~20-minute continuous tempo and 5-minute repeats with 1-minute jogs are Daniels' prescriptions.
 </li>
@@ -1094,7 +1148,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Taper (with a race or event date only):</strong> two weeks at 55% and 45% of the peak week (cuts of 45% and 55%), keeping the hard session and the number of days; one week at 50% for plans under 8 weeks. Bosquet et al.'s meta-analysis of 27 studies found a 2-week taper with volume cut 41–60% and intensity and frequency kept was best (Med Sci Sports Exerc 2007;39:1358–65). Race week swaps the hard session for strides (design choice).
 </li>
-<li><strong>Intensity distribution:</strong> each week's minutes at threshold or harder (work steps only; warm-ups, cool-downs and recoveries count as easy) stay at or under 20% of its time, per <a class="cite" href="#ref-168">Seiler 2010</a> and <a class="cite" href="#ref-176">Stöggl and Sperlich 2014</a>. One hard session a week, two from 5 days a week after the first third of the plan; a session that would push the week past 20% becomes easy running with strides. Seiler's 80/20 describes sessions of athletes training 10–13 times a week; applying it to minutes for people training 3–6 times is an extrapolation.
+<li><strong>Intensity distribution:</strong> each week's minutes at threshold or harder (work steps only; warm-ups, cool-downs and recoveries count as easy) stay at or under 20% of its time, per <a class="cite" href="#ref-177">Seiler 2010</a> and <a class="cite" href="#ref-186">Stöggl and Sperlich 2014</a>. One hard session a week, two from 5 days a week after the first third of the plan; a session that would push the week past 20% becomes easy running with strides. Seiler's 80/20 describes sessions of athletes training 10–13 times a week; applying it to minutes for people training 3–6 times is an extrapolation.
 </li>
 <li><strong>Long session:</strong> about 30% of the week, capped at 75, 90, 120 and 180 minutes for 5K, 10K, half and marathon, 240 for cycling (coaching convention). <span class="formula">The cap also sets the highest weekly time a plan builds to (cap ÷ 30%)</span>, unless you already train more.
 </li>
@@ -1102,7 +1156,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Running with lifting:</strong> endurance work added to strength training reduced hypertrophy and strength gains in a meta-analysis, with running (not cycling) and with more frequent and longer sessions (Wilson et al., J Strength Cond Res 2012;26:2293–307). The About page says so; plans don't move sessions around routines.
 </li>
-<li>**Matching recorded workouts (<code>EnduranceSessionMatch</code>):** a workout completes a session when it's the same sport (a walk also counts for a ruck), on the planned day or one either side, and between half and three times the planned time (15 minutes or more for sessions whose length depends on pace). Each workout completes one session; the planned day, then the closest length, wins. These limits are design choices. Anything that conforms to <code>EnduranceActivity</code> (Apple Health workouts today; Recomp's own recorded workouts can conform the same way) completes sessions.
+<li><strong>Matching recorded workouts (<code>EnduranceSessionMatch</code>):</strong> a workout completes a session when it's the same sport (a walk also counts for a ruck), on the planned day or one either side, and between half and three times the planned time (15 minutes or more for sessions whose length depends on pace). Each workout completes one session; the planned day, then the closest length, wins. These limits are design choices. Anything that conforms to <code>EnduranceActivity</code> (Apple Health workouts today; Recomp's own recorded workouts can conform the same way) completes sessions.
 </li>
 <li><strong>Apple Watch:</strong> a session opens in the Workout app as a WorkoutKit custom workout (phone: Send to Apple Watch; watch: Train › Intervals and plan), with each step's goal (time or distance) and an alert: the pace range from VDOT when there's a race result, else the heart-rate range of its zones (zone 5's top is one zone width above its floor, the estimated max heart rate).
 </li>
@@ -1122,7 +1176,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Delivery:</strong> the watch sends the result with WatchConnectivity's queued transfer (it waits while the phone is away), stamped with the result's id; the phone stores it once (<code>EnduranceResultInbox</code>: a repeat changes nothing; a later copy with an effort rating updates it) and marks the session done with its Health workout, so <code>EnduranceSessionMatch</code> doesn't use that workout again. Results sync (AppData.enduranceResults).
 </li>
-<li>**Adapting the week under way (<code>EnduranceAdapt</code>):** only the plan's own progression rules, applied to minutes done (completions' recorded time, else the planned time): the week may be at most your step over your highest week done, and at most 30% over the week before (<a class="cite" href="#ref-19">Buist 2008</a>; <a class="cite" href="#ref-133">Nielsen 2014</a>, above), never under the planner's 20 minutes a session. It only lowers a week: easy, long and strides sessions shrink in proportion (to whole 5 minutes, at least 20); hard sessions and races stay. Couch to 5K stays as published. Effort ratings change nothing, since none of the sources above gives a rule for that. It changes training time only, never calories. Labelled an estimate on the plan page.
+<li><strong>Adapting the week under way (<code>EnduranceAdapt</code>):</strong> only the plan's own progression rules, applied to minutes done (completions' recorded time, else the planned time): the week may be at most your step over your highest week done, and at most 30% over the week before (<a class="cite" href="#ref-20">Buist 2008</a>; <a class="cite" href="#ref-139">Nielsen 2014</a>, above), never under the planner's 20 minutes a session. It only lowers a week: easy, long and strides sessions shrink in proportion (to whole 5 minutes, at least 20); hard sessions and races stay. Couch to 5K stays as published. Effort ratings change nothing, since none of the sources above gives a rule for that. It changes training time only, never calories. Labelled an estimate on the plan page.
 </li>
 </ul>
 <h2 id="exercise-demonstrations-exercisedemo-swift-exercisedemodata-">Exercise demonstrations (<code>ExerciseDemo.swift</code>, <code>ExerciseDemoData.swift</code>, <code>ExerciseDemoGuide.swift</code>, <code>ExerciseDemoAnatomy.swift</code>, <code>ExerciseDemoBody.swift</code>, <code>ExerciseDemoCamera.swift</code>, <code>ExerciseDemoViews.swift</code>, <code>ExerciseDemo3DView.swift</code>, <code>ExerciseDemoRig3D.swift</code>, <code>ExerciseDemoMesh3D.swift</code>)</h2>
@@ -1171,7 +1225,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li>deltoid: anterior (lateral clavicle), middle (acromion) and posterior (spine of the scapula) parts to the deltoid tuberosity, multipennate;
 </li>
 <li>triceps: long head from the infraglenoid tubercle (crossing the shoulder), lateral and medial heads from the back of the humerus, all to the olecranon.
- Origins: OpenStax, <em>Anatomy and Physiology</em> 2e (2022), sections 11.3, 11.5 and 11.6 (read; facts only, no text or figures reused). Insertions and the separation into heads, which OpenStax doesn't give: Gray's Anatomy (above). Fibre arrangement and angles follow the table below (<a class="cite" href="#ref-187">Ward et al. 2009</a> for the lower limb). The line of pull runs between the main head's landmarks. Other muscles (lats, biceps, calf, rectus abdominis, gluteus medius) are still drawn as one belly. Positions along a segment are this figure's drawing of the attachments, not measurements. Tests: <code>ExerciseDemoAnatomyTests</code> (every head starts and ends on its landmark, shapes have area on every frame, fibres stay inside, attachments ride on their segment, the gluteus maximus lengthens as the hips bend).
+ Origins: OpenStax, <em>Anatomy and Physiology</em> 2e (2022), sections 11.3, 11.5 and 11.6 (read; facts only, no text or figures reused). Insertions and the separation into heads, which OpenStax doesn't give: Gray's Anatomy (above). Fibre arrangement and angles follow the table below (<a class="cite" href="#ref-201">Ward et al. 2009</a> for the lower limb). The line of pull runs between the main head's landmarks. Other muscles (lats, biceps, calf, rectus abdominis, gluteus medius) are still drawn as one belly. Positions along a segment are this figure's drawing of the attachments, not measurements. Tests: <code>ExerciseDemoAnatomyTests</code> (every head starts and ends on its landmark, shapes have area on every frame, fibres stay inside, attachments ride on their segment, the gluteus maximus lengthens as the hips bend).
 </li>
 </ul>
 </li>
@@ -1192,10 +1246,10 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li>Fibre type is not shown: the autopsy study usually cited (M. A. Johnson et al., <em>J Neurol Sci</em> 1973;18:111–29) has no abstract we could read, so no proportions are quoted.
 </li>
 <li><strong>Architecture drawn, by muscle.</strong> The figure and the enlarged fibre drawing in the muscle panel use these arrangements. An angle is drawn and printed only where a study gives a mean; otherwise the arrangement is drawn at a generic slant with no number. Where a muscle has no entry here it is not drawn with fibres.
-<div class="table"><table><thead><tr><th scope="col">Muscle (as drawn)</th><th scope="col">Arrangement</th><th scope="col">Pennation angle</th><th scope="col">Source</th></tr></thead><tbody><tr><td>Quadriceps</td><td>Bipennate (rectus femoris), pennate vasti</td><td>Rectus femoris 13.9°, vastus lateralis 18.4° (cadaver means)</td><td><a class="cite" href="#ref-187">Ward et al. 2009</a>, table 3</td></tr><tr><td>Hamstrings</td><td>Pennate</td><td>Semimembranosus 15.1°, biceps femoris long head 11.6°, semitendinosus 12.9° (cadaver means)</td><td><a class="cite" href="#ref-187">Ward et al. 2009</a>, table 3</td></tr><tr><td>Gluteus maximus</td><td>Parallel, running down and out</td><td>Not drawn: 21.9° ± 26.2° is too variable to show one angle</td><td>Gray's Anatomy; <a class="cite" href="#ref-187">Ward et al. 2009</a> (heaviest muscle, 547 g)</td></tr><tr><td>Gluteus medius</td><td>Fan-shaped</td><td>20.5° (cadaver mean)</td><td><a class="cite" href="#ref-187">Ward et al. 2009</a>, table 3; arrangement Gray's Anatomy</td></tr><tr><td>Calf</td><td>Bipennate</td><td>Soleus 28.3°, medial gastrocnemius 9.9°, lateral 12.0° (cadaver means); in living people the medial gastrocnemius fascicle angle ranged 22–67° with joint position and contraction (ultrasound)</td><td><a class="cite" href="#ref-187">Ward et al. 2009</a>, table 3; Y. Kawakami, Y. Ichinose and T. Fukunaga, <em>J Appl Physiol</em> 1998;85:398–404</td></tr><tr><td>Erector spinae</td><td>Long parallel columns</td><td>None shown</td><td>Gray's Anatomy; fascicles 6.4–14.2 cm, S. L. Delp et al., <em>J Biomech</em> 2001;34:371–75</td></tr><tr><td>Rectus abdominis</td><td>Parallel, split by tendinous bands</td><td>None shown</td><td>Gray's Anatomy; fascicles 28.3 cm on average, <a class="cite" href="#ref-34">Delp et al. 2001</a></td></tr><tr><td>Pectoralis major</td><td>Convergent (fan)</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Deltoid</td><td>Multipennate (middle part)</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Latissimus dorsi</td><td>Parallel, fanning to the arm</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Biceps brachii</td><td>Fusiform</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Triceps brachii</td><td>Pennate</td><td>None shown</td><td>Gray's Anatomy</td></tr></tbody></table></div>
- Upper-limb and shoulder angles: the abstracts of W. M. Murray, T. S. Buchanan and S. L. Delp, <em>J Biomech</em> 2000;33:943–52, and J. Langenderfer et al., <em>Clin Biomech</em> 2004;19:664–70, give no angles, and their tables could not be read, so none is shown. Tendons are drawn in a pale sinew colour; striations bunch and thicken while a muscle shortens and stretch and thin while it lengthens, a drawing of the direction of change, not a measured amount (in vivo shortening of the calf fascicles is shown by <a class="cite" href="#ref-91">Kawakami et al. 1998</a>).
+<div class="table"><table><thead><tr><th scope="col">Muscle (as drawn)</th><th scope="col">Arrangement</th><th scope="col">Pennation angle</th><th scope="col">Source</th></tr></thead><tbody><tr><td>Quadriceps</td><td>Bipennate (rectus femoris), pennate vasti</td><td>Rectus femoris 13.9°, vastus lateralis 18.4° (cadaver means)</td><td><a class="cite" href="#ref-201">Ward et al. 2009</a>, table 3</td></tr><tr><td>Hamstrings</td><td>Pennate</td><td>Semimembranosus 15.1°, biceps femoris long head 11.6°, semitendinosus 12.9° (cadaver means)</td><td><a class="cite" href="#ref-201">Ward et al. 2009</a>, table 3</td></tr><tr><td>Gluteus maximus</td><td>Parallel, running down and out</td><td>Not drawn: 21.9° ± 26.2° is too variable to show one angle</td><td>Gray's Anatomy; <a class="cite" href="#ref-201">Ward et al. 2009</a> (heaviest muscle, 547 g)</td></tr><tr><td>Gluteus medius</td><td>Fan-shaped</td><td>20.5° (cadaver mean)</td><td><a class="cite" href="#ref-201">Ward et al. 2009</a>, table 3; arrangement Gray's Anatomy</td></tr><tr><td>Calf</td><td>Bipennate</td><td>Soleus 28.3°, medial gastrocnemius 9.9°, lateral 12.0° (cadaver means); in living people the medial gastrocnemius fascicle angle ranged 22–67° with joint position and contraction (ultrasound)</td><td><a class="cite" href="#ref-201">Ward et al. 2009</a>, table 3; Y. Kawakami, Y. Ichinose and T. Fukunaga, <em>J Appl Physiol</em> 1998;85:398–404</td></tr><tr><td>Erector spinae</td><td>Long parallel columns</td><td>None shown</td><td>Gray's Anatomy; fascicles 6.4–14.2 cm, S. L. Delp et al., <em>J Biomech</em> 2001;34:371–75</td></tr><tr><td>Rectus abdominis</td><td>Parallel, split by tendinous bands</td><td>None shown</td><td>Gray's Anatomy; fascicles 28.3 cm on average, <a class="cite" href="#ref-35">Delp et al. 2001</a></td></tr><tr><td>Pectoralis major</td><td>Convergent (fan)</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Deltoid</td><td>Multipennate (middle part)</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Latissimus dorsi</td><td>Parallel, fanning to the arm</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Biceps brachii</td><td>Fusiform</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Triceps brachii</td><td>Pennate</td><td>None shown</td><td>Gray's Anatomy</td></tr></tbody></table></div>
+ Upper-limb and shoulder angles: the abstracts of W. M. Murray, T. S. Buchanan and S. L. Delp, <em>J Biomech</em> 2000;33:943–52, and J. Langenderfer et al., <em>Clin Biomech</em> 2004;19:664–70, give no angles, and their tables could not be read, so none is shown. Tendons are drawn in a pale sinew colour; striations bunch and thicken while a muscle shortens and stretch and thin while it lengthens, a drawing of the direction of change, not a measured amount (in vivo shortening of the calf fascicles is shown by <a class="cite" href="#ref-94">Kawakami et al. 1998</a>).
 </li>
-<li>Muscle activity in specific lifts: squat, B. J. Schoenfeld, <em>J Strength Cond Res</em> 2010;24:3497–506, and B. Contreras et al., <em>J Appl Biomech</em> 2016;32:16–22; knee-extensor demand rising with knee bend, R. F. Escamilla, <em>Med Sci Sports Exerc</em> 2001;33:127–41; deadlift, R. F. Escamilla et al., <em>Med Sci Sports Exerc</em> 2002;34:682–88; hip thrust, B. Contreras et al., <em>J Appl Biomech</em> 2015;31:452–58 (and the hip load being greatest near the top, Contreras, Cronin &amp; Schoenfeld 2011, above); pulldown, S. J. Lusk et al., <em>J Strength Cond Res</em> 2010;24:1895–900; the Nordic curl's lowering emphasis, <a class="cite" href="#ref-116">Mjølsnes 2004</a> above.
+<li>Muscle activity in specific lifts: squat, B. J. Schoenfeld, <em>J Strength Cond Res</em> 2010;24:3497–506, and B. Contreras et al., <em>J Appl Biomech</em> 2016;32:16–22; knee-extensor demand rising with knee bend, R. F. Escamilla, <em>Med Sci Sports Exerc</em> 2001;33:127–41; deadlift, R. F. Escamilla et al., <em>Med Sci Sports Exerc</em> 2002;34:682–88; hip thrust, B. Contreras et al., <em>J Appl Biomech</em> 2015;31:452–58 (and the hip load being greatest near the top, Contreras, Cronin &amp; Schoenfeld 2011, above); pulldown, S. J. Lusk et al., <em>J Strength Cond Res</em> 2010;24:1895–900; the Nordic curl's lowering emphasis, <a class="cite" href="#ref-121">Mjølsnes 2004</a> above.
 </li>
 <li>"Where it works hardest" is given for the squat (quadriceps, highest near the bottom), hinges (hamstrings, longest with the hips bent and knees straight, where the load's lever arm about the hip is largest), hip thrust and bridge (glutes, near the top), barbell and dumbbell curls (forearm level), presses (chest stretched at the bottom), calves (soleus doing more with the knee bent) and triceps (long head longer overhead); elsewhere the line is left out rather than guessed.
 </li>
@@ -1203,7 +1257,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Posture guides and cue pins:</strong> a dashed neutral-spine line along the trunk (a straight ankle-to-shoulder line for planks and push-ups), the path the bar or handle travels, a line up from the toes (side) or each foot (front) for knee tracking, and joint-angle arcs at the joints that matter for the lift (no degree values are claimed). Each cue's number is pinned to the body part it names first (knee, hip, back, bar…); cues that name none aren't pinned.
 </li>
-<li><strong>Common faults:</strong> each exercise has one or two, drawn as a wrong figure beside the right one with the fix: knees caving in (front view; dynamic knee valgus, T. E. Hewett et al., <em>Am J Sports Med</em> 2005;33:492–501), a rounded lower back (<a class="cite" href="#ref-112">McGill 2016</a>), arching the lower back, elbows flared straight out in presses (view from above), the bar drifting away from the legs, hips sagging, swinging the body, leaning back or tipping forward, elbows or upper arms drifting, raising too high, bending at the hips in the Nordic curl, and cutting the range short. Each is the opposite of a published cue the exercise already cites; the wrong figures are the right pose with that one change.
+<li><strong>Common faults:</strong> each exercise has one or two, drawn as a wrong figure beside the right one with the fix: knees caving in (front view; dynamic knee valgus, T. E. Hewett et al., <em>Am J Sports Med</em> 2005;33:492–501), a rounded lower back (<a class="cite" href="#ref-117">McGill 2016</a>), arching the lower back, elbows flared straight out in presses (view from above), the bar drifting away from the legs, hips sagging, swinging the body, leaning back or tipping forward, elbows or upper arms drifting, raising too high, bending at the hips in the Nordic curl, and cutting the range short. Each is the opposite of a published cue the exercise already cites; the wrong figures are the right pose with that one change.
 </li>
 <li><strong>Accessibility:</strong> each picture has a VoiceOver label ("Step 1 of 3, Start: …") read in order; the animated figure is hidden from VoiceOver and described by a live line (the step, or e.g. "Standing up: muscles shortening (concentric)"); the scrubber reads its step. Muscles, their mechanics, the concentric/eccentric summary and every fault with its fix are text. At accessibility text sizes the pictures stack with their written positions; colours are system greys, the theme accent and the design system's info and warning colours, so they adapt to dark mode.
 </li>
@@ -1251,11 +1305,13 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Effective sets:</strong> a set counts when it ends 4 or fewer reps from failure, logged or else estimated (the app's existing hard-set rule, <code>TrainingVolume.maxHardRIR</code>, a coaching choice). Hypertrophy improved as sets ended closer to failure (Robinson et al., Sports Med 2024;54:2209–31), but training to momentary failure was not better than stopping short (Refalo et al., Sports Med 2023;53:649–65). Sets with neither a logged nor an estimated RIR still count, as before. Credit is fractional (1 main muscle, ½ helpers), the method Pelland et al. found fitted best (Sports Med 2026;56:481–505). Weekly totals are set against 10–20 (Schoenfeld, Ogborn &amp; Krieger, J Sports Sci 2017;35:1073–82: each weekly set added about 0.37% growth; Pelland 2026: more volume, diminishing returns). The muscle map uses these as an extra input (an unlogged set the watch puts over 4 from failure stops counting), and the effective-sets page names muscles whose logged sets reach 10 but whose effective range doesn't (a hint; the plan isn't changed). Nothing here measures muscle growth.
 </li>
+<li><strong>Body map (Sets / Strength) and Today's glance:</strong> Sets shades each muscle by this week's hard sets, counted fractionally: 1 per set for the exercise's main muscle and 0.5 for each helper, the counting Pelland et al.'s dose-response meta-regressions found fitted best (SportRxiv preprint 2024; Sports Med 2026;56:481–505); which muscles are helpers is a coaching approximation (<code>TrainingVolume.secondary</code>). Rated muscles below about 10 weekly sets are marked and listed (<code>MuscleMap.belowGuide</code>; Schoenfeld, Ogborn &amp; Krieger, J Sports Sci 2017;35:1073–82); calves and core are counted but not rated. Strength shows, per muscle, the weekly best estimated 1-rep max (Epley) of its two most-logged loaded main lifts over 8 weeks, from logged sets only (<code>MuscleStrength</code>); the change from the first to the latest logged week is "up" or "down" past ±2% and "steady" within it (a coaching choice: Epley estimates from different rep counts differ by a few percent), and under two logged weeks shows no trend. The workout card's time is labelled an estimate (<code>DurationEstimate</code>: your own median time per set, else planned sets × (40 s work + the set rest, 2 min when unset)). Protein left is the day's fixed protein target minus what's logged, to the gram (<code>MacroLeft</code>); calories burned never raise it. Today's assistant chips are picked from the day (<code>CoachChips</code>): a food chip when 20 g or more protein is left (about one meal's worth, Schoenfeld &amp; Aragon, J Int Soc Sports Nutr 2018;15:10) or when over the calorie target, a swap chip when a workout is next and none is logged today, and a volume chip once a session is logged this week and rated muscles are under 10 sets. A chip opens the assistant with its question; nothing is sent without the provider and consent the assistant already uses.
+</li>
 <li><strong>Form flags (wrist only; explanations, not diagnoses; design thresholds):</strong> travel under 80% of your usual (median of your earlier sets, else the set's first two reps); lowering in under half the time of the first two reps; a jolt at the turn into the lift over twice your usual and over 40 m/s³. Lower-body exercises point to the phone's camera form check.
 </li>
-<li><strong>Heart-rate recovery:</strong> the fall in heart rate from the end of a set to 60 s into the rest (or to the next set if sooner). Shown as measured, not interpreted.
+<li><strong>Heart-rate recovery:</strong> the fall in heart rate from the end of a set to 60 s into the rest (or to the next set if sooner). Shown as measured, not interpreted. The heart rate is Apple Health's, so it stays on the iPhone that received the set: it isn't in the iCloud copy, the main data file (which device backups include) or an export (<code>SetHeartRate</code>, Shared/Core/DeviceOnlyData.swift).
 </li>
-<li>**Logging sets on the watch (<code>WatchSetLog.swift</code>, <code>Watch/StrengthLogWatch.swift</code>):** weight on the Digital Crown in the equipment's step (barbell 2.5 kg / 5 lb, a pair of the smallest common plates; dumbbell 2 kg / 5 lb; machine and cable stacks 5 kg / 10 lb; kettlebell 4 kg / 10 lb; design choices from common kit, since stacks vary). Prefilled from your last set of the exercise in this workout, else the plan's suggestion (built from last time); reps from the watch's count when it has one, marked so you check them. Each confirmed set goes to the iPhone at once, queued on the watch while the phone is away; request ids per set version stop repeats, and the phone merges by set id, so retries, edits and the whole session sent at the end never double a set. Rest: the routine's rest, else the planner's for the exercise (Hypertrophy.prescription), else 2 minutes; a tap when it's over. Tests: <code>WatchSetLogTests</code>.
+<li><strong>Logging sets on the watch (<code>WatchSetLog.swift</code>, <code>Watch/StrengthLogWatch.swift</code>):</strong> weight on the Digital Crown in the equipment's step (barbell 2.5 kg / 5 lb, a pair of the smallest common plates; dumbbell 2 kg / 5 lb; machine and cable stacks 5 kg / 10 lb; kettlebell 4 kg / 10 lb; design choices from common kit, since stacks vary). Prefilled from your last set of the exercise in this workout, else the plan's suggestion (built from last time); reps from the watch's count when it has one, marked so you check them. Each confirmed set goes to the iPhone at once, queued on the watch while the phone is away; request ids per set version stop repeats, and the phone merges by set id, so retries, edits and the whole session sent at the end never double a set. Rest: the routine's rest, else the planner's for the exercise (Hypertrophy.prescription), else 2 minutes; a tap when it's over. Tests: <code>WatchSetLogTests</code>.
 </li>
 </ul>
 <h2 id="references">References</h2>
@@ -1273,192 +1329,207 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li id="ref-10">Behm et al., "Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review", Appl Physiol Nutr Metab 2016;41(1):1–11</li>
 <li id="ref-11">Bell et al., Sports Med Open 2023;9:87</li>
 <li id="ref-12">Bell L, et al. Front Sports Act Living. 2022;4:1073223. PMID 36619355 <a class="doi" href="https://doi.org/10.3389/fspor.2022.1073223">doi:10.3389/fspor.2022.1073223</a></li>
-<li id="ref-13">Bidargaddi et al., JMIR mHealth uHealth 2018;6:e10123</li>
-<li id="ref-14">Bohannon &amp; Andrews, Physiotherapy 2011;97:182–9</li>
-<li id="ref-15">Bohannon, Age Ageing 1997;26:15–9</li>
-<li id="ref-16">Boreham et al., Br J Sports Med 2005;39:590–3</li>
-<li id="ref-17">Borg, Med Sci Sports Exerc 1982;14:377–81</li>
-<li id="ref-18">Bosquet et al., Med Sci Sports Exerc 2007;39:1358–65</li>
-<li id="ref-19">Buist et al., Am J Sports Med 2008;36:33–9</li>
-<li id="ref-20">Bull et al., Br J Sports Med 2020;54:1451–62</li>
-<li id="ref-21">Byrne et al., MATADOR, Int J Obes 2018;42:129–38</li>
-<li id="ref-22">Cavanagh &amp; Kram, Med Sci Sports Exerc 1989;21:467–79</li>
-<li id="ref-23">Childs et al., Spine 2005;30:1331–4</li>
-<li id="ref-24">Cioffi et al., J Transl Med 2018;16:371</li>
-<li id="ref-25">Coleman et al., PeerJ 2024;12:e16777</li>
-<li id="ref-26">B. Contreras et al., J Appl Biomech 2015;31:452–58</li>
-<li id="ref-27">B. Contreras et al., J Appl Biomech 2016;32:16–22</li>
-<li id="ref-28">B. Contreras, J. Cronin and B. Schoenfeld, "Barbell hip thrust", Strength Cond J 2011;33(5):58–61</li>
-<li id="ref-29">Coppetti et al., Eur J Prev Cardiol 2017;24:1287–1293</li>
-<li id="ref-30">Cunningham, Am J Clin Nutr 1980;33:2372–4</li>
-<li id="ref-31">Cunningham, Am J Clin Nutr 1991;54:963–9</li>
-<li id="ref-32">Daniels and Gilbert, Daniels' Running Formula, 3rd ed., 2014</li>
-<li id="ref-33">Daniels and Gilbert, Oxygen Power, 1979</li>
-<li id="ref-34">S. L. Delp et al., J Biomech 2001;34:371–75</li>
-<li id="ref-35">Deurenberg et al., Br J Nutr 1991;65:105–14</li>
-<li id="ref-36">Dordevic et al., Nutrients 2018;10:1484</li>
-<li id="ref-37">EFSA, EFSA Journal 2010;8(3):1459</li>
-<li id="ref-38">Enes A, De Souza EO, Souza-Junior TP (EDSSJ). Med Sci Sports Exerc. 2024;56(3):553-563. PMID 37796222 <a class="doi" href="https://doi.org/10.1249/MSS.0000000000003317">doi:10.1249/MSS.0000000000003317</a></li>
-<li id="ref-39">Enes A, et al. J Sports Sci. 2025;43(4):381-392. PMID 39869076 <a class="doi" href="https://doi.org/10.1080/02640414.2025.2459003">doi:10.1080/02640414.2025.2459003</a></li>
-<li id="ref-40">R. F. Escamilla et al., Med Sci Sports Exerc 2002;34:682–88</li>
-<li id="ref-41">R. F. Escamilla, Med Sci Sports Exerc 2001;33:127–41</li>
-<li id="ref-42">Essery et al., Disabil Rehabil 2017;39:519–34</li>
-<li id="ref-43">Evenepoel et al., J Med Internet Res 2020;22:e18237</li>
-<li id="ref-44">EWGSOP2, Age Ageing 2019;48:16–31</li>
-<li id="ref-45">FAO 2003, Food energy: methods of analysis and conversion factors, Food and Nutrition Paper 77</li>
-<li id="ref-46">Farrar et al., Pain 2001;94:149–58</li>
-<li id="ref-47">Forbes, Ann N Y Acad Sci 2000;904:359–65</li>
-<li id="ref-48">Forbes, Nutr Rev 1987;45:225–231</li>
-<li id="ref-49">Frankenfield, J Am Diet Assoc 2005;105:775–89</li>
-<li id="ref-50">Fridolfsson et al., Curr Dev Nutr 2025;9:107556</li>
-<li id="ref-51">Frija-Masson et al., JMIR Mhealth Uhealth 2021;9(4</li>
-<li id="ref-52">Frija-Masson et al., JMIR Mhealth Uhealth 2021;9:e22487</li>
-<li id="ref-53">Fritz &amp; Lusardi, J Geriatr Phys Ther 2009;32(2):46–9</li>
-<li id="ref-54">Gabbett, Br J Sports Med 2016;50:273–80</li>
-<li id="ref-55">Garber et al., Med Sci Sports Exerc 2011;43:1334–59</li>
-<li id="ref-56">Garthe et al., Eur J Sport Sci 2013;13:295–303</li>
-<li id="ref-57">Garthe et al., IJSNEM 2011;21:97–104</li>
-<li id="ref-58">Gillinov et al., Med Sci Sports Exerc 2017;49:1697–1703</li>
-<li id="ref-59">Golden et al., Pediatrics 2016;138(3):e20161649</li>
-<li id="ref-60">González-Badillo &amp; Sánchez-Medina, Int J Sports Med 2010;31:347–52 (GBM). </li>
-<li id="ref-61">González-Badillo et al., Int J Sports Med 2017;38:217–25</li>
-<li id="ref-62">Guellich, Seiler and Emrich, Int J Sports Physiol Perform 2009;4:448–60 (GSE). </li>
-<li id="ref-63">Guy et al., Health Serv Res 2012;47:614–32</li>
-<li id="ref-64">Hall, Br J Nutr 2007;97:1059–63</li>
-<li id="ref-65">Hall, Int J Obes 2008;32:573–576</li>
-<li id="ref-66">Hall, Int J Obes 2008;32:573–6</li>
-<li id="ref-67">Harvie et al., Int J Obes 2011;35:714–27</li>
-<li id="ref-68">Haugen ME, et al. BMC Sports Sci Med Rehabil. 2023;15(1):103. PMID 37582807 <a class="doi" href="https://doi.org/10.1186/s13102-023-00713-4">doi:10.1186/s13102-023-00713-4</a></li>
-<li id="ref-69">Heiderscheit et al., Med Sci Sports Exerc 2011;43:296–302</li>
-<li id="ref-70">Helgerud et al., Med Sci Sports Exerc 2007;39:665–71</li>
-<li id="ref-71">Helms et al., Int J Sport Nutr Exerc Metab 2014;24:127–38</li>
-<li id="ref-72">Helms et al., J Int Soc Sports Nutr 2014;11:20</li>
-<li id="ref-73">Helms et al., J Sports Med Phys Fitness 2015;55:164–78</li>
-<li id="ref-74">Helms, Aragon &amp; Fitschen, JISSN 2014;11:20 (HAF). </li>
-<li id="ref-75">Herrmann et al., J Sport Health Sci 2024</li>
-<li id="ref-76">T. E. Hewett et al., Am J Sports Med 2005;33:492–501</li>
-<li id="ref-77">Hind &amp; Oldroyd, Eur J Clin Nutr 2013;67:1331–3</li>
-<li id="ref-78">Hind et al., Eur J Clin Nutr 2011;65:140–2</li>
-<li id="ref-79">Hind et al., J Clin Densitom 2010;13:413–7</li>
-<li id="ref-80">Horn et al., J Orthop Sports Phys Ther 2012;42:30–42</li>
-<li id="ref-81">Ikizler et al., Am J Kidney Dis 2020;76(3 Suppl 1):S1–S107</li>
-<li id="ref-82">Impellizzeri et al., Int J Sports Physiol Perform 2020;15:907–13</li>
-<li id="ref-83">Institute of Medicine, Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids, 2005</li>
-<li id="ref-84">Institute of Medicine, DRIs for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids, 2002/2005</li>
-<li id="ref-85">IOM, Weight Gain During Pregnancy: Reexamining the Guidelines (2009)</li>
-<li id="ref-86">Iraki et al., Sports 2019;7:154</li>
-<li id="ref-87">ISCD, 2023 ISCD Official Positions – Adult, 2023</li>
-<li id="ref-88">Jastreboff et al., N Engl J Med 2022;387:205–16</li>
-<li id="ref-89">JMIR Mhealth Uhealth 2021;9(4):e22487</li>
-<li id="ref-90">M. A. Johnson et al., J Neurol Sci 1973;18:111–29</li>
-<li id="ref-91">Y. Kawakami, Y. Ichinose and T. Fukunaga, J Appl Physiol 1998;85:398–404</li>
-<li id="ref-92">Kay &amp; Blazevich, "Effect of acute static stretch on maximal muscle performance: a systematic review", Med Sci Sports Exerc 2012;44(1):154–164</li>
-<li id="ref-93">Keytel et al., J Sports Sci 2005;23:289–97</li>
-<li id="ref-94">Knapik, Reynolds and Harman, Mil Med 2004;169:45–56 (KRH). </li>
-<li id="ref-95">Kouri et al., Clin J Sport Med 1995;5:223–8</li>
-<li id="ref-96">Kubo, Ikebukuro and Yata, Eur J Appl Physiol 2019;119:1933–42 (KIY). </li>
-<li id="ref-97">Lally et al., Eur J Soc Psychol 2010;40:998–1009</li>
-<li id="ref-98">J. Langenderfer et al., Clin Biomech 2004;19:664–70</li>
-<li id="ref-99">Larsen S, et al. Front Physiol. 2025;16:1611468. PMID 40692697 <a class="doi" href="https://doi.org/10.3389/fphys.2025.1611468">doi:10.3389/fphys.2025.1611468</a></li>
-<li id="ref-100">LeSuer et al., J Strength Cond Res 1997;11:211–3</li>
-<li id="ref-101">Lichtman et al., N Engl J Med 1992;327:1893–8</li>
-<li id="ref-102">R. L. Lieber and J. Fridén, Muscle Nerve 2000;23:1647–66</li>
-<li id="ref-103">Liu et al., NEJM 2022;386:1495–1504</li>
-<li id="ref-104">Lolli et al., Br J Sports Med 2019;53:921–2</li>
-<li id="ref-105">Londeree, Med Sci Sports Exerc 1997;29:837–43</li>
-<li id="ref-106">Lopez et al., Med Sci Sports Exerc 2021;53:1206–16</li>
-<li id="ref-107">Loucks &amp; Thuma, J Clin Endocrinol Metab 2003;88:297–311</li>
-<li id="ref-108">Lovelady et al., N Engl J Med 2000;342:449–53</li>
-<li id="ref-109">Lowe et al., JAMA Intern Med 2020;180:1491–9</li>
-<li id="ref-110">S. J. Lusk et al., J Strength Cond Res 2010;24:1895–900</li>
-<li id="ref-111">Martin et al., Am J Clin Nutr 2019;110:583–92</li>
-<li id="ref-112">S. McGill, Low Back Disorders, 3rd ed. (Human Kinetics 2016)</li>
-<li id="ref-113">McLester et al., J Clin Densitom 2020;23:443–450</li>
-<li id="ref-114">Merry et al., PLoS One 2019;14:e0219890</li>
-<li id="ref-115">Mifflin et al., Am J Clin Nutr 1990;51:241–7</li>
-<li id="ref-116">R. Mjølsnes et al., Scand J Med Sci Sports 2004;14:311–17</li>
-<li id="ref-117">Moritz, J Geodesy 2000;74:128–33</li>
-<li id="ref-118">Morton et al., Br J Sports Med 2018;52:376–84</li>
-<li id="ref-119">Morton, Fitz-Clarke &amp; Banister, J Appl Physiol 1990;69:1171–7 (MFCB). </li>
-<li id="ref-120">Morán-Navarro et al., J Strength Cond Res 2019;33:1496–504</li>
-<li id="ref-121">Mountjoy et al., Br J Sports Med 2023;57:1073–97</li>
-<li id="ref-122">Murphy et al., Prev Med 2007;44:377–85</li>
-<li id="ref-123">W. M. Murray, T. S. Buchanan and S. L. Delp, J Biomech 2000;33:943–52</li>
-<li id="ref-124">Müller &amp; Bosy-Westphal, Obesity 2013;21:218–28</li>
-<li id="ref-125">National Academies, Dietary Reference Intakes for Sodium and Potassium, 2019</li>
-<li id="ref-126">National Academies, DRIs for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids (2002/2005)</li>
-<li id="ref-127">National Academies, DRIs for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline (1998)</li>
-<li id="ref-128">National Academies, DRIs for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc (2001)</li>
-<li id="ref-129">National Academies, DRIs for Vitamin C, Vitamin E, Selenium, and Carotenoids (2000)</li>
-<li id="ref-130">Neal et al., J Appl Physiol 2013;114:461–71</li>
-<li id="ref-131">Nedeltcheva et al., Ann Intern Med 2010;153:435–41</li>
-<li id="ref-132">D. A. Neumann, Kinesiology of the Musculoskeletal System, 3rd ed., Elsevier 2017</li>
-<li id="ref-133">Nielsen et al., J Orthop Sports Phys Ther 2014;44:739–47</li>
-<li id="ref-134">Nowitz &amp; Monahan, J Med Imaging Radiat Oncol 2018;62:179–82</li>
-<li id="ref-135">O'Driscoll et al., Br J Sports Med 2020;54:332–40</li>
-<li id="ref-136">Orange et al., J Strength Cond Res 2019;33:2398–408</li>
-<li id="ref-137">Orsama, Obes Facts 2014;7:36–47</li>
-<li id="ref-138">Ota et al., Gait Posture 2020;80:62–67</li>
-<li id="ref-139">Paluch et al., Lancet Public Health 2022;7:e219–28</li>
-<li id="ref-140">Pareja-Blanco et al., Scand J Med Sci Sports 2017;27:724–35</li>
-<li id="ref-141">Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC (PRRHZ). Sports Med. 2026;56(2):481-505. PMID 41343037 <a class="doi" href="https://doi.org/10.1007/s40279-025-02344-w">doi:10.1007/s40279-025-02344-w</a></li>
-<li id="ref-142">Plotkin D, et al. PeerJ. 2022;10:e14142. PMID 36199287 <a class="doi" href="https://doi.org/10.7717/peerj.14142">doi:10.7717/peerj.14142</a></li>
-<li id="ref-143">Pontzer et al., Curr Biol 2016;26:410–7</li>
-<li id="ref-144">Racette, Obesity 2008;16:1826–30</li>
-<li id="ref-145">Reed and Pipe, Curr Opin Cardiol 2014;29:475–80</li>
-<li id="ref-146">Refalo et al., Sports Med 2023;53:649–65</li>
-<li id="ref-147">Refalo MC, et al. J Sports Sci. 2024;42(1):85-101. PMID 38393985 <a class="doi" href="https://doi.org/10.1080/02640414.2024.2321021">doi:10.1080/02640414.2024.2321021</a></li>
-<li id="ref-148">Reynolds et al., J Strength Cond Res 2006;20:584–92</li>
-<li id="ref-149">Riegel, American Scientist 1981;69:285–90</li>
-<li id="ref-150">Robinson et al., Sports Med 2024;54:2209–31</li>
-<li id="ref-151">Rodríguez-Rosell et al., J Strength Cond Res 2020;34:2537–47</li>
-<li id="ref-152">Rolls, Physiol Behav 2009;97:609–15</li>
-<li id="ref-153">Romero-Corral et al., Int J Obes 2008;32:959–66</li>
-<li id="ref-154">Rosenbaum &amp; Leibel, Int J Obes 2010;34:S47–55</li>
-<li id="ref-155">Rothman, Int J Obes 2008;32:S56–S59</li>
-<li id="ref-156">Roza &amp; Shizgal, Am J Clin Nutr 1984;40:168–82</li>
-<li id="ref-157">Sanghvi et al., Am J Clin Nutr 2015;102:353–8</li>
-<li id="ref-158">Sawka et al., Med Sci Sports Exerc 2007;39(2):377–90</li>
-<li id="ref-159">Schoenfeld and Grgic, SAGE Open Med 2020;8:2050312120901559</li>
-<li id="ref-160">Schoenfeld BJ, et al. Med Sci Sports Exerc. 2019;51(1):94-103. PMID 30153194 <a class="doi" href="https://doi.org/10.1249/MSS.0000000000001764">doi:10.1249/MSS.0000000000001764</a></li>
-<li id="ref-161">Schoenfeld et al., J Strength Cond Res 2016;30:1805–12</li>
-<li id="ref-162">Schoenfeld et al., J Strength Cond Res 2017;31:3508–23</li>
-<li id="ref-163">B. J. Schoenfeld, J Strength Cond Res 2010;24:3497–506</li>
-<li id="ref-164">Schoenfeld, Ogborn and Krieger, J Sports Sci 2017;35:1073–82 (SOK). </li>
-<li id="ref-165">Schoenfeld, Ogborn and Krieger, Sports Med 2015;45:577–85 (SOK). </li>
-<li id="ref-166">Schoenfeld, Ogborn and Krieger, Sports Med 2016;46:1689–97 (SOK). </li>
-<li id="ref-167">Schwanbeck SR, et al. J Strength Cond Res. 2020;34(7):1851-1859. PMID 32358310 <a class="doi" href="https://doi.org/10.1519/JSC.0000000000003349">doi:10.1519/JSC.0000000000003349</a></li>
-<li id="ref-168">Seiler, Int J Sports Physiol Perform 2010;5:276–91</li>
-<li id="ref-169">Shcherbina et al., J Pers Med 2017;7:3</li>
-<li id="ref-170">Singer A, et al. Front Sports Act Living. 2024;6:1429789. PMID 39205815 <a class="doi" href="https://doi.org/10.3389/fspor.2024.1429789">doi:10.3389/fspor.2024.1429789</a></li>
-<li id="ref-171">Sinnott, Sky Telesc 1984;68:159</li>
-<li id="ref-172">S. Standring (ed.), Gray's Anatomy, 42nd ed., Elsevier 2020</li>
-<li id="ref-173">Stratford et al., Physiother Can 1995;47(4):258–63</li>
-<li id="ref-174">Studenski et al., J Gerontol A Biol Sci Med Sci 2014;69:547–58</li>
-<li id="ref-175">Studenski et al., JAMA 2011;305:50–8</li>
-<li id="ref-176">Stöggl and Sperlich, Front Physiol 2014;5:33</li>
-<li id="ref-177">Sánchez-Medina and González-Badillo, Med Sci Sports Exerc 2011;43:1725–34 (MGB). </li>
-<li id="ref-178">Sánchez-Moreno et al., Int J Sports Physiol Perform 2017;12:1378–84</li>
-<li id="ref-179">Tanaka et al., J Am Coll Cardiol 2001;37:153–6</li>
-<li id="ref-180">Tanaka, Sports Med 2009;39:377–87</li>
-<li id="ref-181">Tanda, J Hum Sport Exerc 2011;6:511–20</li>
-<li id="ref-182">Trexler, Smith-Ryan &amp; Norton, JISSN 2014;11:7 (TSRN). </li>
-<li id="ref-183">Urban et al., J Acad Nutr Diet 2016;116:590–598</li>
-<li id="ref-184">Urban et al., JAMA 2011;306:287–293</li>
-<li id="ref-185">van Diggelen &amp; Enge, ION GNSS+ 2015</li>
-<li id="ref-186">Vickers and Vertosick, BMC Sports Sci Med Rehabil 2016;8:26</li>
-<li id="ref-187">S. R. Ward, C. M. Eng, L. H. Smallwood and R. L. Lieber, Clin Orthop Relat Res 2009;467:1074–82</li>
-<li id="ref-188">Watson et al., Sleep 2015;38:843–4</li>
-<li id="ref-189">Weinsier et al., Am J Med 1995;98:115–7</li>
-<li id="ref-190">Westenhoefer, Stunkard &amp; Pudel, Int J Eat Disord 1999;26:53–64 (WSP). </li>
-<li id="ref-191">Westerterp, Nutr Metab 2004;1:5</li>
-<li id="ref-192">White et al., Obstet Gynecol Int 2011;2011:138451</li>
-<li id="ref-193">Whittaker &amp; Wu, J Steroid Biochem Mol Biol 2021;210:105878</li>
-<li id="ref-194">Wilding et al., N Engl J Med 2021;384:989–1002</li>
-<li id="ref-195">Wilson et al., J Strength Cond Res 2012;26:2293–307</li>
-<li id="ref-196">D. A. Winter, Biomechanics and Motor Control of Human Movement, 4th ed., Wiley 2009</li>
-<li id="ref-197">Wishnofsky, Am J Clin Nutr 1958;6:542–6</li>
-<li id="ref-198">Zourdos et al., J Strength Cond Res 2016;30:267–75</li>
+<li id="ref-13">Bickel, Cross &amp; Bamman, Med Sci Sports Exerc 2011;43:1177–87 (BCB). </li>
+<li id="ref-14">Bidargaddi et al., JMIR mHealth uHealth 2018;6:e10123</li>
+<li id="ref-15">Bohannon &amp; Andrews, Physiotherapy 2011;97:182–9</li>
+<li id="ref-16">Bohannon, Age Ageing 1997;26:15–9</li>
+<li id="ref-17">Boreham et al., Br J Sports Med 2005;39:590–3</li>
+<li id="ref-18">Borg, Med Sci Sports Exerc 1982;14:377–81</li>
+<li id="ref-19">Bosquet et al., Med Sci Sports Exerc 2007;39:1358–65</li>
+<li id="ref-20">Buist et al., Am J Sports Med 2008;36:33–9</li>
+<li id="ref-21">Bull et al., Br J Sports Med 2020;54:1451–62</li>
+<li id="ref-22">Byrne et al., MATADOR, Int J Obes 2018;42:129–38</li>
+<li id="ref-23">Cavanagh &amp; Kram, Med Sci Sports Exerc 1989;21:467–79</li>
+<li id="ref-24">Childs et al., Spine 2005;30:1331–4</li>
+<li id="ref-25">Cioffi et al., J Transl Med 2018;16:371</li>
+<li id="ref-26">Coleman et al., PeerJ 2024;12:e16777</li>
+<li id="ref-27">B. Contreras et al., J Appl Biomech 2015;31:452–58</li>
+<li id="ref-28">B. Contreras et al., J Appl Biomech 2016;32:16–22</li>
+<li id="ref-29">B. Contreras, J. Cronin and B. Schoenfeld, "Barbell hip thrust", Strength Cond J 2011;33(5):58–61</li>
+<li id="ref-30">Coppetti et al., Eur J Prev Cardiol 2017;24:1287–1293</li>
+<li id="ref-31">Cunningham, Am J Clin Nutr 1980;33:2372–4</li>
+<li id="ref-32">Cunningham, Am J Clin Nutr 1991;54:963–9</li>
+<li id="ref-33">Daniels and Gilbert, Daniels' Running Formula, 3rd ed., 2014</li>
+<li id="ref-34">Daniels and Gilbert, Oxygen Power, 1979</li>
+<li id="ref-35">S. L. Delp et al., J Biomech 2001;34:371–75</li>
+<li id="ref-36">Deurenberg et al., Br J Nutr 1991;65:105–14</li>
+<li id="ref-37">Dordevic et al., Nutrients 2018;10:1484</li>
+<li id="ref-38">EFSA, EFSA Journal 2010;8(3):1459</li>
+<li id="ref-39">Enes A, De Souza EO, Souza-Junior TP (EDSSJ). Med Sci Sports Exerc. 2024;56(3):553-563. PMID 37796222 <a class="doi" href="https://doi.org/10.1249/MSS.0000000000003317">doi:10.1249/MSS.0000000000003317</a></li>
+<li id="ref-40">Enes A, et al. J Sports Sci. 2025;43(4):381-392. PMID 39869076 <a class="doi" href="https://doi.org/10.1080/02640414.2025.2459003">doi:10.1080/02640414.2025.2459003</a></li>
+<li id="ref-41">R. F. Escamilla et al., Med Sci Sports Exerc 2002;34:682–88</li>
+<li id="ref-42">R. F. Escamilla, Med Sci Sports Exerc 2001;33:127–41</li>
+<li id="ref-43">Essery et al., Disabil Rehabil 2017;39:519–34</li>
+<li id="ref-44">Evenepoel et al., J Med Internet Res 2020;22:e18237</li>
+<li id="ref-45">EWGSOP2, Age Ageing 2019;48:16–31</li>
+<li id="ref-46">FAO 2003, Food energy: methods of analysis and conversion factors, Food and Nutrition Paper 77</li>
+<li id="ref-47">Farrar et al., Pain 2001;94:149–58</li>
+<li id="ref-48">Forbes, Ann N Y Acad Sci 2000;904:359–65</li>
+<li id="ref-49">Forbes, Nutr Rev 1987;45:225–231</li>
+<li id="ref-50">Frankenfield, J Am Diet Assoc 2005;105:775–89</li>
+<li id="ref-51">Fridolfsson et al., Curr Dev Nutr 2025;9:107556</li>
+<li id="ref-52">Frija-Masson et al., JMIR Mhealth Uhealth 2021;9(4</li>
+<li id="ref-53">Frija-Masson et al., JMIR Mhealth Uhealth 2021;9:e22487</li>
+<li id="ref-54">Fritz &amp; Lusardi, J Geriatr Phys Ther 2009;32(2):46–9</li>
+<li id="ref-55">Gabbett, Br J Sports Med 2016;50:273–80</li>
+<li id="ref-56">Garber et al., Med Sci Sports Exerc 2011;43:1334–59</li>
+<li id="ref-57">Garthe et al., Eur J Sport Sci 2013;13:295–303</li>
+<li id="ref-58">Garthe et al., IJSNEM 2011;21:97–104</li>
+<li id="ref-59">Gillinov et al., Med Sci Sports Exerc 2017;49:1697–1703</li>
+<li id="ref-60">Golden et al., Pediatrics 2016;138(3):e20161649</li>
+<li id="ref-61">González-Badillo &amp; Sánchez-Medina, Int J Sports Med 2010;31:347–52 (GBM). </li>
+<li id="ref-62">González-Badillo et al., Int J Sports Med 2017;38:217–25</li>
+<li id="ref-63">Guellich, Seiler and Emrich, Int J Sports Physiol Perform 2009;4:448–60 (GSE). </li>
+<li id="ref-64">Guy et al., Health Serv Res 2012;47:614–32</li>
+<li id="ref-65">Hall, Br J Nutr 2007;97:1059–63</li>
+<li id="ref-66">Hall, Int J Obes 2008;32:573–576</li>
+<li id="ref-67">Hall, Int J Obes 2008;32:573–6</li>
+<li id="ref-68">Hannuksela &amp; Ellahham, Am J Med 2001;110:118–26</li>
+<li id="ref-69">Harvie et al., Int J Obes 2011;35:714–27</li>
+<li id="ref-70">Haugen ME, et al. BMC Sports Sci Med Rehabil. 2023;15(1):103. PMID 37582807 <a class="doi" href="https://doi.org/10.1186/s13102-023-00713-4">doi:10.1186/s13102-023-00713-4</a></li>
+<li id="ref-71">Heiderscheit et al., Med Sci Sports Exerc 2011;43:296–302</li>
+<li id="ref-72">Helgerud et al., Med Sci Sports Exerc 2007;39:665–71</li>
+<li id="ref-73">Helms et al., Int J Sport Nutr Exerc Metab 2014;24:127–38</li>
+<li id="ref-74">Helms et al., J Int Soc Sports Nutr 2014;11:20</li>
+<li id="ref-75">Helms et al., J Sports Med Phys Fitness 2015;55:164–78</li>
+<li id="ref-76">Helms, Aragon &amp; Fitschen, JISSN 2014;11:20 (HAF). </li>
+<li id="ref-77">Herrmann et al., J Sport Health Sci 2024;13(1):6–12</li>
+<li id="ref-78">T. E. Hewett et al., Am J Sports Med 2005;33:492–501</li>
+<li id="ref-79">Hind &amp; Oldroyd, Eur J Clin Nutr 2013;67:1331–3</li>
+<li id="ref-80">Hind et al., Eur J Clin Nutr 2011;65:140–2</li>
+<li id="ref-81">Hind et al., J Clin Densitom 2010;13:413–7</li>
+<li id="ref-82">Horn et al., J Orthop Sports Phys Ther 2012;42:30–42</li>
+<li id="ref-83">Hussain &amp; Cohen, Evid Based Complement Alternat Med 2018;2018:1857413</li>
+<li id="ref-84">Ikizler et al., Am J Kidney Dis 2020;76(3 Suppl 1):S1–S107</li>
+<li id="ref-85">Impellizzeri et al., Int J Sports Physiol Perform 2020;15:907–13</li>
+<li id="ref-86">Institute of Medicine, Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids, 2005</li>
+<li id="ref-87">Institute of Medicine, DRIs for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids, 2002/2005</li>
+<li id="ref-88">IOM, Weight Gain During Pregnancy: Reexamining the Guidelines (2009)</li>
+<li id="ref-89">Iraki et al., Sports 2019;7:154</li>
+<li id="ref-90">ISCD, 2023 ISCD Official Positions – Adult, 2023</li>
+<li id="ref-91">Jastreboff et al., N Engl J Med 2022;387:205–16</li>
+<li id="ref-92">JMIR Mhealth Uhealth 2021;9(4):e22487</li>
+<li id="ref-93">M. A. Johnson et al., J Neurol Sci 1973;18:111–29</li>
+<li id="ref-94">Y. Kawakami, Y. Ichinose and T. Fukunaga, J Appl Physiol 1998;85:398–404</li>
+<li id="ref-95">Kay &amp; Blazevich, "Effect of acute static stretch on maximal muscle performance: a systematic review", Med Sci Sports Exerc 2012;44(1):154–164</li>
+<li id="ref-96">Keytel et al., J Sports Sci 2005;23:289–97</li>
+<li id="ref-97">Knapik, Reynolds and Harman, Mil Med 2004;169:45–56 (KRH). </li>
+<li id="ref-98">Kouri et al., Clin J Sport Med 1995;5:223–8</li>
+<li id="ref-99">Kubo, Ikebukuro and Yata, Eur J Appl Physiol 2019;119:1933–42 (KIY). </li>
+<li id="ref-100">Kukkonen-Harjula &amp; Kauppinen, Int J Circumpolar Health 2006;65:195–205 (KHK). </li>
+<li id="ref-101">Lally et al., Eur J Soc Psychol 2010;40:998–1009</li>
+<li id="ref-102">J. Langenderfer et al., Clin Biomech 2004;19:664–70</li>
+<li id="ref-103">Larsen S, et al. Front Physiol. 2025;16:1611468. PMID 40692697 <a class="doi" href="https://doi.org/10.3389/fphys.2025.1611468">doi:10.3389/fphys.2025.1611468</a></li>
+<li id="ref-104">Laukkanen et al., JAMA Intern Med 2015;175:542–8</li>
+<li id="ref-105">LeSuer et al., J Strength Cond Res 1997;11:211–3</li>
+<li id="ref-106">Lichtman et al., N Engl J Med 1992;327:1893–8</li>
+<li id="ref-107">R. L. Lieber and J. Fridén, Muscle Nerve 2000;23:1647–66</li>
+<li id="ref-108">Liu et al., NEJM 2022;386:1495–1504</li>
+<li id="ref-109">Lolli et al., Br J Sports Med 2019;53:921–2</li>
+<li id="ref-110">Londeree, Med Sci Sports Exerc 1997;29:837–43</li>
+<li id="ref-111">Lopez et al., Med Sci Sports Exerc 2021;53:1206–16</li>
+<li id="ref-112">Loucks &amp; Thuma, J Clin Endocrinol Metab 2003;88:297–311</li>
+<li id="ref-113">Lovelady et al., N Engl J Med 2000;342:449–53</li>
+<li id="ref-114">Lowe et al., JAMA Intern Med 2020;180:1491–9</li>
+<li id="ref-115">S. J. Lusk et al., J Strength Cond Res 2010;24:1895–900</li>
+<li id="ref-116">Martin et al., Am J Clin Nutr 2019;110:583–92</li>
+<li id="ref-117">S. McGill, Low Back Disorders, 3rd ed. (Human Kinetics 2016)</li>
+<li id="ref-118">McLester et al., J Clin Densitom 2020;23:443–450</li>
+<li id="ref-119">Merry et al., PLoS One 2019;14:e0219890</li>
+<li id="ref-120">Mifflin et al., Am J Clin Nutr 1990;51:241–7</li>
+<li id="ref-121">R. Mjølsnes et al., Scand J Med Sci Sports 2004;14:311–17</li>
+<li id="ref-122">Moritz, J Geodesy 2000;74:128–33</li>
+<li id="ref-123">Morton et al., Br J Sports Med 2018;52:376–84</li>
+<li id="ref-124">Morton, Fitz-Clarke &amp; Banister, J Appl Physiol 1990;69:1171–7 (MFCB). </li>
+<li id="ref-125">Morán-Navarro et al., J Strength Cond Res 2019;33:1496–504</li>
+<li id="ref-126">Mountjoy et al., Br J Sports Med 2023;57:1073–97</li>
+<li id="ref-127">Murphy &amp; Koehler, Scand J Med Sci Sports 2022;32:125–37</li>
+<li id="ref-128">Murphy et al., Prev Med 2007;44:377–85</li>
+<li id="ref-129">W. M. Murray, T. S. Buchanan and S. L. Delp, J Biomech 2000;33:943–52</li>
+<li id="ref-130">Müller &amp; Bosy-Westphal, Obesity 2013;21:218–28</li>
+<li id="ref-131">National Academies, Dietary Reference Intakes for Sodium and Potassium, 2019</li>
+<li id="ref-132">National Academies, DRIs for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids (2002/2005)</li>
+<li id="ref-133">National Academies, DRIs for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline (1998)</li>
+<li id="ref-134">National Academies, DRIs for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc (2001)</li>
+<li id="ref-135">National Academies, DRIs for Vitamin C, Vitamin E, Selenium, and Carotenoids (2000)</li>
+<li id="ref-136">Neal et al., J Appl Physiol 2013;114:461–71</li>
+<li id="ref-137">Nedeltcheva et al., Ann Intern Med 2010;153:435–41</li>
+<li id="ref-138">D. A. Neumann, Kinesiology of the Musculoskeletal System, 3rd ed., Elsevier 2017</li>
+<li id="ref-139">Nielsen et al., J Orthop Sports Phys Ther 2014;44:739–47</li>
+<li id="ref-140">Nowitz &amp; Monahan, J Med Imaging Radiat Oncol 2018;62:179–82</li>
+<li id="ref-141">O'Driscoll et al., Br J Sports Med 2020;54:332–40</li>
+<li id="ref-142">Orange et al., J Strength Cond Res 2019;33:2398–408</li>
+<li id="ref-143">Orsama, Obes Facts 2014;7:36–47</li>
+<li id="ref-144">Ota et al., Gait Posture 2020;80:62–67</li>
+<li id="ref-145">Paluch et al., Lancet Public Health 2022;7:e219–28</li>
+<li id="ref-146">Pareja-Blanco et al., Scand J Med Sci Sports 2017;27:724–35</li>
+<li id="ref-147">Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC (PRRHZ). Sports Med. 2026;56(2):481-505. PMID 41343037 <a class="doi" href="https://doi.org/10.1007/s40279-025-02344-w">doi:10.1007/s40279-025-02344-w</a></li>
+<li id="ref-148">Phys Ther Sci 2016;28(6):1795–1800</li>
+<li id="ref-149">Plotkin D, et al. PeerJ. 2022;10:e14142. PMID 36199287 <a class="doi" href="https://doi.org/10.7717/peerj.14142">doi:10.7717/peerj.14142</a></li>
+<li id="ref-150">Pontzer et al., Curr Biol 2016;26:410–7</li>
+<li id="ref-151">Racette, Obesity 2008;16:1826–30</li>
+<li id="ref-152">Reed and Pipe, Curr Opin Cardiol 2014;29:475–80</li>
+<li id="ref-153">Refalo et al., Sports Med 2023;53:649–65</li>
+<li id="ref-154">Refalo MC, et al. J Sports Sci. 2024;42(1):85-101. PMID 38393985 <a class="doi" href="https://doi.org/10.1080/02640414.2024.2321021">doi:10.1080/02640414.2024.2321021</a></li>
+<li id="ref-155">Reynolds et al., J Strength Cond Res 2006;20:584–92</li>
+<li id="ref-156">Riegel, American Scientist 1981;69:285–90</li>
+<li id="ref-157">Roberts et al., J Physiol 2015;593:4285–301</li>
+<li id="ref-158">Robinson et al., Sports Med 2024;54:2209–31</li>
+<li id="ref-159">Rodríguez-Rosell et al., J Strength Cond Res 2020;34:2537–47</li>
+<li id="ref-160">Rolls, Physiol Behav 2009;97:609–15</li>
+<li id="ref-161">Romero-Corral et al., Int J Obes 2008;32:959–66</li>
+<li id="ref-162">Rosenbaum &amp; Leibel, Int J Obes 2010;34:S47–55</li>
+<li id="ref-163">Rothman, Int J Obes 2008;32:S56–S59</li>
+<li id="ref-164">Roza &amp; Shizgal, Am J Clin Nutr 1984;40:168–82</li>
+<li id="ref-165">Sanghvi et al., Am J Clin Nutr 2015;102:353–8</li>
+<li id="ref-166">Sawka et al., Med Sci Sports Exerc 2007;39(2):377–90</li>
+<li id="ref-167">Schoenfeld &amp; Aragon, J Int Soc Sports Nutr 2018;15:10</li>
+<li id="ref-168">Schoenfeld and Grgic, SAGE Open Med 2020;8:2050312120901559</li>
+<li id="ref-169">Schoenfeld BJ, et al. Med Sci Sports Exerc. 2019;51(1):94-103. PMID 30153194 <a class="doi" href="https://doi.org/10.1249/MSS.0000000000001764">doi:10.1249/MSS.0000000000001764</a></li>
+<li id="ref-170">Schoenfeld et al., J Strength Cond Res 2016;30:1805–12</li>
+<li id="ref-171">Schoenfeld et al., J Strength Cond Res 2017;31:3508–23</li>
+<li id="ref-172">B. J. Schoenfeld, J Strength Cond Res 2010;24:3497–506</li>
+<li id="ref-173">Schoenfeld, Ogborn and Krieger, J Sports Sci 2017;35:1073–82 (SOK). </li>
+<li id="ref-174">Schoenfeld, Ogborn and Krieger, Sports Med 2015;45:577–85 (SOK). </li>
+<li id="ref-175">Schoenfeld, Ogborn and Krieger, Sports Med 2016;46:1689–97 (SOK). </li>
+<li id="ref-176">Schwanbeck SR, et al. J Strength Cond Res. 2020;34(7):1851-1859. PMID 32358310 <a class="doi" href="https://doi.org/10.1519/JSC.0000000000003349">doi:10.1519/JSC.0000000000003349</a></li>
+<li id="ref-177">Seiler, Int J Sports Physiol Perform 2010;5:276–91</li>
+<li id="ref-178">Shattock &amp; Tipton, J Physiol 2012;590:3219–30</li>
+<li id="ref-179">Shcherbina et al., J Pers Med 2017;7:3</li>
+<li id="ref-180">Singer A, et al. Front Sports Act Living. 2024;6:1429789. PMID 39205815 <a class="doi" href="https://doi.org/10.3389/fspor.2024.1429789">doi:10.3389/fspor.2024.1429789</a></li>
+<li id="ref-181">Sinnott, Sky Telesc 1984;68:159</li>
+<li id="ref-182">S. Standring (ed.), Gray's Anatomy, 42nd ed., Elsevier 2020</li>
+<li id="ref-183">Stratford et al., Physiother Can 1995;47(4):258–63</li>
+<li id="ref-184">Studenski et al., J Gerontol A Biol Sci Med Sci 2014;69:547–58</li>
+<li id="ref-185">Studenski et al., JAMA 2011;305:50–8</li>
+<li id="ref-186">Stöggl and Sperlich, Front Physiol 2014;5:33</li>
+<li id="ref-187">Sánchez-Medina and González-Badillo, Med Sci Sports Exerc 2011;43:1725–34 (MGB). </li>
+<li id="ref-188">Sánchez-Moreno et al., Int J Sports Physiol Perform 2017;12:1378–84</li>
+<li id="ref-189">Tanaka et al., J Am Coll Cardiol 2001;37:153–6</li>
+<li id="ref-190">Tanaka, Sports Med 2009;39:377–87</li>
+<li id="ref-191">Tanda, J Hum Sport Exerc 2011;6:511–20</li>
+<li id="ref-192">Tillaar &amp; Fimland, J Sports Sci 2011;29(5):533–538</li>
+<li id="ref-193">Tipton et al., Eur J Appl Physiol 2000;83:17–21</li>
+<li id="ref-194">Tipton et al., Exp Physiol 2017;102:1335–55</li>
+<li id="ref-195">Tipton, Clin Sci 1989;77:581–8</li>
+<li id="ref-196">Trexler, Smith-Ryan &amp; Norton, JISSN 2014;11:7 (TSRN). </li>
+<li id="ref-197">Urban et al., J Acad Nutr Diet 2016;116:590–598</li>
+<li id="ref-198">Urban et al., JAMA 2011;306:287–293</li>
+<li id="ref-199">van Diggelen &amp; Enge, ION GNSS+ 2015</li>
+<li id="ref-200">Vickers and Vertosick, BMC Sports Sci Med Rehabil 2016;8:26</li>
+<li id="ref-201">S. R. Ward, C. M. Eng, L. H. Smallwood and R. L. Lieber, Clin Orthop Relat Res 2009;467:1074–82</li>
+<li id="ref-202">Watson et al., Sleep 2015;38:843–4</li>
+<li id="ref-203">Weinsier et al., Am J Med 1995;98:115–7</li>
+<li id="ref-204">Westenhoefer, Stunkard &amp; Pudel, Int J Eat Disord 1999;26:53–64 (WSP). </li>
+<li id="ref-205">Westerterp, Nutr Metab 2004;1:5</li>
+<li id="ref-206">White et al., Obstet Gynecol Int 2011;2011:138451</li>
+<li id="ref-207">Whittaker &amp; Wu, J Steroid Biochem Mol Biol 2021;210:105878</li>
+<li id="ref-208">Wilding et al., N Engl J Med 2021;384:989–1002</li>
+<li id="ref-209">Wilson et al., J Strength Cond Res 2012;26:2293–307</li>
+<li id="ref-210">D. A. Winter, Biomechanics and Motor Control of Human Movement, 4th ed., Wiley 2009</li>
+<li id="ref-211">Wishnofsky, Am J Clin Nutr 1958;6:542–6</li>
+<li id="ref-212">Zourdos et al., J Strength Cond Res 2016;30:267–75</li>
+<li>J Phys Ther Sci 2016;28(6 <span class="muted">(author named in the text)</span></li>
 </ol>
 <footer>Generated from Recomp's Docs/Methods.md. This page loads nothing from other sites: no fonts, scripts or trackers. Questions: info@casuallyamused.com</footer>
 </main></body></html>
