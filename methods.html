@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Every number Recomp works out: the formula, the data it uses, the published source and its limits.">
-<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:378266d35990e225e3441c8f0cf0c3016bfa79b44b762c48f0f92add937eb5da">
+<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:28dd514a9cf975661a2d450771d0ba411f8b15a5f988df48a3953d155f0f1f45">
 <title>Recomp: methods and sources</title>
 <style>:root{color-scheme:light dark;--fg:#1c1c1e;--muted:#6c6c70;--bg:#fff;--card:#f2f2f7;--line:#d1d1d6;--accent:#1f8a5b}
 @media (prefers-color-scheme:dark){:root{--fg:#f2f2f7;--muted:#a1a1a6;--bg:#000;--card:#1c1c1e;--line:#38383a;--accent:#3ccf8e}}
@@ -171,6 +171,10 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <h3 id="starting-targets-and-your-plan-startingtargets-startingplan">Starting targets and "Your plan" (<code>StartingTargets</code>, <code>StartingPlan</code>)</h3>
 <p>Before there's any log, onboarding's "About you" sets day-one targets, and "Your plan" shows each one with its working and source. All are estimates, labelled as such; the weekly check-in recalibrates them after 5 logged days.</p>
 <ul>
+<li><strong>Age:</strong> starts empty and is required; Apple Health fills it only from a date of birth, labelled "From Apple Health" and editable, with Continue as the confirmation.
+</li>
+<li><strong>Skipping:</strong> "Skip and use defaults" keeps the stored targets and states their numbers (on a new install 1,650 kcal, 1,825 on training days, and 150 g protein: app defaults, not fitted to anyone). It needs a typed age of 18 or more or an "I'm 18 or older" answer, since the screening keeps deficit goals from under-18s; under 18 it isn't offered. Today shows "Add your details" until age, sex and height are given (<code>ProfileDefaults</code>).
+</li>
 <li><strong>Maintenance:</strong> <span class="formula">Mifflin–St Jeor resting burn (above) × a physical activity level for life outside planned training</span>: 1.55, 1.85 or 2.2, midpoints of the FAO/WHO/UNU categories (<em>Human energy requirements</em>, Food and Nutrition Technical Report Series 1, 2004, Table 4).
 </li>
 <li><strong>Pace:</strong> the goal phase's weekly change (section 3, Goal phases), capped by the health answers and 2.5 lb a week, costed at the Forbes/Hall energy per lb (section 2) with body fat from Deurenberg.
@@ -736,6 +740,12 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li><strong>Not skewed:</strong> the same study found larger portions were underestimated more, but gave no size-by-size correction, so the range stays symmetric.
 </li>
 <li><strong>Portion question:</strong> plates of 800 kcal or more, or any item of 200 kcal or more at 4 kcal/g or more ("high energy density", Rolls, <em>Physiol Behav</em> 2009;97:609–15), get a quick portion-size question if the model didn't ask one. LiDAR-measured portions don't count. The cut-offs are design judgment.
+</li>
+<li><strong>Item numbers</strong> (<code>MealItemNutrition</code>, <code>MealEstimateRules.swift</code>): the model gives each food's weight and its composition per 100 g; the app multiplies. A plain known food uses the USDA reference table instead of the model's composition (FoodData Central SR Legacy / Foundation; for example egg, whole, FDC 171287: 143 kcal and 12.6 g protein per 100 g, so a 60 g egg is 86 kcal and 7.6 g). The model's composition is capped at physical limits (macros at most 100 g per 100 g; energy at most 900 kcal per 100 g, pure fat at 9 kcal/g, Atwater general factors, <a class="cite" href="#ref-47">FAO 2003</a>). The meal total is the sum of the items. The review marks the food's identity ("Clear match" or "Check this") separately from its amount, which reads "Portion estimated" unless a 3D scan measured it.
+</li>
+<li><strong>Note:</strong> describes what's visible and how it affects the estimate. Sentences that read as diet or health advice are dropped on the phone, whatever the model wrote (<code>MealNoteFilter</code>).
+</li>
+<li><strong>Quick questions</strong> (<code>MealQuestionFilter</code>): the model gives the meal total each answer would mean, and a question is kept only when its answers differ by at least 50 kcal or 10% of the meal, whichever is larger. Design judgment: 50 kcal is about a teaspoon and a half of butter or oil, and 10% keeps large plates from asking about small things; both sit well inside the ± 35.8% range above.
 </li>
 <li><strong>Tagging:</strong> entries from a photo, a description or an estimated menu dish carry <code>FoodEntry.source</code>. The Food tab shows the share of the day's calories that came from them, next to the logging-accuracy note.
 </li>
