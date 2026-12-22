@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Every number Recomp works out: the formula, the data it uses, the published source and its limits.">
-<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:bda22dcbde111ca49d218e8d09f5821459828a37738a5786e791afb8348889f7">
+<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:e4da69e3292a119b6ea120ce6d42b9a07f357e10052d7e7679cc682be7a34c4b">
 <title>Recomp: methods and sources</title>
 <style>:root{color-scheme:light dark;--fg:#1c1c1e;--muted:#6c6c70;--bg:#fff;--card:#f2f2f7;--line:#d1d1d6;--accent:#1f8a5b}
 @media (prefers-color-scheme:dark){:root{--fg:#f2f2f7;--muted:#a1a1a6;--bg:#000;--card:#1c1c1e;--line:#38383a;--accent:#3ccf8e}}
@@ -65,6 +65,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li class="l3"><a href="#physical-therapy-pain-log-and-home-exercise-program-rehab-sw">Physical therapy: pain log and home exercise program</a></li>
 <li class="l3"><a href="#coach-plan-habits-and-weekly-check-in-coachplan-swift">Coach plan, habits and weekly check-in</a></li>
 <li class="l3"><a href="#trainer-programs-strength-progress-and-clinical-tools-traini">Trainer programs, strength progress and clinical tools</a></li>
+<li class="l3"><a href="#training-blocks-the-program-calendar-and-sessions-a-coach-lo">Training blocks, the program calendar and sessions a coach logs</a></li>
 <li class="l3"><a href="#saved-gyms-and-ready-made-programs-equipmentprofiles-swift-p">Saved gyms and ready-made programs</a></li>
 <li class="l3"><a href="#personal-records-exercise-progress-and-the-exercise-library-">Personal records, exercise progress and the exercise library</a></li>
 <li class="l3"><a href="#stretching-and-warming-up-stretching-swift-stretchingviews-s">Stretching and warming up</a></li>
@@ -173,7 +174,9 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <ul>
 <li><strong>Age:</strong> starts empty and is required; Apple Health fills it only from a date of birth, labelled "From Apple Health" and editable, with Continue as the confirmation.
 </li>
-<li><strong>Skipping:</strong> "Skip and use defaults" keeps the stored targets and states their numbers (on a new install 1,650 kcal, 1,825 on training days, and 150 g protein: app defaults, not fitted to anyone). It needs a typed age of 18 or more or an "I'm 18 or older" answer, since the screening keeps deficit goals from under-18s; under 18 it isn't offered. Today shows "Add your details" until age, sex and height are given (<code>ProfileDefaults</code>).
+<li><strong>Skipping:</strong> "Skip and use defaults" sets no plan. Without age, sex, height and weight there's nothing to fit a deficit or surplus to, so until the details are in the calories shown are the general reference food labels use: the 2,000-calorie reference diet of the FDA's nutrition labelling rule (21 CFR 101.9(c)(9)), the same on every day, labelled "General reference, not your target". There's no protein, carb or fat target in that time (the amounts eaten show without one), no "left" or "over" countdown, no meal plan or "meals that fit", no training-day step, readiness change or rollover, and the evening summary gives no numbers. The synced targets hold the label's Daily Values (2,000 kcal; protein 50 g, carbohydrate 275 g, fat 78 g, from the same rule), so another device shows the same reference, and the reference is recognised from those numbers (<code>ProfileDefaults.isReference</code>; a worked-out plan never matches, since its training days sit 175 kcal above rest days). A skip still needs a typed age of 18 or more or an "I'm 18 or older" answer; under 18 it isn't offered and the details are asked for. Today shows "Add your details" while the reference is in use. Filling them in runs the same calculation as onboarding from Targets' own starting values, so the plan is the one a full onboarding gives, with nothing carried over from the reference (<code>ProfileDefaults.planBase</code>). Changing the calories by hand in Settings also ends the reference.
+</li>
+<li><strong>Age, sex and height not given:</strong> after a skip, Targets still holds its defaults (35, male, 67 in) but nothing that needs them uses them (<code>Targets.notGiven</code>, worked out on the device and never stored or synced). Heart-rate zones need an age: without one there are no zones, unless you entered a measured max heart rate in Activities, which then sets them (labelled as yours); the watch shows no zones either. Heart-rate energy for a workout without calories (<a class="cite" href="#ref-100">Keytel et al. 2005</a>) needs age and sex: without either it isn't estimated, and the day uses what it has without heart rate (Apple Health's figure or none). Moderate minutes for Training days need a max heart rate too, so they aren't counted without an age or a measured max. The Activities pages' own zone method (Settings › Zone method) still falls back to the age formula and says so.
 </li>
 <li><strong>Maintenance:</strong> <span class="formula">Mifflin–St Jeor resting burn (above) × a physical activity level for life outside planned training</span>: 1.55, 1.85 or 2.2, midpoints of the FAO/WHO/UNU categories (<em>Human energy requirements</em>, Food and Nutrition Technical Report Series 1, 2004, Table 4).
 </li>
@@ -204,12 +207,14 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Where it's used:</strong> pace, goal dates, check-in targets, the story's weekly rate, and calibration from weigh-ins.
 </li>
-<li><strong>The 3,500 kcal per lb of fat <em>tissue</em> figure</strong> (<a class="cite" href="#ref-220">Wishnofsky 1958</a>) appears only in educational text about fat itself.
+<li><strong>The 3,500 kcal per lb of fat <em>tissue</em> figure</strong> (<a class="cite" href="#ref-221">Wishnofsky 1958</a>) appears only in educational text about fat itself.
 </li>
 </ul>
 <h2 id="3-weekly-check-in">3. Weekly check-in</h2>
 <p><strong class="formula">Target = calibrated expenditure (14 complete days) − deficit for the goal rate.</strong></p>
 <ul>
+<li><strong>Before your weight and height are known</strong> (after "Skip and use defaults"): the check-in doesn't adjust calories. It holds the target and says "Add your weight and height so check-ins can set your own target." A pace and the floors are sized from weight and height, so there's nothing to set them from. Once both exist it sets your own target as below, which ends the food-label reference.
+</li>
 <li><strong>Goal rate:</strong> a percentage of body weight per week, set by the current goal phase (below).
 <ul>
 <li>The default phase is losing fat at 0.75%, with a ceiling of 1%.
@@ -328,7 +333,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 </ol>
 <p>The in-app explainer (<code>NoEatBack</code>, <code>NoEatBackCard</code>) says this in short, with the same sources and the three exceptions below; it's in onboarding's "Your plan" and Settings › Goal and targets › Burned calories.</p>
-<p>Burned energy is shown for information ("Burned · est."). Three things that are not eat-back stay, by the owner's decision: the planned training-day target and a high-fuel day's +150 (decided in advance from the plan, not measured burn), the energy-availability floor on training days (it only stops the target dropping too low), and the low-readiness +150 kcal of carbs (from recovery signals, not burn). Old data with <code>exerciseAddBack</code> set is read and ignored, saved again without those keys, and a one-time note on Today explains the change (<code>TargetsMigration</code>). See <span class="doc">Interconnections.md</span>.</p>
+<p>Burned energy is shown for information ("Burned · est."). Logging a workout never changes that day's target: the day type (rest, training, high-fuel) comes only from the plan (planned sessions, Calendar and the endurance plan) or a training day you marked yourself, never from a workout, active energy or minutes recorded that day (<code>FuelPlanner.plannedTraining</code>, <code>Interconnect.fuel</code>). So a hard 800 kcal session leaves today's target where it was, and a reached Maintain goal keeps its maintenance target until the next weekly check-in, whose average burn over 14 days (<code>Coach.expenditure</code>) is the only way exercise reaches the targets. Three things that are not eat-back stay, by the owner's decision: the planned training-day target and a high-fuel day's +150 (decided in advance from the plan, not measured burn), the energy-availability floor on training days (it only stops the target dropping too low), and the low-readiness +150 kcal of carbs (from recovery signals, not burn). Old data with <code>exerciseAddBack</code> set is read and ignored, saved again without those keys, and a one-time note on Today explains the change (<code>TargetsMigration</code>). See <span class="doc">Interconnections.md</span>.</p>
 <h3 id="meal-time-reminders-and-the-evening-summary-reminderschedule">Meal-time reminders and the evening summary (<code>ReminderSchedule</code>, opt-in)</h3>
 <p>These are local notifications and are off by default. A meal's reminder is skipped once that meal is logged. The summary shows that day's own numbers as of when it was scheduled, or a generic "check your day" when there's nothing to show yet. Expect a small effect. In a micro-randomized trial, a notification raised the next-day chance of using a self-monitoring app by 3.9% (Bidargaddi et al., JMIR mHealth uHealth 2018;6:e10123).</p>
 <h2 id="4-daily-nutrients">4. Daily nutrients</h2>
@@ -403,7 +408,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>FFMI height normalisation:</strong> <span class="formula">+ 6.3 × (1.8 − height in m)</span>, as the abstract of Kouri et al., Clin J Sport Med 1995;5:223–8 gives it (often quoted as 6.1 from the paper's body, which wasn't available to check).
 </li>
-<li><strong>Max heart rate:</strong> 208 − 0.7 × age (Tanaka et al., J Am Coll Cardiol 2001).
+<li><strong>Max heart rate:</strong> 208 − 0.7 × age (Tanaka et al., J Am Coll Cardiol 2001). Without an age (after a skip) there's no estimate: a max you measured, or no zones.
 </li>
 <li><strong>BMI (<code>BMI.swift</code>):</strong> <span class="formula">kg ÷ m² from your height and trend weight</span>, with the WHO adult categories (Technical Report Series 894, 2000). Not shown under 18, in pregnancy or with an eating-disorder history. Its limits are stated with it: it can't tell muscle from fat (Rothman, Int J Obes 2008;32:S56–S59), and BMI ≥ 30 missed about half of people with excess body fat (Romero-Corral et al., Int J Obes 2008;32:959–66). With a scan, the card points to measured body fat instead.
 </li>
@@ -564,6 +569,23 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </ul>
 </li>
 <li><strong>Restrictions:</strong> a region (from the pain log's list), optionally a movement, to avoid or modify, with a note and an end date. Which exercises they cover comes from a table of the regions and movements each library exercise loads; custom exercises fall back to their muscle group. The table is an approximation that errs toward flagging (a coaching choice), not a clinical assessment.
+</li>
+</ul>
+<h3 id="training-blocks-the-program-calendar-and-sessions-a-coach-lo">Training blocks, the program calendar and sessions a coach logs (<code>TrainingBlocks.swift</code>, <code>ProgramCalendar.swift</code>, <code>TrainerLoggedSessions.swift</code>)</h3>
+<ul>
+<li><strong>Block types:</strong> straight sets; a superset (2–3 exercises alternated, one rest after the round); a circuit (any number in turn, rest after the round); AMRAP (as many rounds as possible inside a time cap); EMOM (a set at the start of every interval, 1 minute by default, the exercises taking turns; the rest of the interval is the rest). These are training formats, not research findings. Supersets and tri-sets did the same work in about half the time of traditional sets (24 and 18 versus 42 minutes, so more volume load a minute) but left countermovement jump lower 24 hours later in 14 trained rugby players (Weakley et al., Eur J Appl Physiol 2017;117:1877–89), which is why they're offered as a time saver, not as better for growth.
+</li>
+<li><strong>How block sets count:</strong> every set ticked in a block is an ordinary set. <span class="formula">It adds to volume (load × reps)</span>, personal records and estimated 1RMs exactly as a straight set does, and to weekly hard sets per muscle by the same rule as every other set (<code>TrainingVolume.isHard</code>: working sets done with 4 or fewer reps in reserve, or no RIR logged; <a class="cite" href="#ref-9">Baz-Valle et al. 2021</a>; Schoenfeld, <a class="cite" href="#ref-179">Ogborn and Krieger 2017</a> for the weekly guide). A superset or circuit set counts once for its exercise, never twice for being paired.
+</li>
+<li><strong>AMRAP and EMOM:</strong> each exercise finished in a round (AMRAP) or interval (EMOM) is logged as one set with the reps actually done. Nothing is filled in: the AMRAP adds the next round's sets only while its clock runs, and sets not ticked by Finish are dropped, so an unlogged round counts nothing. The AMRAP score is whole rounds (every exercise done that many times) plus the reps of the round in progress. Timed work is often paced short of failure, so log reps in reserve when you can: a set with more than 4 in reserve isn't a hard set, by the usual rule. In a program's planned weekly sets an EMOM exercise counts its share of the intervals (12 minutes over 2 exercises is 6 sets each) and an AMRAP exercise counts the rounds written. Apple Watch runs a block as plain sets in order, <span class="formula">labelled "A1 · …"</span>, without the block clock.
+</li>
+<li><strong>What the logger shows in AMRAP and EMOM:</strong> they are rounds against a clock, not a fixed number of sets, so the logger shows reps per round ("10 reps a round"), the round score and the time left in the block. It shows no set target, no "N of M sets" (the session's set count leaves timed blocks out) and no reps-in-reserve column: you work until the clock stops, and a set with no RIR counts as hard by the rule above.
+</li>
+<li><strong>Bodyweight exercises:</strong> the load column is the load you add (a vest, a plate), empty for none, stored as 0 lb. 0 lb adds no volume load (load × reps) and no estimated 1RM (Epley needs a load); an added load counts as that load. Body mass isn't added in, because the share of it a movement lifts differs by exercise and isn't measured here. There is no "pick a weight" cue for a first bodyweight session, and at the top of the rep range with nothing added the suggestion is to add a little load or a harder version rather than a load step onto 0 lb.
+</li>
+<li><strong>Program calendar:</strong> the planned sessions are the existing planned-session list (the one Fuel and Today use). Filling weeks reuses the physique plan's weekly spacing (<code>PhysiquePlan.schedule</code>); moving reuses <code>SessionSlide.move</code> (same time of day, "Moved from Mon"); a move onto a day with a planned strength session swaps the two, so the program's order and count stay the same. Status: Done when training was logged that day, Missed when a past planned day has none, otherwise Today or Planned. Missed sessions stay visible; skipping is allowed only for today or later. A coach plans a linked client's dates inside the program record they already write; the client's app copies only the dates the coach changed, so the client's own moves stand. The coach's view marks past days done or missed only from the training days in the client's shared report, and says when it can't tell. These rules are design choices.
+</li>
+<li><strong>Sessions a coach logs in person:</strong> the coach logs the sets in the normal logger (no suggestions or records from the coach's own history) and sends the session in the client's program record. It counts toward nothing (volume, records, training days, streaks) until the client accepts it, or has turned on accepting automatically; then it is saved as theirs, marked "Logged by &lt;coach&gt;", and they can edit or delete it. It is never written to the client's Apple Health, since their device didn't record it.
 </li>
 </ul>
 <h3 id="saved-gyms-and-ready-made-programs-equipmentprofiles-swift-p">Saved gyms and ready-made programs (<code>EquipmentProfiles.swift</code>, <code>ProgramCatalogue.swift</code>)</h3>
@@ -1623,16 +1645,17 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li id="ref-209">Vickers and Vertosick, BMC Sports Sci Med Rehabil 2016;8:26</li>
 <li id="ref-210">S. R. Ward, C. M. Eng, L. H. Smallwood and R. L. Lieber, Clin Orthop Relat Res 2009;467:1074–82</li>
 <li id="ref-211">Watson et al., Sleep 2015;38:843–4</li>
-<li id="ref-212">Weinsier et al., Am J Med 1995;98:115–7</li>
-<li id="ref-213">Westenhoefer, Stunkard &amp; Pudel, Int J Eat Disord 1999;26:53–64 (WSP). </li>
-<li id="ref-214">Westerterp, Nutr Metab 2004;1:5</li>
-<li id="ref-215">White et al., Obstet Gynecol Int 2011;2011:138451</li>
-<li id="ref-216">Whittaker &amp; Wu, J Steroid Biochem Mol Biol 2021;210:105878</li>
-<li id="ref-217">Wilding et al., N Engl J Med 2021;384:989–1002</li>
-<li id="ref-218">Wilson et al., J Strength Cond Res 2012;26:2293–307</li>
-<li id="ref-219">D. A. Winter, Biomechanics and Motor Control of Human Movement, 4th ed., Wiley 2009</li>
-<li id="ref-220">Wishnofsky, Am J Clin Nutr 1958;6:542–6</li>
-<li id="ref-221">Zourdos et al., J Strength Cond Res 2016;30:267–75</li>
+<li id="ref-212">Weakley et al., Eur J Appl Physiol 2017;117:1877–89</li>
+<li id="ref-213">Weinsier et al., Am J Med 1995;98:115–7</li>
+<li id="ref-214">Westenhoefer, Stunkard &amp; Pudel, Int J Eat Disord 1999;26:53–64 (WSP). </li>
+<li id="ref-215">Westerterp, Nutr Metab 2004;1:5</li>
+<li id="ref-216">White et al., Obstet Gynecol Int 2011;2011:138451</li>
+<li id="ref-217">Whittaker &amp; Wu, J Steroid Biochem Mol Biol 2021;210:105878</li>
+<li id="ref-218">Wilding et al., N Engl J Med 2021;384:989–1002</li>
+<li id="ref-219">Wilson et al., J Strength Cond Res 2012;26:2293–307</li>
+<li id="ref-220">D. A. Winter, Biomechanics and Motor Control of Human Movement, 4th ed., Wiley 2009</li>
+<li id="ref-221">Wishnofsky, Am J Clin Nutr 1958;6:542–6</li>
+<li id="ref-222">Zourdos et al., J Strength Cond Res 2016;30:267–75</li>
 <li>J Phys Ther Sci 2016;28(6 <span class="muted">(author named in the text)</span></li>
 </ol>
 <footer>Generated from Recomp's Docs/Methods.md. This page loads nothing from other sites: no fonts, scripts or trackers. Questions: info@casuallyamused.com</footer>
