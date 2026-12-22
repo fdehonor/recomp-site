@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Every number Recomp works out: the formula, the data it uses, the published source and its limits.">
-<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:4152ff3bfbfa22636460ea89c7fdb293db9ac05c27f5db190ba43a413997cc85">
+<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:e556cc135fb473eda3f2b5ab29b16bda741ea48499edf757f620e4b787da5c02">
 <title>Recomp: methods and sources</title>
 <style>:root{color-scheme:light dark;--fg:#1c1c1e;--muted:#6c6c70;--bg:#fff;--card:#f2f2f7;--line:#d1d1d6;--accent:#1f8a5b}
 @media (prefers-color-scheme:dark){:root{--fg:#f2f2f7;--muted:#a1a1a6;--bg:#000;--card:#1c1c1e;--line:#38383a;--accent:#3ccf8e}}
@@ -97,7 +97,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li class="l3"><a href="#tempo-timed-cues-and-video-demoloop-swift-demovideowriter-sw">Tempo, timed cues and video</a></li>
 <li class="l2"><a href="#stretch-demonstrations-stretchdemodata-swift-stretchdemoview">Stretch demonstrations</a></li>
 <li class="l3"><a href="#dynamic-warm-up-stretches-stretchdemodynamic-swift">Dynamic warm-up stretches</a></li>
-<li class="l2"><a href="#exercise-demo-review-13-an2">Exercise demo review (13-AN2)</a></li>
+<li class="l2"><a href="#exercise-demo-review">Exercise demo review</a></li>
 <li class="l2"><a href="#group-classes-classes-swift-classstore-swift">Group classes</a></li>
 <li class="l2"><a href="#rep-tracking-on-apple-watch-wristreps-swift-wriststimulus-sw">Rep tracking on Apple Watch</a></li>
 <li class="l2"><a href="#references">References</a></li></ol></nav>
@@ -1393,7 +1393,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li><strong>Arm circles.</strong> Side view: an arm held out to the side points at the camera, so it is drawn shortened (its projection) and the hand traces the circle around the shoulder: a cone whose half-angle grows from 10° to 40° over three circles forward, then three backward (a drawing of small to big circles, not a measured range; tested to grow). Forward circles go over the top toward the front. One circle takes 1.2 s, drawn as steady motion rather than eased moves. The dashed circle starts at the hand and carries three arrowheads pointing the way the hand is going (tested: forward circles clockwise in the right-facing side view, backward anticlockwise), so the arrows travel round with the hand. Arm circles move the shoulders through their range with no stretch held, so the shoulders are labelled "Working" in the main-muscle colour, on the demo and the Muscles card (chest and back "Also working"), not violet "Stretched" (<code>StretchMuscles.working</code>).
 </li>
 </ul>
-<h2 id="exercise-demo-review-13-an2">Exercise demo review (13-AN2)</h2>
+<h2 id="exercise-demo-review">Exercise demo review</h2>
 <p>The 47 exercises the catalogue programs use with any gym preset, plus the staple lifts (deadlift, overhead press, row, lunge), were reviewed in order of how often the programs use them, from contact sheets of their start, middle and end keyframes in light and dark mode (a DEBUG export, <code>DemoStillsExport.swift</code>). Tests (<code>DemoReviewTests</code>) check that every catalogue program exercise is on the reviewed list and that each reviewed demo has cues, a cited source, the exercise's own muscle as its one main muscle, and helpers that match the volume count (<code>TrainingVolume.secondary</code>): every drawn helper is counted, and every counted helper that has a drawing is drawn. Changes from the review:</p>
 <ul>
 <li>Hanging leg raise and chin-up: the hanging feet relax into a little plantarflexion (toes pointing down) instead of a standing foot's right angle.
