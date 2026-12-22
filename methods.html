@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Every number Recomp works out: the formula, the data it uses, the published source and its limits.">
-<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:9135be2be668781daa348fc54dbe54812489e0875f0af3b1307282855df537ec">
+<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:4152ff3bfbfa22636460ea89c7fdb293db9ac05c27f5db190ba43a413997cc85">
 <title>Recomp: methods and sources</title>
 <style>:root{color-scheme:light dark;--fg:#1c1c1e;--muted:#6c6c70;--bg:#fff;--card:#f2f2f7;--line:#d1d1d6;--accent:#1f8a5b}
 @media (prefers-color-scheme:dark){:root{--fg:#f2f2f7;--muted:#a1a1a6;--bg:#000;--card:#1c1c1e;--line:#38383a;--accent:#3ccf8e}}
@@ -96,6 +96,8 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li class="l2"><a href="#exercise-demonstrations-exercisedemo-swift-exercisedemodata-">Exercise demonstrations</a></li>
 <li class="l3"><a href="#tempo-timed-cues-and-video-demoloop-swift-demovideowriter-sw">Tempo, timed cues and video</a></li>
 <li class="l2"><a href="#stretch-demonstrations-stretchdemodata-swift-stretchdemoview">Stretch demonstrations</a></li>
+<li class="l3"><a href="#dynamic-warm-up-stretches-stretchdemodynamic-swift">Dynamic warm-up stretches</a></li>
+<li class="l2"><a href="#exercise-demo-review-13-an2">Exercise demo review (13-AN2)</a></li>
 <li class="l2"><a href="#group-classes-classes-swift-classstore-swift">Group classes</a></li>
 <li class="l2"><a href="#rep-tracking-on-apple-watch-wristreps-swift-wriststimulus-sw">Rep tracking on Apple Watch</a></li>
 <li class="l2"><a href="#references">References</a></li></ol></nav>
@@ -174,9 +176,9 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <ul>
 <li><strong>Age:</strong> starts empty and is required; Apple Health fills it only from a date of birth, labelled "From Apple Health" and editable, with Continue as the confirmation.
 </li>
-<li><strong>Skipping:</strong> "Skip and use defaults" sets no plan. Without age, sex, height and weight there's nothing to fit a deficit or surplus to, so until the details are in the calories shown are the general reference food labels use: the 2,000-calorie reference diet of the FDA's nutrition labelling rule (21 CFR 101.9(c)(9)), the same on every day, labelled "General reference, not your target". There's no protein, carb or fat target in that time (the amounts eaten show without one), no "left" or "over" countdown, no meal plan or "meals that fit", no training-day step, readiness change or rollover, and the evening summary gives no numbers. The synced targets hold the label's Daily Values (2,000 kcal; protein 50 g, carbohydrate 275 g, fat 78 g, from the same rule), so another device shows the same reference, and the reference is recognised from those numbers together with the details: the targets are the reference only while they equal the Daily Values and age, sex and height aren't all typed or confirmed (<code>ProfileDefaults.isReference</code>). A worked-out plan records all three as typed, so someone with their details in whose targets happen to equal the Daily Values (for example a coach's 2,000 kcal with protein held at 50 g by a kidney-disease limit) is never taken for the reference; values only read from Apple Health don't end it, since no plan was worked out from them. A skip still needs a typed age of 18 or more or an "I'm 18 or older" answer; under 18 it isn't offered and the details are asked for. Today shows "Add your details" while the reference is in use. Filling them in runs the same calculation as onboarding from Targets' own starting values, so the plan is the one a full onboarding gives, with nothing carried over from the reference (<code>ProfileDefaults.planBase</code>). Changing the calories by hand in Settings also ends the reference.
+<li><strong>Skipping:</strong> "Skip and use defaults" sets no plan. Without age, sex, height and weight there's nothing to fit a deficit or surplus to, so until the details are in the calories shown are the general reference food labels use: the 2,000-calorie reference diet of the FDA's nutrition labelling rule (21 CFR 101.9(c)(9)), the same on every day, labelled "General reference, not your target". There's no protein, carb or fat target in that time (the amounts eaten show without one), no "left" or "over" countdown, no meal plan or "meals that fit", no training-day step, readiness change or rollover, and the evening summary gives no numbers. The synced targets hold the label's Daily Values (2,000 kcal; protein 50 g, carbohydrate 275 g, fat 78 g, from the same rule), so another device shows the same reference, and the reference is recognised from those numbers together with the details: the targets are the reference only while they equal the Daily Values and age, sex and height aren't all typed or confirmed (<code>ProfileDefaults.isReference</code>). A worked-out plan records all three as typed, so someone with their details in whose targets happen to equal the Daily Values (for example a coach's 2,000 kcal with protein held at 50 g by a kidney-disease limit) is never taken for the reference; values only read from Apple Health don't end it, since no plan was worked out from them. A skip still needs a typed age of 18 or more or an "I'm 18 or older" answer; under 18 it isn't offered and the details are asked for. Today shows "Add your details" while the reference is in use. Filling them in runs the same calculation as onboarding from Targets' own starting values, so the plan is the one a full onboarding gives, with nothing carried over from the reference (<code>ProfileDefaults.planBase</code>). Changing the calories by hand in Settings also ends the reference. Details that come in some other way after a skip (typed in Settings, read from Apple Health, or typed on About you before skipping again) don't end it on the device that skipped: once age, sex, height and a weight are all in, Today asks "Work out your plan from your details?" with Work it out and Not now, and the reference and its label stay until the plan is worked out (<code>ProfileDefaults.offersPlan</code>). Work it out opens About you with the details filled in, so the goal (the one picked before the skip, if any), pace and activity are confirmed there and the plan is the one a full onboarding gives. Not now keeps the reference; Today asks again a week later at the soonest (a device setting, not synced; weekly is Recomp's choice, the check-in's rhythm). Whether a skip is waiting on this is a device setting too, so on another device the same details with the Daily Values read as a plan.
 </li>
-<li><strong>Age, sex and height not given:</strong> after a skip, Targets still holds its defaults (35, male, 67 in) but nothing that needs them uses them (<code>Targets.notGiven</code>, worked out on the device and never stored or synced). Heart-rate zones need an age: without one there are no zones, unless you entered a measured max heart rate in Activities, which then sets them (labelled as yours); the watch shows no zones either. Heart-rate energy for a workout without calories (<a class="cite" href="#ref-100">Keytel et al. 2005</a>) needs age and sex: without either it isn't estimated, and the day uses what it has without heart rate (Apple Health's figure or none). Moderate minutes for Training days need a max heart rate too, so they aren't counted without an age or a measured max. The Activities pages' zone method (Settings › Zone method) has no age formula to fall back on either: without an age it needs a tested max or lactate-threshold heart rate, and otherwise shows no zones and says what to add; training load (TRIMP) also needs a sex, since Banister's weighting differs by sex, so without one there's no load (routes and bests still read). Train's weekly zones say whether the max is measured or estimated from age, and don't show an age that wasn't given.
+<li><strong>Age, sex and height not given:</strong> after a skip, Targets still holds its defaults (35, male, 67 in) but nothing that needs them uses them (<code>Targets.notGiven</code>, worked out on the device and never stored or synced). Heart-rate zones need an age: without one there are no zones, unless you entered a measured max heart rate in Activities, which then sets them (labelled as yours); the watch shows no zones either. Heart-rate energy for a workout without calories (<a class="cite" href="#ref-101">Keytel et al. 2005</a>) needs age and sex: without either it isn't estimated, and the day uses what it has without heart rate (Apple Health's figure or none). Moderate minutes for Training days need a max heart rate too, so they aren't counted without an age or a measured max. The Activities pages' zone method (Settings › Zone method) has no age formula to fall back on either: without an age it needs a tested max or lactate-threshold heart rate, and otherwise shows no zones and says what to add; training load (TRIMP) also needs a sex, since Banister's weighting differs by sex, so without one there's no load (routes and bests still read). Train's weekly zones say whether the max is measured or estimated from age, and don't show an age that wasn't given.
 </li>
 <li><strong>No burn estimate until every detail is in:</strong> resting burn before a scan is Mifflin–St Jeor, which needs weight, height, age and sex. While any of the four is missing after a skip (<code>RecompEngine.burnUnknown</code>), there's no resting burn, burn total, deficit, surplus or balance anywhere: Today shows Apple Health's measured active energy if there is any, labelled as measured, or "Add your details to estimate burn", and no balance (a balance would read as a deficit plan); the numbers sheet says why; the burn-based insights (the logging check, burn drift, the energy check), the weekly averages, widgets and the watch show none. The weekly check-in waits too, saying what it needs, and never turns the reference into a target. Leaving the reference by an edit instead of the details (Settings, the assistant, a coach's plan) keeps none of the Daily Values as targets: protein left at 50 g has none until one is set (a protein target needs your weight), and fat or carbs left at 78 g or 275 g become the plan's own split for the new calories (fat 30% of calories, carbs the rest; <code>ProfileDefaults.leavingReference</code>). A macro the edit set itself stands.
 </li>
@@ -190,7 +192,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Floors:</strong> 1,200 kcal, resting − 200, and 30 kcal per kg of estimated lean mass (Loucks &amp; Thuma 2003), as in the check-in.
 </li>
-<li><strong>Protein:</strong> the lower of 1.6 g per kg of body weight (<a class="cite" href="#ref-128">Morton et al. 2018</a>) and 2.3 g per kg of estimated lean mass (<a class="cite" href="#ref-76">Helms et al. 2014</a>); <a class="cite" href="#ref-87">KDOQI 2020</a> for kidney disease; none on dialysis.
+<li><strong>Protein:</strong> the lower of 1.6 g per kg of body weight (<a class="cite" href="#ref-129">Morton et al. 2018</a>) and 2.3 g per kg of estimated lean mass (<a class="cite" href="#ref-76">Helms et al. 2014</a>); <a class="cite" href="#ref-87">KDOQI 2020</a> for kidney disease; none on dialysis.
 </li>
 <li><strong>Fat:</strong> 30% of calories, inside the National Academies' 20–35% range. <strong>Carbs:</strong> the rest, at 4 kcal/g.
 </li>
@@ -211,7 +213,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Where it's used:</strong> pace, goal dates, check-in targets, the story's weekly rate, and calibration from weigh-ins.
 </li>
-<li><strong>The 3,500 kcal per lb of fat <em>tissue</em> figure</strong> (<a class="cite" href="#ref-222">Wishnofsky 1958</a>) appears only in educational text about fat itself.
+<li><strong>The 3,500 kcal per lb of fat <em>tissue</em> figure</strong> (<a class="cite" href="#ref-224">Wishnofsky 1958</a>) appears only in educational text about fat itself.
 </li>
 </ul>
 <h2 id="3-weekly-check-in">3. Weekly check-in</h2>
@@ -286,7 +288,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Training split:</strong> the muscle-growth planner's split for the days a week you train (2–6; 3 when not answered), so every muscle is trained at least twice a week (Schoenfeld, Ogborn and Krieger, Sports Med 2016;46:1689–97). Volume level from training experience: beginner under 6 months, standard to 2 years, advanced after. Lean steps down one level, since a third of the training volume kept muscle for 32 weeks in young adults (Bickel, Cross &amp; Bamman, Med Sci Sports Exerc 2011;43:1177–87). Strong puts each day's first barbell lift at 3–6 reps with 3 minutes' rest: heavier loads built more strength for similar growth (Schoenfeld et al., J Strength Cond Res 2017;31:3508–23). The level steps and the rep range are coaching choices.
 </li>
-<li><strong>Weekly sets:</strong> each guided muscle's target is the plan's fractional sets held inside 10–20 hard sets (Schoenfeld, Ogborn and Krieger, J Sports Sci 2017;35:1073–82; <a class="cite" href="#ref-8">Baz-Valle 2022</a>; <a class="cite" href="#ref-153">Pelland 2026</a>).
+<li><strong>Weekly sets:</strong> each guided muscle's target is the plan's fractional sets held inside 10–20 hard sets (Schoenfeld, Ogborn and Krieger, J Sports Sci 2017;35:1073–82; <a class="cite" href="#ref-8">Baz-Valle 2022</a>; <a class="cite" href="#ref-155">Pelland 2026</a>).
 </li>
 <li><strong>Timeline:</strong> weeks to the phase's end weight or body fat (lean mass held), always as a range:
 <ul>
@@ -337,7 +339,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 </ol>
 <p>The in-app explainer (<code>NoEatBack</code>, <code>NoEatBackCard</code>) says this in short, with the same sources, how training days are set, and the two exceptions below; it's in onboarding's "Your plan" and Settings › Goal and targets › Burned calories.</p>
-<p>Burned energy is shown for information ("Burned · est."). Logging a workout never changes that day's target: the day type (rest, training, high-fuel) comes only from the plan (planned sessions, Calendar and the endurance plan) or a training day you marked yourself, never from a workout, active energy or minutes recorded that day (<code>FuelPlanner.plannedTraining</code>, <code>Interconnect.fuel</code>). So a hard 800 kcal session leaves today's target where it was, and a reached Maintain goal keeps its maintenance target until the next weekly check-in, whose average burn over 14 days (<code>Coach.expenditure</code>) is the only way exercise reaches the targets. Training-day targets (and a high-fuel day's +150) therefore come only from planned or marked days; they're decided in advance, never from burn, so they aren't an exception. Without a plan, "Mark as training day" on Today and Food (the day's menu) sets one. Two things that are not eat-back stay, by the owner's decision: the energy-availability floor on training days (it only stops the target dropping too low), and the low-readiness +150 kcal of carbs (from recovery signals, not burn). Old data with <code>exerciseAddBack</code> set is read and ignored, saved again without those keys, and a one-time note on Today explains the change (<code>TargetsMigration</code>). See <span class="doc">Interconnections.md</span>.</p>
+<p>Burned energy is shown for information ("Burned · est."). Logging a workout never changes that day's target: the day type (rest, training, high-fuel) comes only from the plan (planned sessions, Calendar and the endurance plan) or a training day you marked yourself, never from a workout, active energy or minutes recorded that day (<code>FuelPlanner.plannedTraining</code>, <code>Interconnect.fuel</code>). So a hard 800 kcal session leaves today's target where it was, and a reached Maintain goal keeps its maintenance target until the next weekly check-in, whose average burn over 14 days (<code>Coach.expenditure</code>) is the only way exercise reaches the targets. Training-day targets (and a high-fuel day's +150) therefore come only from planned or marked days; they're decided in advance, never from burn, so they aren't an exception. Without a plan, "Mark as training day" on Today and Food (the day's menu) sets one. Two things that are not eat-back stay, by the owner's decision: the energy-availability floor on training days (it only stops the target dropping too low), and the low-recovery-score +150 kcal of carbs (a recovery score under 34 of 100, from HRV, resting heart rate and sleep against your own baseline; from recovery signals, not burn). No study gives a calorie figure for a low recovery score, so the 150 kcal is labelled "Recomp rule, not from a study" in the app. Old data with <code>exerciseAddBack</code> set is read and ignored, saved again without those keys, and a one-time note on Today explains the change (<code>TargetsMigration</code>). See <span class="doc">Interconnections.md</span>.</p>
 <h3 id="meal-time-reminders-and-the-evening-summary-reminderschedule">Meal-time reminders and the evening summary (<code>ReminderSchedule</code>, opt-in)</h3>
 <p>These are local notifications and are off by default. A meal's reminder is skipped once that meal is logged. The summary shows that day's own numbers as of when it was scheduled, or a generic "check your day" when there's nothing to show yet. Expect a small effect. In a micro-randomized trial, a notification raised the next-day chance of using a self-monitoring app by 3.9% (Bidargaddi et al., JMIR mHealth uHealth 2018;6:e10123).</p>
 <h2 id="4-daily-nutrients">4. Daily nutrients</h2>
@@ -383,7 +385,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <ul>
 <li><strong>Cholesterol:</strong> no limit. The 300 mg cap was dropped in 2015, and the current guidelines say "as low as possible" within a nutritious diet. It is shown without a target.
 </li>
-<li><strong>Water:</strong> the baseline is the US National Academies' Adequate Intake from drinks: about 3.0 L a day for men and 2.2 L for women, which is roughly 80% of the total-water AIs of 3.7 L and 2.7 L for adults 19–70, the rest coming from food (National Academies, <em>DRIs for Water, Potassium, Sodium, Chloride, and Sulfate</em> (2004), ch. 4). An AI is the median intake of healthy people, not a minimum. Rounded to the nearest 8 fl oz: 104 oz for men, 72 oz for women (<code>Habits.drinksAIml</code>). Until your sex is given (after a skip) there's no water target: the water card, quest and watch show the amount only. The goal is always computed, never stored, so there's no water goal of your own for this to overwrite. It replaced 35 mL/kg of trend weight (200 lb without one); people who had logged water before and whose number changed see a one-time note on the water card, "Your water goal now follows the NASEM reference (X oz).", once per device (a device setting, not synced; <code>Habits.waterChangeNote</code>).
+<li><strong>Water:</strong> the baseline is the US National Academies' Adequate Intake from drinks: about 3.0 L a day for men and 2.2 L for women, which is roughly 80% of the total-water AIs of 3.7 L and 2.7 L for adults 19–70, the rest coming from food (National Academies, <em>DRIs for Water, Potassium, Sodium, Chloride, and Sulfate</em> (2004), ch. 4). An AI is the median intake of healthy people, not a minimum. Rounded in your display unit from the same unrounded total: whole 8 fl oz cups in US units (104 oz for men, 72 oz for women), the nearest 100 ml in metric, shown in litres (3.0 L for men, 2.2 L for women; <code>Habits.drinksAIml</code>, <code>Habits.roundedWaterGoalOz</code>). A measured sweat-rate add-on is added first and the total rounded the same way (for example 2.2 L + 0.75 L/h for 50 minutes = 2,825 ml → 2.8 L, or 96 oz). Logged amounts show as before. Until your sex is given (after a skip) there's no water target: the water card, quest and watch show the amount only. The goal is always computed, never stored, so there's no water goal of your own for this to overwrite. It replaced 35 mL/kg of trend weight (200 lb without one); people who had logged water before and whose number changed see a one-time note on the water card, "Your water goal now follows the NASEM reference (X oz)." (X L in metric), once per device (a device setting, not synced; <code>Habits.waterChangeNote</code>).
 <ul>
 <li><strong>Training days:</strong> no fixed add-on. Sweat rates vary widely, and ACSM recommends individual replacement (Sawka et al., Med Sci Sports Exerc 2007;39(2):377–90), so without a sweat test the goal stays the baseline and the water card says "Drink to thirst and replace sweat losses on training days."
 </li>
@@ -431,7 +433,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Calibration:</strong> <span class="formula">each source's offset = DEXA − mean of its readings within 7 days of the scan</span>; its SD combines the source's own scatter (from your readings, or the existing bioimpedance precision when there are too few) and DEXA's. After the scan the offset is applied at 0.5^(days ÷ 84) and the faded part is added to the uncertainty; readings show a 95% range. The 7 days and the 84-day half-life are modelling choices. Bioimpedance readings are water-corrected first.
 </li>
-<li><strong>What changed:</strong> rate per week, lean per unit of fat lost, average energy balance from the tissue change (<a class="cite" href="#ref-67">Hall 2007</a> energy densities; an estimate), logged intake and protein per kg (against <a class="cite" href="#ref-128">Morton et al. 2018</a>'s 1.62 g/kg), hard sets per region per week (TrainingVolume; shoulders with the trunk, glutes with the legs).
+<li><strong>What changed:</strong> rate per week, lean per unit of fat lost, average energy balance from the tissue change (<a class="cite" href="#ref-67">Hall 2007</a> energy densities; an estimate), logged intake and protein per kg (against <a class="cite" href="#ref-129">Morton et al. 2018</a>'s 1.62 g/kg), hard sets per region per week (TrainingVolume; shoulders with the trunk, glutes with the legs).
 </li>
 <li><strong>Rescan:</strong> weeks until the current rate (between the last two comparable scans, else the weight trend split by Forbes' fat share) beats the fat or lean LSC, kept within 6–26 weeks (design judgment).
 </li>
@@ -514,7 +516,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 </ul>
 <h3 id="trainer-programs-strength-progress-and-clinical-tools-traini">Trainer programs, strength progress and clinical tools (<code>Training.swift</code>)</h3>
-<p>Sources were checked against their PubMed abstracts (the <a class="cite" href="#ref-191">Stratford 1995</a> paper isn't indexed there; it was checked against the PSFS form and the Shirley Ryan AbilityLab Rehabilitation Measures Database).</p>
+<p>Sources were checked against their PubMed abstracts (the <a class="cite" href="#ref-193">Stratford 1995</a> paper isn't indexed there; it was checked against the PSFS form and the Shirley Ryan AbilityLab Rehabilitation Measures Database).</p>
 <ul>
 <li><strong>Weekly sets per muscle:</strong> each added weekly set raised hypertrophy (about 0.37% a set), and 10 or more sets a week trended above fewer (P = 0.074) (Schoenfeld, Ogborn and Krieger, J Sports Sci 2017;35:1073–82). Shown as a guide of about 10, not a threshold.
 <ul>
@@ -581,13 +583,13 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <ul>
 <li><strong>Block types:</strong> straight sets; a superset (2–3 exercises alternated, one rest after the round); a circuit (any number in turn, rest after the round); AMRAP (as many rounds as possible inside a time cap); EMOM (a set at the start of every interval, 1 minute by default, the exercises taking turns; the rest of the interval is the rest). These are training formats, not research findings. Supersets and tri-sets did the same work in about half the time of traditional sets (24 and 18 versus 42 minutes, so more volume load a minute) but left countermovement jump lower 24 hours later in 14 trained rugby players (Weakley et al., Eur J Appl Physiol 2017;117:1877–89), which is why they're offered as a time saver, not as better for growth.
 </li>
-<li><strong>How block sets count:</strong> every set ticked in a block is an ordinary set. <span class="formula">It adds to volume (load × reps)</span>, personal records and estimated 1RMs exactly as a straight set does, and to weekly hard sets per muscle by the same rule as every other set (<code>TrainingVolume.isHard</code>: working sets done with 4 or fewer reps in reserve, or no RIR logged; <a class="cite" href="#ref-9">Baz-Valle et al. 2021</a>; Schoenfeld, <a class="cite" href="#ref-180">Ogborn and Krieger 2017</a> for the weekly guide). A superset or circuit set counts once for its exercise, never twice for being paired.
+<li><strong>How block sets count:</strong> every set ticked in a block is an ordinary set. <span class="formula">It adds to volume (load × reps)</span>, personal records and estimated 1RMs exactly as a straight set does, and to weekly hard sets per muscle by the same rule as every other set (<code>TrainingVolume.isHard</code>: working sets done with 4 or fewer reps in reserve, or no RIR logged; <a class="cite" href="#ref-9">Baz-Valle et al. 2021</a>; Schoenfeld, <a class="cite" href="#ref-182">Ogborn and Krieger 2017</a> for the weekly guide). A superset or circuit set counts once for its exercise, never twice for being paired.
 </li>
 <li><strong>AMRAP and EMOM:</strong> each exercise finished in a round (AMRAP) or interval (EMOM) is logged as one set with the reps actually done. Nothing is filled in: the AMRAP adds the next round's sets only while its clock runs, and sets not ticked by Finish are dropped, so an unlogged round counts nothing. The AMRAP score is whole rounds (every exercise done that many times) plus the reps of the round in progress. Timed work is often paced short of failure, so log reps in reserve when you can: a set with more than 4 in reserve isn't a hard set, by the usual rule. In a program's planned weekly sets an EMOM exercise counts its share of the intervals (12 minutes over 2 exercises is 6 sets each) and an AMRAP exercise counts the rounds written. Apple Watch runs a block as plain sets in order, <span class="formula">labelled "A1 · …"</span>, without the block clock.
 </li>
-<li><strong>What the logger shows in AMRAP and EMOM:</strong> they are rounds against a clock, not a fixed number of sets, so the logger shows reps per round ("10 reps a round"), the round score and the time left in the block. It shows no set target, no "N of M sets" (the session's set count leaves timed blocks out) and no reps-in-reserve column: you work until the clock stops, and a set with no RIR counts as hard by the rule above.
+<li><strong>What the logger shows in AMRAP and EMOM:</strong> they are rounds against a clock, not a fixed number of sets, so the logger shows reps per round ("10 reps a round"), the round score and the time left in the block. It shows no set target, no "N of M sets" (the session's set count leaves timed blocks out) and no reps-in-reserve column: you work until the clock stops, and a set with no RIR counts as hard by the rule above. An AMRAP card lists rounds, not sets: the rounds done and the one in progress, with a new row only when a round is finished, and no "Add set". Its "Last:" line is the last AMRAP result ("Last: 2 rounds + 12"); an EMOM shows none. The header and the block card read one clock (whole seconds left, rounded up) and tick together.
 </li>
-<li><strong>Bodyweight exercises:</strong> the load column is the load you add (a vest, a plate), empty for none, stored as 0 lb. 0 lb adds no volume load (load × reps) and no estimated 1RM (Epley needs a load); an added load counts as that load. Body mass isn't added in, because the share of it a movement lifts differs by exercise and isn't measured here. There is no "pick a weight" cue for a first bodyweight session, and at the top of the rep range with nothing added the suggestion is to add a little load or a harder version rather than a load step onto 0 lb.
+<li><strong>Bodyweight exercises:</strong> the load column is the load you add (a vest, a plate), empty for none, stored as 0 lb. 0 lb adds no volume load (load × reps) and no estimated 1RM (Epley needs a load); an added load counts as that load. Body mass isn't added in, because the share of it a movement lifts differs by exercise and isn't measured here. There is no "pick a weight" cue for a first bodyweight session, and at the top of the rep range with nothing added the suggestion is to add a little load or a harder version rather than a load step onto 0 lb. Wherever a workout's volume shows with bodyweight sets in it, a footnote says so: "Bodyweight reps add no volume; added load does." Compact rows list each set's reps when they differ ("8, 8, 7"), <span class="formula">so a short set is never rounded into "3 × 8"</span>.
 </li>
 <li><strong>Program calendar:</strong> the planned sessions are the existing planned-session list (the one Fuel and Today use). Filling weeks reuses the physique plan's weekly spacing (<code>PhysiquePlan.schedule</code>); moving reuses <code>SessionSlide.move</code> (same time of day, "Moved from Mon"); a move onto a day with a planned strength session swaps the two, so the program's order and count stay the same. Status: Done when training was logged that day, Missed when a past planned day has none, otherwise Today or Planned. Missed sessions stay visible; skipping is allowed only for today or later. A coach plans a linked client's dates inside the program record they already write; the client's app copies only the dates the coach changed, so the client's own moves stand. The coach's view marks past days done or missed only from the training days in the client's shared report, and says when it can't tell. These rules are design choices.
 </li>
@@ -598,9 +600,9 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <ul>
 <li><strong>Saved gyms:</strong> named lists of equipment (barbell, dumbbells, kettlebells, bench, pull-up bar, dip bars, cable station, weight machines, medicine ball, sled). What each library exercise needs is a description of the exercise, not research; the judgment calls (split squats, lunges and step-ups work unloaded; a 45° back extension needs its bench) are coaching choices. Custom exercises are never hidden. Gyms sync; which one is current is a per-device setting.
 </li>
-<li><strong>Where the gym applies:</strong> the muscle-growth planner and the ready-made programs pick from what it has, in the planner's evidence order (Docs/HypertrophyEvidence.md section 10); exercise swaps list what it has first; a routine can be copied for another gym, each missing exercise swapped for the next option in the same planner slot, else any same-muscle exercise, taking that exercise's reps, reps in reserve and rest. Machines, cables and free weights grew muscle the same (<a class="cite" href="#ref-73">Haugen 2023</a>; <a class="cite" href="#ref-183">Schwanbeck 2020</a>; <a class="cite" href="#ref-108">Larsen 2025</a>), so a swap to what you have isn't expected to cost growth.
+<li><strong>Where the gym applies:</strong> the muscle-growth planner and the ready-made programs pick from what it has, in the planner's evidence order (Docs/HypertrophyEvidence.md section 10); exercise swaps list what it has first; a routine can be copied for another gym, each missing exercise swapped for the next option in the same planner slot, else any same-muscle exercise, taking that exercise's reps, reps in reserve and rest. Machines, cables and free weights grew muscle the same (<a class="cite" href="#ref-73">Haugen 2023</a>; <a class="cite" href="#ref-185">Schwanbeck 2020</a>; <a class="cite" href="#ref-109">Larsen 2025</a>), so a swap to what you have isn't expected to cost growth.
 </li>
-<li><strong>Ready-made programs:</strong> seven fixed splits (full body 2 and 3 days, a first program at beginner volume, upper/lower 4 days, a 5-day upper/lower + push/pull/legs, push/pull/legs 6 days, and a home program capped at dumbbells, kettlebells, a bench and a pull-up bar), built by the planner (<code>Hypertrophy.build</code>), so every number comes from Docs/HypertrophyEvidence.md: about 10–20 fractional weekly sets per muscle (<a class="cite" href="#ref-178">Schoenfeld 2017</a>; <a class="cite" href="#ref-8">Baz-Valle 2022</a>; <a class="cite" href="#ref-153">Pelland 2026</a>), every major muscle at least twice a week (<a class="cite" href="#ref-182">Schoenfeld 2016</a>; frequency itself adds nothing with sets equal, <a class="cite" href="#ref-176">Schoenfeld 2019</a>), at most 8 direct sets per muscle per session (coaching choice from <a class="cite" href="#ref-153">Remmert 2026</a>), 0–2 reps in reserve (<a class="cite" href="#ref-160">Refalo 2023, 2024</a>; <a class="cite" href="#ref-165">Robinson 2024</a>), rest of at least 90 s (<a class="cite" href="#ref-187">Singer 2024</a>), double progression (<a class="cite" href="#ref-4">ACSM 2009</a>; <a class="cite" href="#ref-155">Plotkin 2022</a>), and a deload week every fifth week (<a class="cite" href="#ref-12">Bell 2022, 2023</a>; adding sets in weeks 3–4, <a class="cite" href="#ref-40">Enes 2024, 2025</a>; the first program holds sets steady). A three-day push/pull/legs is left out because it trains each muscle once a week. Which program suits whom is coaching judgment. The tests check every program for these ranges.
+<li><strong>Ready-made programs:</strong> seven fixed splits (full body 2 and 3 days, a first program at beginner volume, upper/lower 4 days, a 5-day upper/lower + push/pull/legs, push/pull/legs 6 days, and a home program capped at dumbbells, kettlebells, a bench and a pull-up bar), built by the planner (<code>Hypertrophy.build</code>), so every number comes from Docs/HypertrophyEvidence.md: about 10–20 fractional weekly sets per muscle (<a class="cite" href="#ref-180">Schoenfeld 2017</a>; <a class="cite" href="#ref-8">Baz-Valle 2022</a>; <a class="cite" href="#ref-155">Pelland 2026</a>), every major muscle at least twice a week (<a class="cite" href="#ref-184">Schoenfeld 2016</a>; frequency itself adds nothing with sets equal, <a class="cite" href="#ref-178">Schoenfeld 2019</a>), at most 8 direct sets per muscle per session (coaching choice from <a class="cite" href="#ref-155">Remmert 2026</a>), 0–2 reps in reserve (<a class="cite" href="#ref-162">Refalo 2023, 2024</a>; <a class="cite" href="#ref-167">Robinson 2024</a>), rest of at least 90 s (<a class="cite" href="#ref-189">Singer 2024</a>), double progression (<a class="cite" href="#ref-4">ACSM 2009</a>; <a class="cite" href="#ref-157">Plotkin 2022</a>), and a deload week every fifth week (<a class="cite" href="#ref-12">Bell 2022, 2023</a>; adding sets in weeks 3–4, <a class="cite" href="#ref-40">Enes 2024, 2025</a>; the first program holds sets steady). A three-day push/pull/legs is left out because it trains each muscle once a week. Which program suits whom is coaching judgment. The tests check every program for these ranges.
 </li>
 </ul>
 <h3 id="personal-records-exercise-progress-and-the-exercise-library-">Personal records, exercise progress and the exercise library (<code>PersonalRecords.swift</code>, <code>ExerciseFilters.swift</code>, <code>ExerciseCatalog.swift</code>)</h3>
@@ -725,7 +727,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <ul>
 <li>Apple Maps (MKLocalSearch) finds restaurants, cafés, bakeries and food markets in a 3 km square around a single when-in-use location reading; neither is stored.
 </li>
-<li>Places are listed nearest first by straight-line distance, places without one last. Distances computed in Recomp use the haversine formula (<a class="cite" href="#ref-188">Sinnott 1984</a>, <em>Sky and Telescope</em> 68:159) on a sphere of the IUGG mean Earth radius, 6,371,008.8 m (<a class="cite" href="#ref-127">Moritz 2000</a>, <em>Journal of Geodesy</em> 74:128). Miles are international miles, 1,609.344 m.
+<li>Places are listed nearest first by straight-line distance, places without one last. Distances computed in Recomp use the haversine formula (<a class="cite" href="#ref-190">Sinnott 1984</a>, <em>Sky and Telescope</em> 68:159) on a sphere of the IUGG mean Earth radius, 6,371,008.8 m (<a class="cite" href="#ref-128">Moritz 2000</a>, <em>Journal of Geodesy</em> 74:128). Miles are international miles, 1,609.344 m.
 </li>
 <li>Distances are rounded as map apps do (10 m steps under 1 km; tenths of a km or mile up to 10; 50 ft steps under 0.1 mi), a design choice.
 </li>
@@ -1082,7 +1084,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>The range.</strong> "Likely" is the best estimate ± 1 SD: about a 2-in-3 chance for a normal distribution. A change counts as down or up only when its whole likely range is; otherwise it's "about steady". Verdicts: recomposing, losing mostly fat, losing fat and some lean, lean slipping, gaining mostly lean, gaining fat and lean, gaining mostly fat, holding steady.
 </li>
-<li><strong>Context, not inputs:</strong> protein per kg of body weight on logged days is shown beside the estimate (lean gains from training levelled off above about 1.62 g/kg a day in <a class="cite" href="#ref-128">Morton et al. 2018</a>), but it doesn't move the numbers: no study gives a per-week figure for how much protein shifts the split.
+<li><strong>Context, not inputs:</strong> protein per kg of body weight on logged days is shown beside the estimate (lean gains from training levelled off above about 1.62 g/kg a day in <a class="cite" href="#ref-129">Morton et al. 2018</a>), but it doesn't move the numbers: no study gives a per-week figure for how much protein shifts the split.
 </li>
 <li><strong>History and Premium:</strong> each week ending today, 7 days earlier and so on (26 weeks). Neighbouring weeks share a week of weigh-ins and food, so the chart is smoother than independent weeks would be. Free shows the current week (the 7 days ending today, <code>FeatureGate.freeHistoryDays</code>); earlier weeks are Premium (<code>FeatureGate.fullHistory</code>).
 </li>
@@ -1114,7 +1116,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Training load (TRIMP):</strong> Banister's training impulse (Banister, in MacDougall et al., <em>Physiological Testing of the High-Performance Athlete</em>, 1991; Morton, Fitz-Clarke &amp; Banister, J Appl Physiol 1990;69:1171–7): <span class="formula">Σ minutes × HRr × k·e^(b·HRr)</span>, <span class="formula">with HRr = (HR − rest)/(max − rest) clamped to 0–1</span>, <span class="formula">k = 0.64 and b = 1.92 for men</span>, 0.86 and 1.67 for women (the sex in your profile). Readings 30 s apart at most count. Activities with no heart rate get no TRIMP; the page counts them and says so instead of estimating one.
 </li>
-<li><strong>Fitness and fatigue:</strong> Banister's impulse-response model (Banister et al., Aust J Sports Med 1975;7:57–61; <a class="cite" href="#ref-129">Morton et al. 1990</a>): each day's TRIMP feeds a slow and a fast exponential, written as weighted daily averages x_t = x_(t−1)·e^(−1/τ) + w_t·(1 − e^(−1/τ)) with τ = 42 days (fitness) and 7 days (fatigue), the population defaults used for CTL and ATL (Allen &amp; Coggan, <em>Training and Racing with a Power Meter</em>). <span class="formula">Form = fitness − fatigue</span>. Not fitted to you, so the page says to read the shape.
+<li><strong>Fitness and fatigue:</strong> Banister's impulse-response model (Banister et al., Aust J Sports Med 1975;7:57–61; <a class="cite" href="#ref-130">Morton et al. 1990</a>): each day's TRIMP feeds a slow and a fast exponential, written as weighted daily averages x_t = x_(t−1)·e^(−1/τ) + w_t·(1 − e^(−1/τ)) with τ = 42 days (fitness) and 7 days (fatigue), the population defaults used for CTL and ATL (Allen &amp; Coggan, <em>Training and Racing with a Power Meter</em>). <span class="formula">Form = fitness − fatigue</span>. Not fitted to you, so the page says to read the shape.
 </li>
 <li><strong>Acute:chronic workload ratio:</strong> the last 7 days' TRIMP over the weekly average of the 21 days before (the uncoupled form, Lolli et al., Br J Sports Med 2019;53:921–2), shown after 4 weeks of history. Bands from Gabbett (Br J Sports Med 2016;50:273–80): under 0.8 lower, 0.8–1.3 in line, 1.3–1.5 higher, over 1.5 a spike. Shown as context with the caveat that the ratio's link to injury is disputed (Impellizzeri et al., Int J Sports Physiol Perform 2020;15:907–13).
 </li>
@@ -1166,15 +1168,15 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Sauna and cold water are never saved to Health.</strong> HealthKit has no workout type for either, and saving them as "Other" would count heat or cold as exercise in Health and Fitness.
 </li>
-<li><strong>Energy (information only):</strong> <span class="formula">(MET − 1) × kg × hours at your trend weight</span>, the same net-of-rest formula as <code>WorkoutEstimate</code>, with each activity's MET, code and description from the 2024 Adult Compendium of Physical Activities (Herrmann et al., J Sport Health Sci 2024;13(1):6–12), read from the Compendium's site in December 2026. Shown as "kcal est." with the MET and code. No estimate without a weigh-in, for a MET of 1 or less (meditation), or where the Compendium has no entry (pickleball, curling, hand cycling, cool-down). <strong>Calories burned are never added to the daily allowance.</strong> A timer session is not an input to the targets, and it never counts toward the day's workout minutes, so it can't make a training day; neither does a new kind Recomp's watch records. The three existing exceptions (planned training days, the energy-availability floor, low readiness +150 kcal) don't apply to them. Other apps' workouts read as before.
+<li><strong>Energy (information only):</strong> <span class="formula">(MET − 1) × kg × hours at your trend weight</span>, the same net-of-rest formula as <code>WorkoutEstimate</code>, with each activity's MET, code and description from the 2024 Adult Compendium of Physical Activities (Herrmann et al., J Sport Health Sci 2024;13(1):6–12), read from the Compendium's site in December 2026. Shown as "kcal est." with the MET and code. No estimate without a weigh-in, for a MET of 1 or less (meditation), or where the Compendium has no entry (pickleball, curling, hand cycling, cool-down). <strong>Calories burned are never added to the daily allowance.</strong> A timer session is not an input to the targets, and it never counts toward the day's workout minutes, so it can't make a training day; neither does a new kind Recomp's watch records. The three existing exceptions (planned training days, the energy-availability floor, low recovery score +150 kcal) don't apply to them. Other apps' workouts read as before.
 </li>
 <li><strong>Sauna: no calories, a note before the first session, a time limit.</strong> The note: keep sessions short (Finnish sessions are generally 5–20 minutes at 80–100 °C, Hussain &amp; Cohen, Evid Based Complement Alternat Med 2018;2018:1857413), drink before and after, no alcohol (alcohol during sauna raises the risk of hypotension, arrhythmia and sudden death; unstable angina, recent myocardial infarction and severe aortic stenosis are contraindications: Hannuksela &amp; Ellahham, Am J Med 2001;110:118–26), and blood-pressure medicine may cause light-headedness on standing afterwards (Kukkonen-Harjula &amp; Kauppinen, Int J Circumpolar Health 2006;65:195–205). "Why?" also gives the Kuopio cohort finding as an association only: in 2,315 Finnish men followed for a median 20.7 years, 4–7 sessions a week went with fewer fatal cardiovascular events and deaths than one (Laukkanen et al., JAMA Intern Med 2015;175:542–8). The suggested 15-minute limit sits inside the 5–20 minute range and the study's 11–19 minute band; the app says it's a caution, not a prescription.
 </li>
 <li><strong>Cold water: no calories, a note before the first session, a time limit.</strong> The note: never alone; cold shock (a gasp, uncontrollable hyperventilation and tachycardia) can kill long before hypothermia and probably causes most open-water immersion deaths (Tipton, Clin Sci 1989;77:581–8); the cold-shock and diving responses together may explain arrhythmias in healthy volunteers (Shattock &amp; Tipton, J Physiol 2012;590:3219–30); cold water is "threat or treatment" by circumstance (Tipton et al., Exp Physiol 2017;102:1335–55). If you lift for muscle, avoid it right after strength training: 10 minutes of cold water after each of 2 sessions a week for 12 weeks blunted gains in muscle and strength against an active cool-down in 21 active men (Roberts et al., J Physiol 2015;593:4285–301). The suggested 2-minute limit stays inside the 2–3 minute immersions of the cold-shock studies (Tipton et al., Eur J Appl Physiol 2000;83:17–21); design judgment, labelled as a caution.
 </li>
-<li><strong>On Apple Watch:</strong> the timed setup shows the suggested limit with a "Why?" page: for sauna, a general guideline for healthy adults of a round of up to about 20 minutes (Finnish sessions usually 5–20 minutes, Hussain &amp; Cohen 2018; the Kuopio cohort grouped sessions as under 11, 11–19 and over 19 minutes, <a class="cite" href="#ref-109">Laukkanen et al. 2015</a>), with 15 inside both; for cold water, the cold-shock studies' 3-minute immersions (<a class="cite" href="#ref-203">Tipton et al. 2000</a>) and the first-minute gasp (<a class="cite" href="#ref-205">Tipton 1989</a>), with 2 inside what was studied and not a tested safe limit. Both say "Not medical advice. Leave sooner if you feel unwell." The watch's limit tap comes only while Recomp is open, and the setup says so. <code>SafetyNote.limitWhy</code>, <code>WatchRecordTests</code>.
+<li><strong>On Apple Watch:</strong> the timed setup shows the suggested limit with a "Why?" page: for sauna, a general guideline for healthy adults of a round of up to about 20 minutes (Finnish sessions usually 5–20 minutes, Hussain &amp; Cohen 2018; the Kuopio cohort grouped sessions as under 11, 11–19 and over 19 minutes, <a class="cite" href="#ref-110">Laukkanen et al. 2015</a>), with 15 inside both; for cold water, the cold-shock studies' 3-minute immersions (<a class="cite" href="#ref-205">Tipton et al. 2000</a>) and the first-minute gasp (<a class="cite" href="#ref-207">Tipton 1989</a>), with 2 inside what was studied and not a tested safe limit. Both say "Not medical advice. Leave sooner if you feel unwell." The watch's limit tap comes only while Recomp is open, and the setup says so. <code>SafetyNote.limitWhy</code>, <code>WatchRecordTests</code>.
 </li>
-<li><strong>Zones on a watch session's detail:</strong> the iPhone reads the session's heart rate from Health by its workout id and shows minutes per heart-rate-reserve zone as above (each reading covers the time to the next, capped at 30 s), with "Below zones" when there's time there, so the rows add up to the time with heart rate; whole minutes are rounded to add up to the total. A line under them says what they're based on: an estimated max heart rate (208 − 0.7 × age, <a class="cite" href="#ref-199">Tanaka 2001</a>) and the resting heart rate used, or the max or lactate-threshold heart rate you set. Read for display only, never stored or synced. <code>ZoneDisplay</code>, <code>WatchRecordTests</code>.
+<li><strong>Zones on a watch session's detail:</strong> the iPhone reads the session's heart rate from Health by its workout id and shows minutes per heart-rate-reserve zone as above (each reading covers the time to the next, capped at 30 s), with "Below zones" when there's time there, so the rows add up to the time with heart rate; whole minutes are rounded to add up to the total. A line under them says what they're based on: an estimated max heart rate (208 − 0.7 × age, <a class="cite" href="#ref-201">Tanaka 2001</a>) and the resting heart rate used, or the max or lactate-threshold heart rate you set. Read for display only, never stored or synced. <code>ZoneDisplay</code>, <code>WatchRecordTests</code>.
 </li>
 <li><strong>Shown once:</strong> each note shows before the first session of its kind until "I understand" is tapped (a device setting), and stays one tap away from the session's setup.
 </li>
@@ -1226,7 +1228,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Taper (with a race or event date only):</strong> two weeks at 55% and 45% of the peak week (cuts of 45% and 55%), keeping the hard session and the number of days; one week at 50% for plans under 8 weeks. Bosquet et al.'s meta-analysis of 27 studies found a 2-week taper with volume cut 41–60% and intensity and frequency kept was best (Med Sci Sports Exerc 2007;39:1358–65). Race week swaps the hard session for strides (design choice).
 </li>
-<li><strong>Intensity distribution:</strong> each week's minutes at threshold or harder (work steps only; warm-ups, cool-downs and recoveries count as easy) stay at or under 20% of its time, per <a class="cite" href="#ref-184">Seiler 2010</a> and <a class="cite" href="#ref-194">Stöggl and Sperlich 2014</a>. One hard session a week, two from 5 days a week after the first third of the plan; a session that would push the week past 20% becomes easy running with strides. Seiler's 80/20 describes sessions of athletes training 10–13 times a week; applying it to minutes for people training 3–6 times is an extrapolation.
+<li><strong>Intensity distribution:</strong> each week's minutes at threshold or harder (work steps only; warm-ups, cool-downs and recoveries count as easy) stay at or under 20% of its time, per <a class="cite" href="#ref-186">Seiler 2010</a> and <a class="cite" href="#ref-196">Stöggl and Sperlich 2014</a>. One hard session a week, two from 5 days a week after the first third of the plan; a session that would push the week past 20% becomes easy running with strides. Seiler's 80/20 describes sessions of athletes training 10–13 times a week; applying it to minutes for people training 3–6 times is an extrapolation.
 </li>
 <li><strong>Long session:</strong> about 30% of the week, capped at 75, 90, 120 and 180 minutes for 5K, 10K, half and marathon, 240 for cycling (coaching convention). <span class="formula">The cap also sets the highest weekly time a plan builds to (cap ÷ 30%)</span>, unless you already train more.
 </li>
@@ -1254,7 +1256,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Delivery:</strong> the watch sends the result with WatchConnectivity's queued transfer (it waits while the phone is away), stamped with the result's id; the phone stores it once (<code>EnduranceResultInbox</code>: a repeat changes nothing; a later copy with an effort rating updates it) and marks the session done with its Health workout, so <code>EnduranceSessionMatch</code> doesn't use that workout again. Results sync (AppData.enduranceResults).
 </li>
-<li><strong>Adapting the week under way (<code>EnduranceAdapt</code>):</strong> only the plan's own progression rules, applied to minutes done (completions' recorded time, else the planned time): the week may be at most your step over your highest week done, and at most 30% over the week before (<a class="cite" href="#ref-20">Buist 2008</a>; <a class="cite" href="#ref-145">Nielsen 2014</a>, above), never under the planner's 20 minutes a session. It only lowers a week: easy, long and strides sessions shrink in proportion (to whole 5 minutes, at least 20); hard sessions and races stay. Couch to 5K stays as published. Effort ratings change nothing, since none of the sources above gives a rule for that. It changes training time only, never calories. Labelled an estimate on the plan page.
+<li><strong>Adapting the week under way (<code>EnduranceAdapt</code>):</strong> only the plan's own progression rules, applied to minutes done (completions' recorded time, else the planned time): the week may be at most your step over your highest week done, and at most 30% over the week before (<a class="cite" href="#ref-20">Buist 2008</a>; <a class="cite" href="#ref-146">Nielsen 2014</a>, above), never under the planner's 20 minutes a session. It only lowers a week: easy, long and strides sessions shrink in proportion (to whole 5 minutes, at least 20); hard sessions and races stay. Couch to 5K stays as published. Effort ratings change nothing, since none of the sources above gives a rule for that. It changes training time only, never calories. Labelled an estimate on the plan page.
 </li>
 </ul>
 <h2 id="exercise-demonstrations-exercisedemo-swift-exercisedemodata-">Exercise demonstrations (<code>ExerciseDemo.swift</code>, <code>ExerciseDemoData.swift</code>, <code>ExerciseDemoGuide.swift</code>, <code>ExerciseDemoAnatomy.swift</code>, <code>ExerciseDemoBody.swift</code>, <code>ExerciseDemoCamera.swift</code>, <code>ExerciseDemoViews.swift</code>, <code>ExerciseDemo3DView.swift</code>, <code>ExerciseDemoRig3D.swift</code>, <code>ExerciseDemoMesh3D.swift</code>)</h2>
@@ -1272,7 +1274,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <ul>
 <li>NSCA, <em>Essentials of Strength Training and Conditioning</em>, 4th ed. (G. G. Haff and N. T. Triplett, eds., Human Kinetics 2016), chapter 15, and the NSCA's <em>Exercise Technique Manual for Resistance Training</em>, 3rd ed. (Human Kinetics 2016): bench press, incline dumbbell press, vertical chest press, pec deck, dumbbell fly, shoulder press (barbell, dumbbell, machine), lateral raise, lat pulldown, bent-over row, one-arm dumbbell row, seated row, biceps and hammer curls, triceps pushdown, lying triceps extension, back and front squats, hip sled (leg press), forward lunge, step-up, leg extension, lying and seated leg curls, deadlift, Romanian deadlift, standing and seated calf raises, power clean.
 </li>
-<li>The same book, chapter 14 (kettlebells and nontraditional implements): kettlebell swing, farmer's walk, sled push.
+<li>The same book, chapter 16 (alternative modes and nontraditional implements): kettlebell swing, farmer's walk, sled push.
 </li>
 <li>B. Contreras, J. Cronin and B. Schoenfeld, "Barbell hip thrust", <em>Strength Cond J</em> 2011;33(5):58–61: hip thrust.
 </li>
@@ -1305,7 +1307,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li>deltoid: anterior (lateral clavicle), middle (acromion) and posterior (spine of the scapula) parts to the deltoid tuberosity, multipennate;
 </li>
 <li>triceps: long head from the infraglenoid tubercle (crossing the shoulder), lateral and medial heads from the back of the humerus, all to the olecranon.
- Origins: OpenStax, <em>Anatomy and Physiology</em> 2e (2022), sections 11.3, 11.5 and 11.6 (read; facts only, no text or figures reused). Insertions and the separation into heads, which OpenStax doesn't give: Gray's Anatomy (above). Fibre arrangement and angles follow the table below (<a class="cite" href="#ref-211">Ward et al. 2009</a> for the lower limb). The line of pull runs between the main head's landmarks. Other muscles (lats, biceps, calf, rectus abdominis, gluteus medius) are still drawn as one belly. Positions along a segment are this figure's drawing of the attachments, not measurements. Tests: <code>ExerciseDemoAnatomyTests</code> (every head starts and ends on its landmark, shapes have area on every frame, fibres stay inside, attachments ride on their segment, the gluteus maximus lengthens as the hips bend).
+ Origins: OpenStax, <em>Anatomy and Physiology</em> 2e (2022), sections 11.3, 11.5 and 11.6 (read; facts only, no text or figures reused). Insertions and the separation into heads, which OpenStax doesn't give: Gray's Anatomy (above). Fibre arrangement and angles follow the table below (<a class="cite" href="#ref-213">Ward et al. 2009</a> for the lower limb). The line of pull runs between the main head's landmarks. Other muscles (lats, biceps, calf, rectus abdominis, gluteus medius) are still drawn as one belly. Positions along a segment are this figure's drawing of the attachments, not measurements. Tests: <code>ExerciseDemoAnatomyTests</code> (every head starts and ends on its landmark, shapes have area on every frame, fibres stay inside, attachments ride on their segment, the gluteus maximus lengthens as the hips bend).
 </li>
 </ul>
 </li>
@@ -1326,10 +1328,10 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li>Fibre type is not shown: the autopsy study usually cited (M. A. Johnson et al., <em>J Neurol Sci</em> 1973;18:111–29) has no abstract we could read, so no proportions are quoted.
 </li>
 <li><strong>Architecture drawn, by muscle.</strong> The figure and the enlarged fibre drawing in the muscle panel use these arrangements. An angle is drawn and printed only where a study gives a mean; otherwise the arrangement is drawn at a generic slant with no number. Where a muscle has no entry here it is not drawn with fibres.
-<div class="table"><table><thead><tr><th scope="col">Muscle (as drawn)</th><th scope="col">Arrangement</th><th scope="col">Pennation angle</th><th scope="col">Source</th></tr></thead><tbody><tr><td>Quadriceps</td><td>Bipennate (rectus femoris), pennate vasti</td><td>Rectus femoris 13.9°, vastus lateralis 18.4° (cadaver means)</td><td><a class="cite" href="#ref-211">Ward et al. 2009</a>, table 3</td></tr><tr><td>Hamstrings</td><td>Pennate</td><td>Semimembranosus 15.1°, biceps femoris long head 11.6°, semitendinosus 12.9° (cadaver means)</td><td><a class="cite" href="#ref-211">Ward et al. 2009</a>, table 3</td></tr><tr><td>Gluteus maximus</td><td>Parallel, running down and out</td><td>Not drawn: 21.9° ± 26.2° is too variable to show one angle</td><td>Gray's Anatomy; <a class="cite" href="#ref-211">Ward et al. 2009</a> (heaviest muscle, 547 g)</td></tr><tr><td>Gluteus medius</td><td>Fan-shaped</td><td>20.5° (cadaver mean)</td><td><a class="cite" href="#ref-211">Ward et al. 2009</a>, table 3; arrangement Gray's Anatomy</td></tr><tr><td>Calf</td><td>Bipennate</td><td>Soleus 28.3°, medial gastrocnemius 9.9°, lateral 12.0° (cadaver means); in living people the medial gastrocnemius fascicle angle ranged 22–67° with joint position and contraction (ultrasound)</td><td><a class="cite" href="#ref-211">Ward et al. 2009</a>, table 3; Y. Kawakami, Y. Ichinose and T. Fukunaga, <em>J Appl Physiol</em> 1998;85:398–404</td></tr><tr><td>Erector spinae</td><td>Long parallel columns</td><td>None shown</td><td>Gray's Anatomy; fascicles 6.4–14.2 cm, S. L. Delp et al., <em>J Biomech</em> 2001;34:371–75</td></tr><tr><td>Rectus abdominis</td><td>Parallel, split by tendinous bands</td><td>None shown</td><td>Gray's Anatomy; fascicles 28.3 cm on average, <a class="cite" href="#ref-36">Delp et al. 2001</a></td></tr><tr><td>Pectoralis major</td><td>Convergent (fan)</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Deltoid</td><td>Multipennate (middle part)</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Latissimus dorsi</td><td>Parallel, fanning to the arm</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Biceps brachii</td><td>Fusiform</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Triceps brachii</td><td>Pennate</td><td>None shown</td><td>Gray's Anatomy</td></tr></tbody></table></div>
- Upper-limb and shoulder angles: the abstracts of W. M. Murray, T. S. Buchanan and S. L. Delp, <em>J Biomech</em> 2000;33:943–52, and J. Langenderfer et al., <em>Clin Biomech</em> 2004;19:664–70, give no angles, and their tables could not be read, so none is shown. Tendons are drawn in a pale sinew colour; striations bunch and thicken while a muscle shortens and stretch and thin while it lengthens, a drawing of the direction of change, not a measured amount (in vivo shortening of the calf fascicles is shown by <a class="cite" href="#ref-98">Kawakami et al. 1998</a>).
+<div class="table"><table><thead><tr><th scope="col">Muscle (as drawn)</th><th scope="col">Arrangement</th><th scope="col">Pennation angle</th><th scope="col">Source</th></tr></thead><tbody><tr><td>Quadriceps</td><td>Bipennate (rectus femoris), pennate vasti</td><td>Rectus femoris 13.9°, vastus lateralis 18.4° (cadaver means)</td><td><a class="cite" href="#ref-213">Ward et al. 2009</a>, table 3</td></tr><tr><td>Hamstrings</td><td>Pennate</td><td>Semimembranosus 15.1°, biceps femoris long head 11.6°, semitendinosus 12.9° (cadaver means)</td><td><a class="cite" href="#ref-213">Ward et al. 2009</a>, table 3</td></tr><tr><td>Gluteus maximus</td><td>Parallel, running down and out</td><td>Not drawn: 21.9° ± 26.2° is too variable to show one angle</td><td>Gray's Anatomy; <a class="cite" href="#ref-213">Ward et al. 2009</a> (heaviest muscle, 547 g)</td></tr><tr><td>Gluteus medius</td><td>Fan-shaped</td><td>20.5° (cadaver mean)</td><td><a class="cite" href="#ref-213">Ward et al. 2009</a>, table 3; arrangement Gray's Anatomy</td></tr><tr><td>Calf</td><td>Bipennate</td><td>Soleus 28.3°, medial gastrocnemius 9.9°, lateral 12.0° (cadaver means); in living people the medial gastrocnemius fascicle angle ranged 22–67° with joint position and contraction (ultrasound)</td><td><a class="cite" href="#ref-213">Ward et al. 2009</a>, table 3; Y. Kawakami, Y. Ichinose and T. Fukunaga, <em>J Appl Physiol</em> 1998;85:398–404</td></tr><tr><td>Erector spinae</td><td>Long parallel columns</td><td>None shown</td><td>Gray's Anatomy; fascicles 6.4–14.2 cm, S. L. Delp et al., <em>J Biomech</em> 2001;34:371–75</td></tr><tr><td>Rectus abdominis</td><td>Parallel, split by tendinous bands</td><td>None shown</td><td>Gray's Anatomy; fascicles 28.3 cm on average, <a class="cite" href="#ref-36">Delp et al. 2001</a></td></tr><tr><td>Pectoralis major</td><td>Convergent (fan)</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Deltoid</td><td>Multipennate (middle part)</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Latissimus dorsi</td><td>Parallel, fanning to the arm</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Biceps brachii</td><td>Fusiform</td><td>None shown</td><td>Gray's Anatomy</td></tr><tr><td>Triceps brachii</td><td>Pennate</td><td>None shown</td><td>Gray's Anatomy</td></tr></tbody></table></div>
+ Upper-limb and shoulder angles: the abstracts of W. M. Murray, T. S. Buchanan and S. L. Delp, <em>J Biomech</em> 2000;33:943–52, and J. Langenderfer et al., <em>Clin Biomech</em> 2004;19:664–70, give no angles, and their tables could not be read, so none is shown. Tendons are drawn in a pale sinew colour; striations bunch and thicken while a muscle shortens and stretch and thin while it lengthens, a drawing of the direction of change, not a measured amount (in vivo shortening of the calf fascicles is shown by <a class="cite" href="#ref-99">Kawakami et al. 1998</a>).
 </li>
-<li>Muscle activity in specific lifts: squat, B. J. Schoenfeld, <em>J Strength Cond Res</em> 2010;24:3497–506, and B. Contreras et al., <em>J Appl Biomech</em> 2016;32:16–22; knee-extensor demand rising with knee bend, R. F. Escamilla, <em>Med Sci Sports Exerc</em> 2001;33:127–41; deadlift, R. F. Escamilla et al., <em>Med Sci Sports Exerc</em> 2002;34:682–88; hip thrust, B. Contreras et al., <em>J Appl Biomech</em> 2015;31:452–58 (and the hip load being greatest near the top, Contreras, Cronin &amp; Schoenfeld 2011, above); pulldown, S. J. Lusk et al., <em>J Strength Cond Res</em> 2010;24:1895–900; the Nordic curl's lowering emphasis, <a class="cite" href="#ref-126">Mjølsnes 2004</a> above.
+<li>Muscle activity in specific lifts: squat, B. J. Schoenfeld, <em>J Strength Cond Res</em> 2010;24:3497–506, and B. Contreras et al., <em>J Appl Biomech</em> 2016;32:16–22; knee-extensor demand rising with knee bend, R. F. Escamilla, <em>Med Sci Sports Exerc</em> 2001;33:127–41; deadlift, R. F. Escamilla et al., <em>Med Sci Sports Exerc</em> 2002;34:682–88; hip thrust, B. Contreras et al., <em>J Appl Biomech</em> 2015;31:452–58 (and the hip load being greatest near the top, Contreras, Cronin &amp; Schoenfeld 2011, above); pulldown, S. J. Lusk et al., <em>J Strength Cond Res</em> 2010;24:1895–900; the Nordic curl's lowering emphasis, <a class="cite" href="#ref-127">Mjølsnes 2004</a> above.
 </li>
 <li>"Where it works hardest" is given for the squat (quadriceps, highest near the bottom), hinges (hamstrings, longest with the hips bent and knees straight, where the load's lever arm about the hip is largest), hip thrust and bridge (glutes, near the top), barbell and dumbbell curls (forearm level), presses (chest stretched at the bottom), calves (soleus doing more with the knee bent) and triceps (long head longer overhead); elsewhere the line is left out rather than guessed.
 </li>
@@ -1337,7 +1339,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Posture guides and cue pins:</strong> a dashed neutral-spine line along the trunk (a straight ankle-to-shoulder line for planks and push-ups), the path the bar or handle travels, a line up from the toes (side) or each foot (front) for knee tracking, and joint-angle arcs at the joints that matter for the lift (no degree values are claimed). Each cue's number is pinned to the body part it names first (knee, hip, back, bar…); cues that name none aren't pinned.
 </li>
-<li><strong>Common faults:</strong> each exercise has one or two, drawn as a wrong figure beside the right one with the fix: knees caving in (front view; dynamic knee valgus, T. E. Hewett et al., <em>Am J Sports Med</em> 2005;33:492–501), a rounded lower back (<a class="cite" href="#ref-122">McGill 2016</a>), arching the lower back, elbows flared straight out in presses (view from above), the bar drifting away from the legs, hips sagging, swinging the body, leaning back or tipping forward, elbows or upper arms drifting, raising too high, bending at the hips in the Nordic curl, and cutting the range short. Each is the opposite of a published cue the exercise already cites; the wrong figures are the right pose with that one change.
+<li><strong>Common faults:</strong> each exercise has one or two, drawn as a wrong figure beside the right one with the fix: knees caving in (front view; dynamic knee valgus, T. E. Hewett et al., <em>Am J Sports Med</em> 2005;33:492–501), a rounded lower back (<a class="cite" href="#ref-123">McGill 2016</a>), arching the lower back, elbows flared straight out in presses (view from above), the bar drifting away from the legs, hips sagging, swinging the body, leaning back or tipping forward, elbows or upper arms drifting, raising too high, bending at the hips in the Nordic curl, and cutting the range short. Each is the opposite of a published cue the exercise already cites; the wrong figures are the right pose with that one change.
 </li>
 <li><strong>Accessibility:</strong> each picture has a VoiceOver label ("Step 1 of 3, Start: …") read in order; the animated figure is hidden from VoiceOver and described by a live line (the step, or e.g. "Standing up: muscles shortening (concentric)"); the scrubber reads its step. Muscles, their mechanics, the concentric/eccentric summary and every fault with its fix are text. At accessibility text sizes the pictures stack with their written positions; colours are system greys, the theme accent and the design system's info and warning colours, so they adapt to dark mode.
 </li>
@@ -1354,13 +1356,13 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 </ul>
 <h2 id="stretch-demonstrations-stretchdemodata-swift-stretchdemoview">Stretch demonstrations (<code>StretchDemoData.swift</code>, <code>StretchDemoViews.swift</code>)</h2>
-<p>The seated hamstring stretch has an animated demo at the top of its page, drawn with the exercise demos' figure and proportions (above). Recomp's own keyframes, posed by hand from the stretch's own steps; no photo or other figure was traced. The other stretches have none yet.</p>
+<p>The seated hamstring stretch and three of the warm-up's dynamic stretches (the world's greatest stretch, arm circles and the inchworm) have an animated demo at the top of their page, drawn with the exercise demos' figure and proportions (above). Recomp's own keyframes, posed by hand from each stretch's own steps; no photo or other figure was traced. The other stretches have none yet.</p>
 <ul>
 <li><strong>What it shows.</strong> Sitting tall, then hinging forward over the straight leg (3 s, eased), the hold with a countdown ring ("0:18 of 0:30"), coming up (2 s), switching legs through a knees-bent position (3 s), the other side, and back. "Side 1 of 2" and the current step ("Sit tall", "Hinge forward", "Hold", "Come up", "Switch legs") are shown throughout; the three step buttons are named the same way for VoiceOver.
 </li>
 <li><strong>Hold length.</strong> 30 s per side: the stretch's own dose in the library (<code>Stretch.amount</code>), inside the 10–30 s per hold that ACSM recommends for most adults (<a class="cite" href="#ref-57">Garber 2011</a>, below). ACSM's about 60 s in total per muscle is reached by repeating the hold, which routines can do (holds are changeable from 15 to 90 s; "Stretching and warming up"); the demo shows one hold per side, as the library prescribes. The whole loop is 78.5 s for both sides together, not a dose: 2.5 s setting up, then for each side 3 s into the stretch, the 30 s hold, 2 s coming up and 3 s switching legs. It runs in real time so the hold can be followed.
 </li>
-<li><strong>Posing.</strong> Hands and ankles are given as points and the elbows and knees found by two-link inverse kinematics; in-betweens interpolate those points, so a heel sliding along the floor stays on the floor. The seated hip-joint centre is 0.065 H above the floor; the bent leg lies out to the side, so its thigh and shin are drawn shortened (turned toward or away from the camera). The 52° trunk at the hinge is a drawing of a moderate reach, not a measured range. While moving into the stretch, holding and coming out, the target muscle (the stretch's own main muscle, here the straight leg's hamstrings) is drawn in a stretch colour, violet, apart from the accent of working muscles, the blue posture guides and orange mistakes and joint actions, with a key under the figure ("Stretched: Hamstrings"); a test checks every hold highlights the target on the straight leg. The page's Muscles card uses the same key: the stretch's main muscle in solid violet as "Stretched", any others it reaches half filled as "Also stretched", never the strength pages' "Main muscle" green, so a muscle has one colour on the page (a test checks the demo and the card agree). On side 2 the straight leg is the far one: its muscle is clipped to that leg where the folded near leg doesn't cover it. The back stays straight with the head in line, the lean coming from the hips (pelvis tipped forward, as <a class="cite" href="#ref-195">Sullivan 1992</a> below), and the neutral-spine guide is drawn over it while hinged; no frame shows a rounded back. Tested through the whole loop: segment lengths constant, nothing below the floor, a foot always on it, every target reached.
+<li><strong>Posing.</strong> Hands and ankles are given as points and the elbows and knees found by two-link inverse kinematics; in-betweens interpolate those points, so a heel sliding along the floor stays on the floor. The seated hip-joint centre is 0.065 H above the floor; the bent leg lies out to the side, so its thigh and shin are drawn shortened (turned toward or away from the camera). The 52° trunk at the hinge is a drawing of a moderate reach, not a measured range. While moving into the stretch, holding and coming out, the target muscle (the stretch's own main muscle, here the straight leg's hamstrings) is drawn in a stretch colour, violet, apart from the accent of working muscles, the blue posture guides and orange mistakes and joint actions, with a key under the figure ("Stretched: Hamstrings"); a test checks every hold highlights the target on the straight leg. The page's Muscles card uses the same key: the stretch's main muscle in solid violet as "Stretched", any others it reaches half filled as "Also stretched", never the strength pages' "Main muscle" green, so a muscle has one colour on the page (a test checks the demo and the card agree). On side 2 the straight leg is the far one: its muscle is clipped to that leg where the folded near leg doesn't cover it. The back stays straight with the head in line, the lean coming from the hips (pelvis tipped forward, as <a class="cite" href="#ref-197">Sullivan 1992</a> below), and the neutral-spine guide is drawn over it while hinged; no frame shows a rounded back. Tested through the whole loop: segment lengths constant, nothing below the floor, a foot always on it, every target reached.
 </li>
 <li><strong>Cues, timed to the loop,</strong> each with its source on screen and in full under the player:
 <ul>
@@ -1377,6 +1379,36 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </ul>
 </li>
 <li><strong>Reduce Motion:</strong> no playback; three step buttons show sitting tall, the hold (timer at 0:30) and the other side.
+</li>
+</ul>
+<h3 id="dynamic-warm-up-stretches-stretchdemodynamic-swift">Dynamic warm-up stretches (<code>StretchDemoDynamic.swift</code>)</h3>
+<p>A dynamic stretch is reps, not a hold, so these demos have no hold timer: each loop shows one rep (one on each side for the world's greatest stretch) with a short pause on each named step, and the dose ("5 each side", "10 reps") is the stretch's own, on its page. The step names are the stretch's own ("Walk the hands out", "Elbow to instep", "Forward circles"); the step buttons under Reduce Motion use them. The target (the stretch's own main muscle) is drawn in the stretch violet while it is lengthened or moving, the same key as the Muscles card.</p>
+<ul>
+<li><strong>Sources for the cues.</strong> I. Jeffreys, <em>Warm-up and flexibility training</em>, chapter 14 of the NSCA's Essentials of Strength Training and Conditioning, 4th ed., edited by G. G. Haff and N. T. Triplett, Human Kinetics 2016: the NSCA's dynamic warm-up stretches include the inchworm, arm swings and the forward lunge with the elbow to the instep (the first half of the world's greatest stretch), done for several reps with the range growing a little each rep. Cues from it are tagged "NSCA, <a class="cite" href="#ref-95">Jeffreys 2016</a>"; the rest are Recomp's own steps and safety notes from the library, tagged "Recomp coaching cue". Why the warm-up stretches are dynamic: <a class="cite" href="#ref-10">Behm et al. 2016</a> ("Stretching and warming up").
+</li>
+<li><strong>Inchworm.</strong> A standing forward fold (legs nearly straight, a hip hinge, the hands on the floor just in front of the feet, head relaxed), walk the hands out (a named step of its own, halfway to the plank) to a high plank (the push-up's start position, a straight line from shoulder to ankle, tested), walk the feet in with the legs nearly straight, stand. The feet stay put while the hands walk and the hands stay put while the feet walk (tested), so the figure travels forward; the loop then walks back to its start for the next rep. The hamstrings show in violet in the folded and piked positions, on straight legs: both knees within 30° of straight in the fold, the walk-out and the pike (tested).
+</li>
+<li><strong>World's greatest stretch.</strong> A long lunge with both hands down inside the front foot (front foot flat beside the hands, the knee over the ankle, the thigh near level, the back knee off the floor and the back leg long: tested), the front-side elbow dropped toward the instep, that arm reaching to the ceiling, the hand back down and the front knee straightened, then standing and the other side. The hamstrings show in violet on the front leg while its knee is straight (tested: front leg, knee within 8° of straight; the hips move back for it, behind the lunge). In the side view the front leg is the near leg and is drawn over the arms (<code>StretchDemo.legOverArm</code>), so the hands and the dropped elbow read as inside the front foot rather than as a crawl; that leg has its own tone (a warm grey a step darker than the skin in light mode, a step lighter in dark mode) and a cut outline, so the leg and its flat foot stand apart from the arms at app size (a drawing choice). Limit of the side view: the chest turning toward the ceiling can't be drawn from the side, so it shows as the arm reaching straight up with the head turned to the hand; the caption and cue say "turn the chest open".
+</li>
+<li><strong>Arm circles.</strong> Side view: an arm held out to the side points at the camera, so it is drawn shortened (its projection) and the hand traces the circle around the shoulder: a cone whose half-angle grows from 10° to 40° over three circles forward, then three backward (a drawing of small to big circles, not a measured range; tested to grow). Forward circles go over the top toward the front. One circle takes 1.2 s, drawn as steady motion rather than eased moves. The dashed circle starts at the hand and carries three arrowheads pointing the way the hand is going (tested: forward circles clockwise in the right-facing side view, backward anticlockwise), so the arrows travel round with the hand. Arm circles move the shoulders through their range with no stretch held, so the shoulders are labelled "Working" in the main-muscle colour, on the demo and the Muscles card (chest and back "Also working"), not violet "Stretched" (<code>StretchMuscles.working</code>).
+</li>
+</ul>
+<h2 id="exercise-demo-review-13-an2">Exercise demo review (13-AN2)</h2>
+<p>The 47 exercises the catalogue programs use with any gym preset, plus the staple lifts (deadlift, overhead press, row, lunge), were reviewed in order of how often the programs use them, from contact sheets of their start, middle and end keyframes in light and dark mode (a DEBUG export, <code>DemoStillsExport.swift</code>). Tests (<code>DemoReviewTests</code>) check that every catalogue program exercise is on the reviewed list and that each reviewed demo has cues, a cited source, the exercise's own muscle as its one main muscle, and helpers that match the volume count (<code>TrainingVolume.secondary</code>): every drawn helper is counted, and every counted helper that has a drawing is drawn. Changes from the review:</p>
+<ul>
+<li>Hanging leg raise and chin-up: the hanging feet relax into a little plantarflexion (toes pointing down) instead of a standing foot's right angle.
+</li>
+<li>Side view with the near arm raised (overhead triceps extension, presses, pull-ups): the arm passes beside the head, nearer the camera, so it is now drawn over the head; before, the head hid the overhead triceps extension's triceps, its main muscle.
+</li>
+<li>Cable lateral raise (one arm, front view): only the working shoulder is drawn as working (<code>ExerciseDemo.workingSides</code>); the other arm just holds the frame.
+</li>
+<li>Arm circles show the circle the hand is tracing as a dashed path guide, so the shortened arm reads as circling rather than reaching.
+</li>
+<li>Rear-delt raises (dumbbell and reverse cable fly): the back helper is drawn as the middle trapezius and rhomboids between the shoulder blades (Gray's Anatomy, 42nd ed.), which squeeze the blades together in this move, not the lats.
+</li>
+<li>Chest-supported machine row: the chest pad now sits against the chest instead of a hand's width in front of it.
+</li>
+<li>The NSCA chapter for kettlebells, the farmer's walk and the sled is chapter 16 of the 4th edition ("Exercise technique for alternative modes and nontraditional implement training"), not 14 (chapter 14 is warm-up and flexibility training); the on-screen citation was corrected.
 </li>
 </ul>
 <h2 id="group-classes-classes-swift-classstore-swift">Group classes (<code>Classes.swift</code>, <code>ClassStore.swift</code>)</h2>
@@ -1534,135 +1566,137 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li id="ref-92">Iraki et al., Sports 2019;7:154</li>
 <li id="ref-93">ISCD, 2023 ISCD Official Positions – Adult, 2023</li>
 <li id="ref-94">Jastreboff et al., N Engl J Med 2022;387:205–16</li>
-<li id="ref-95">JMIR Mhealth Uhealth 2021;9(4):e22487</li>
-<li id="ref-96">M. A. Johnson et al., J Neurol Sci 1973;18:111–29</li>
-<li id="ref-97">Karvonen, Kentala and Mustala, Ann Med Exp Biol Fenn 1957;35:307–15 (KKM). </li>
-<li id="ref-98">Y. Kawakami, Y. Ichinose and T. Fukunaga, J Appl Physiol 1998;85:398–404</li>
-<li id="ref-99">Kay &amp; Blazevich, "Effect of acute static stretch on maximal muscle performance: a systematic review", Med Sci Sports Exerc 2012;44(1):154–164</li>
-<li id="ref-100">Keytel et al., J Sports Sci 2005;23:289–97</li>
-<li id="ref-101">Knapik, Reynolds and Harman, Mil Med 2004;169:45–56 (KRH). </li>
-<li id="ref-102">Kouri et al., Clin J Sport Med 1995;5:223–8</li>
-<li id="ref-103">Kreitzman et al., Am J Clin Nutr 1992</li>
-<li id="ref-104">Kubo, Ikebukuro and Yata, Eur J Appl Physiol 2019;119:1933–42 (KIY). </li>
-<li id="ref-105">Kukkonen-Harjula &amp; Kauppinen, Int J Circumpolar Health 2006;65:195–205 (KHK). </li>
-<li id="ref-106">Lally et al., Eur J Soc Psychol 2010;40:998–1009</li>
-<li id="ref-107">J. Langenderfer et al., Clin Biomech 2004;19:664–70</li>
-<li id="ref-108">Larsen S, et al. Front Physiol. 2025;16:1611468. PMID 40692697 <a class="doi" href="https://doi.org/10.3389/fphys.2025.1611468">doi:10.3389/fphys.2025.1611468</a></li>
-<li id="ref-109">Laukkanen et al., JAMA Intern Med 2015;175:542–8</li>
-<li id="ref-110">LeSuer et al., J Strength Cond Res 1997;11:211–3</li>
-<li id="ref-111">Lichtman et al., N Engl J Med 1992;327:1893–8</li>
-<li id="ref-112">R. L. Lieber and J. Fridén, Muscle Nerve 2000;23:1647–66</li>
-<li id="ref-113">Liu et al., NEJM 2022;386:1495–1504</li>
-<li id="ref-114">Lolli et al., Br J Sports Med 2019;53:921–2</li>
-<li id="ref-115">Londeree, Med Sci Sports Exerc 1997;29:837–43</li>
-<li id="ref-116">Lopez et al., Med Sci Sports Exerc 2021;53:1206–16</li>
-<li id="ref-117">Loucks &amp; Thuma, J Clin Endocrinol Metab 2003;88:297–311</li>
-<li id="ref-118">Lovelady et al., N Engl J Med 2000;342:449–53</li>
-<li id="ref-119">Lowe et al., JAMA Intern Med 2020;180:1491–9</li>
-<li id="ref-120">S. J. Lusk et al., J Strength Cond Res 2010;24:1895–900</li>
-<li id="ref-121">Martin et al., Am J Clin Nutr 2019;110:583–92</li>
-<li id="ref-122">S. McGill, Low Back Disorders, 3rd ed. (Human Kinetics 2016)</li>
-<li id="ref-123">McLester et al., J Clin Densitom 2020;23:443–450</li>
-<li id="ref-124">Merry et al., PLoS One 2019;14:e0219890</li>
-<li id="ref-125">Mifflin et al., Am J Clin Nutr 1990;51:241–7</li>
-<li id="ref-126">R. Mjølsnes et al., Scand J Med Sci Sports 2004;14:311–17</li>
-<li id="ref-127">Moritz, J Geodesy 2000;74:128–33</li>
-<li id="ref-128">Morton et al., Br J Sports Med 2018;52:376–84</li>
-<li id="ref-129">Morton, Fitz-Clarke &amp; Banister, J Appl Physiol 1990;69:1171–7 (MFCB). </li>
-<li id="ref-130">Morán-Navarro et al., J Strength Cond Res 2019;33:1496–504</li>
-<li id="ref-131">Mountjoy et al., Br J Sports Med 2023;57:1073–97</li>
-<li id="ref-132">Murphy &amp; Koehler, Scand J Med Sci Sports 2022;32:125–37</li>
-<li id="ref-133">Murphy et al., Prev Med 2007;44:377–85</li>
-<li id="ref-134">W. M. Murray, T. S. Buchanan and S. L. Delp, J Biomech 2000;33:943–52</li>
-<li id="ref-135">Müller &amp; Bosy-Westphal, Obesity 2013;21:218–28</li>
-<li id="ref-136">National Academies, Dietary Reference Intakes for Sodium and Potassium, 2019</li>
-<li id="ref-137">National Academies, DRIs for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids (2002/2005)</li>
-<li id="ref-138">National Academies, DRIs for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline (1998)</li>
-<li id="ref-139">National Academies, DRIs for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc (2001)</li>
-<li id="ref-140">National Academies, DRIs for Vitamin C, Vitamin E, Selenium, and Carotenoids (2000)</li>
-<li id="ref-141">National Academies, DRIs for Water, Potassium, Sodium, Chloride, and Sulfate (2004)</li>
-<li id="ref-142">Neal et al., J Appl Physiol 2013;114:461–71</li>
-<li id="ref-143">Nedeltcheva et al., Ann Intern Med 2010;153:435–41</li>
-<li id="ref-144">D. A. Neumann, Kinesiology of the Musculoskeletal System, 3rd ed., Elsevier 2017</li>
-<li id="ref-145">Nielsen et al., J Orthop Sports Phys Ther 2014;44:739–47</li>
-<li id="ref-146">Nowitz &amp; Monahan, J Med Imaging Radiat Oncol 2018;62:179–82</li>
-<li id="ref-147">O'Driscoll et al., Br J Sports Med 2020;54:332–40</li>
-<li id="ref-148">Orange et al., J Strength Cond Res 2019;33:2398–408</li>
-<li id="ref-149">Orsama, Obes Facts 2014;7:36–47</li>
-<li id="ref-150">Ota et al., Gait Posture 2020;80:62–67</li>
-<li id="ref-151">Paluch et al., Lancet Public Health 2022;7:e219–28</li>
-<li id="ref-152">Pareja-Blanco et al., Scand J Med Sci Sports 2017;27:724–35</li>
-<li id="ref-153">Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC (PRRHZ). Sports Med. 2026;56(2):481-505. PMID 41343037 <a class="doi" href="https://doi.org/10.1007/s40279-025-02344-w">doi:10.1007/s40279-025-02344-w</a></li>
-<li id="ref-154">Phys Ther Sci 2016;28(6):1795–1800</li>
-<li id="ref-155">Plotkin D, et al. PeerJ. 2022;10:e14142. PMID 36199287 <a class="doi" href="https://doi.org/10.7717/peerj.14142">doi:10.7717/peerj.14142</a></li>
-<li id="ref-156">Pontzer et al., Curr Biol 2016;26:410–7</li>
-<li id="ref-157">Racette, Obesity 2008;16:1826–30</li>
-<li id="ref-158">N. A. Ratamess et al., "Progression models in resistance training for healthy adults", Med Sci Sports Exerc 2009;41(3):687–708</li>
-<li id="ref-159">Reed and Pipe, Curr Opin Cardiol 2014;29:475–80</li>
-<li id="ref-160">Refalo et al., Sports Med 2023;53:649–65</li>
-<li id="ref-161">Refalo MC, et al. J Sports Sci. 2024;42(1):85-101. PMID 38393985 <a class="doi" href="https://doi.org/10.1080/02640414.2024.2321021">doi:10.1080/02640414.2024.2321021</a></li>
-<li id="ref-162">Reynolds et al., J Strength Cond Res 2006;20:584–92</li>
-<li id="ref-163">Riegel, American Scientist 1981;69:285–90</li>
-<li id="ref-164">Roberts et al., J Physiol 2015;593:4285–301</li>
-<li id="ref-165">Robinson et al., Sports Med 2024;54:2209–31</li>
-<li id="ref-166">Rodríguez-Rosell et al., J Strength Cond Res 2020;34:2537–47</li>
-<li id="ref-167">Rolls, Physiol Behav 2009;97:609–15</li>
-<li id="ref-168">Romero-Corral et al., Int J Obes 2008;32:959–66</li>
-<li id="ref-169">Rosenbaum &amp; Leibel, Int J Obes 2010;34:S47–55</li>
-<li id="ref-170">Rothman, Int J Obes 2008;32:S56–S59</li>
-<li id="ref-171">Roza &amp; Shizgal, Am J Clin Nutr 1984;40:168–82</li>
-<li id="ref-172">Sanghvi et al., Am J Clin Nutr 2015;102:353–8</li>
-<li id="ref-173">Sawka et al., Med Sci Sports Exerc 2007;39(2):377–90</li>
-<li id="ref-174">Schoenfeld &amp; Aragon, J Int Soc Sports Nutr 2018;15:10</li>
-<li id="ref-175">Schoenfeld and Grgic, SAGE Open Med 2020;8:2050312120901559</li>
-<li id="ref-176">Schoenfeld BJ, et al. Med Sci Sports Exerc. 2019;51(1):94-103. PMID 30153194 <a class="doi" href="https://doi.org/10.1249/MSS.0000000000001764">doi:10.1249/MSS.0000000000001764</a></li>
-<li id="ref-177">Schoenfeld et al., J Strength Cond Res 2016;30:1805–12</li>
-<li id="ref-178">Schoenfeld et al., J Strength Cond Res 2017;31:3508–23</li>
-<li id="ref-179">B. J. Schoenfeld, J Strength Cond Res 2010;24:3497–506</li>
-<li id="ref-180">Schoenfeld, Ogborn and Krieger, J Sports Sci 2017;35:1073–82 (SOK). </li>
-<li id="ref-181">Schoenfeld, Ogborn and Krieger, Sports Med 2015;45:577–85 (SOK). </li>
-<li id="ref-182">Schoenfeld, Ogborn and Krieger, Sports Med 2016;46:1689–97 (SOK). </li>
-<li id="ref-183">Schwanbeck SR, et al. J Strength Cond Res. 2020;34(7):1851-1859. PMID 32358310 <a class="doi" href="https://doi.org/10.1519/JSC.0000000000003349">doi:10.1519/JSC.0000000000003349</a></li>
-<li id="ref-184">Seiler, Int J Sports Physiol Perform 2010;5:276–91</li>
-<li id="ref-185">Shattock &amp; Tipton, J Physiol 2012;590:3219–30</li>
-<li id="ref-186">Shcherbina et al., J Pers Med 2017;7:3</li>
-<li id="ref-187">Singer A, et al. Front Sports Act Living. 2024;6:1429789. PMID 39205815 <a class="doi" href="https://doi.org/10.3389/fspor.2024.1429789">doi:10.3389/fspor.2024.1429789</a></li>
-<li id="ref-188">Sinnott, Sky Telesc 1984;68:159</li>
-<li id="ref-189">S. Standring (ed.), Gray's Anatomy, 42nd ed., Elsevier 2020</li>
-<li id="ref-190">Steinberg, Bennett, Askew &amp; Tate, J Acad Nutr Diet 2015;115:511–518 (SBAT). </li>
-<li id="ref-191">Stratford et al., Physiother Can 1995;47(4):258–63</li>
-<li id="ref-192">Studenski et al., J Gerontol A Biol Sci Med Sci 2014;69:547–58</li>
-<li id="ref-193">Studenski et al., JAMA 2011;305:50–8</li>
-<li id="ref-194">Stöggl and Sperlich, Front Physiol 2014;5:33</li>
-<li id="ref-195">M. K. Sullivan, J. J. Dejulia and T. W. Worrell, "Effect of pelvic position and stretching method on hamstring muscle flexibility", Med Sci Sports Exerc 1992;24(12):1383–9</li>
-<li id="ref-196">Sánchez-Medina and González-Badillo, Med Sci Sports Exerc 2011;43:1725–34 (MGB). </li>
-<li id="ref-197">Sánchez-Moreno et al., Int J Sports Physiol Perform 2017;12:1378–84</li>
-<li id="ref-198">Tanaka et al., J Am Coll Cardiol 2001;37:153–6</li>
-<li id="ref-199">Tanaka, Monahan and Seals, J Am Coll Cardiol 2001;37:153–6 (TMS). </li>
-<li id="ref-200">Tanaka, Sports Med 2009;39:377–87</li>
-<li id="ref-201">Tanda, J Hum Sport Exerc 2011;6:511–20</li>
-<li id="ref-202">Tillaar &amp; Fimland, J Sports Sci 2011;29(5):533–538</li>
-<li id="ref-203">Tipton et al., Eur J Appl Physiol 2000;83:17–21</li>
-<li id="ref-204">Tipton et al., Exp Physiol 2017;102:1335–55</li>
-<li id="ref-205">Tipton, Clin Sci 1989;77:581–8</li>
-<li id="ref-206">Trexler, Smith-Ryan &amp; Norton, JISSN 2014;11:7 (TSRN). </li>
-<li id="ref-207">Urban et al., J Acad Nutr Diet 2016;116:590–598</li>
-<li id="ref-208">Urban et al., JAMA 2011;306:287–293</li>
-<li id="ref-209">van Diggelen &amp; Enge, ION GNSS+ 2015</li>
-<li id="ref-210">Vickers and Vertosick, BMC Sports Sci Med Rehabil 2016;8:26</li>
-<li id="ref-211">S. R. Ward, C. M. Eng, L. H. Smallwood and R. L. Lieber, Clin Orthop Relat Res 2009;467:1074–82</li>
-<li id="ref-212">Watson et al., Sleep 2015;38:843–4</li>
-<li id="ref-213">Weakley et al., Eur J Appl Physiol 2017;117:1877–89</li>
-<li id="ref-214">Weinsier et al., Am J Med 1995;98:115–7</li>
-<li id="ref-215">Westenhoefer, Stunkard &amp; Pudel, Int J Eat Disord 1999;26:53–64 (WSP). </li>
-<li id="ref-216">Westerterp, Nutr Metab 2004;1:5</li>
-<li id="ref-217">White et al., Obstet Gynecol Int 2011;2011:138451</li>
-<li id="ref-218">Whittaker &amp; Wu, J Steroid Biochem Mol Biol 2021;210:105878</li>
-<li id="ref-219">Wilding et al., N Engl J Med 2021;384:989–1002</li>
-<li id="ref-220">Wilson et al., J Strength Cond Res 2012;26:2293–307</li>
-<li id="ref-221">D. A. Winter, Biomechanics and Motor Control of Human Movement, 4th ed., Wiley 2009</li>
-<li id="ref-222">Wishnofsky, Am J Clin Nutr 1958;6:542–6</li>
-<li id="ref-223">Zourdos et al., J Strength Cond Res 2016;30:267–75</li>
+<li id="ref-95">I. Jeffreys, Warm-up and flexibility training, chapter 14 of the NSCA's Essentials of Strength Training and Conditioning, 4th ed., edited by G. G. Haff and N. T. Triplett, Human Kinetics 2016</li>
+<li id="ref-96">JMIR Mhealth Uhealth 2021;9(4):e22487</li>
+<li id="ref-97">M. A. Johnson et al., J Neurol Sci 1973;18:111–29</li>
+<li id="ref-98">Karvonen, Kentala and Mustala, Ann Med Exp Biol Fenn 1957;35:307–15 (KKM). </li>
+<li id="ref-99">Y. Kawakami, Y. Ichinose and T. Fukunaga, J Appl Physiol 1998;85:398–404</li>
+<li id="ref-100">Kay &amp; Blazevich, "Effect of acute static stretch on maximal muscle performance: a systematic review", Med Sci Sports Exerc 2012;44(1):154–164</li>
+<li id="ref-101">Keytel et al., J Sports Sci 2005;23:289–97</li>
+<li id="ref-102">Knapik, Reynolds and Harman, Mil Med 2004;169:45–56 (KRH). </li>
+<li id="ref-103">Kouri et al., Clin J Sport Med 1995;5:223–8</li>
+<li id="ref-104">Kreitzman et al., Am J Clin Nutr 1992</li>
+<li id="ref-105">Kubo, Ikebukuro and Yata, Eur J Appl Physiol 2019;119:1933–42 (KIY). </li>
+<li id="ref-106">Kukkonen-Harjula &amp; Kauppinen, Int J Circumpolar Health 2006;65:195–205 (KHK). </li>
+<li id="ref-107">Lally et al., Eur J Soc Psychol 2010;40:998–1009</li>
+<li id="ref-108">J. Langenderfer et al., Clin Biomech 2004;19:664–70</li>
+<li id="ref-109">Larsen S, et al. Front Physiol. 2025;16:1611468. PMID 40692697 <a class="doi" href="https://doi.org/10.3389/fphys.2025.1611468">doi:10.3389/fphys.2025.1611468</a></li>
+<li id="ref-110">Laukkanen et al., JAMA Intern Med 2015;175:542–8</li>
+<li id="ref-111">LeSuer et al., J Strength Cond Res 1997;11:211–3</li>
+<li id="ref-112">Lichtman et al., N Engl J Med 1992;327:1893–8</li>
+<li id="ref-113">R. L. Lieber and J. Fridén, Muscle Nerve 2000;23:1647–66</li>
+<li id="ref-114">Liu et al., NEJM 2022;386:1495–1504</li>
+<li id="ref-115">Lolli et al., Br J Sports Med 2019;53:921–2</li>
+<li id="ref-116">Londeree, Med Sci Sports Exerc 1997;29:837–43</li>
+<li id="ref-117">Lopez et al., Med Sci Sports Exerc 2021;53:1206–16</li>
+<li id="ref-118">Loucks &amp; Thuma, J Clin Endocrinol Metab 2003;88:297–311</li>
+<li id="ref-119">Lovelady et al., N Engl J Med 2000;342:449–53</li>
+<li id="ref-120">Lowe et al., JAMA Intern Med 2020;180:1491–9</li>
+<li id="ref-121">S. J. Lusk et al., J Strength Cond Res 2010;24:1895–900</li>
+<li id="ref-122">Martin et al., Am J Clin Nutr 2019;110:583–92</li>
+<li id="ref-123">S. McGill, Low Back Disorders, 3rd ed. (Human Kinetics 2016)</li>
+<li id="ref-124">McLester et al., J Clin Densitom 2020;23:443–450</li>
+<li id="ref-125">Merry et al., PLoS One 2019;14:e0219890</li>
+<li id="ref-126">Mifflin et al., Am J Clin Nutr 1990;51:241–7</li>
+<li id="ref-127">R. Mjølsnes et al., Scand J Med Sci Sports 2004;14:311–17</li>
+<li id="ref-128">Moritz, J Geodesy 2000;74:128–33</li>
+<li id="ref-129">Morton et al., Br J Sports Med 2018;52:376–84</li>
+<li id="ref-130">Morton, Fitz-Clarke &amp; Banister, J Appl Physiol 1990;69:1171–7 (MFCB). </li>
+<li id="ref-131">Morán-Navarro et al., J Strength Cond Res 2019;33:1496–504</li>
+<li id="ref-132">Mountjoy et al., Br J Sports Med 2023;57:1073–97</li>
+<li id="ref-133">Murphy &amp; Koehler, Scand J Med Sci Sports 2022;32:125–37</li>
+<li id="ref-134">Murphy et al., Prev Med 2007;44:377–85</li>
+<li id="ref-135">W. M. Murray, T. S. Buchanan and S. L. Delp, J Biomech 2000;33:943–52</li>
+<li id="ref-136">Müller &amp; Bosy-Westphal, Obesity 2013;21:218–28</li>
+<li id="ref-137">National Academies, Dietary Reference Intakes for Sodium and Potassium, 2019</li>
+<li id="ref-138">National Academies, DRIs for Energy, Carbohydrate, Fiber, Fat, Fatty Acids, Cholesterol, Protein, and Amino Acids (2002/2005)</li>
+<li id="ref-139">National Academies, DRIs for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline (1998)</li>
+<li id="ref-140">National Academies, DRIs for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc (2001)</li>
+<li id="ref-141">National Academies, DRIs for Vitamin C, Vitamin E, Selenium, and Carotenoids (2000)</li>
+<li id="ref-142">National Academies, DRIs for Water, Potassium, Sodium, Chloride, and Sulfate (2004)</li>
+<li id="ref-143">Neal et al., J Appl Physiol 2013;114:461–71</li>
+<li id="ref-144">Nedeltcheva et al., Ann Intern Med 2010;153:435–41</li>
+<li id="ref-145">D. A. Neumann, Kinesiology of the Musculoskeletal System, 3rd ed., Elsevier 2017</li>
+<li id="ref-146">Nielsen et al., J Orthop Sports Phys Ther 2014;44:739–47</li>
+<li id="ref-147">Nowitz &amp; Monahan, J Med Imaging Radiat Oncol 2018;62:179–82</li>
+<li id="ref-148">NSCA, Jeffreys 2016</li>
+<li id="ref-149">O'Driscoll et al., Br J Sports Med 2020;54:332–40</li>
+<li id="ref-150">Orange et al., J Strength Cond Res 2019;33:2398–408</li>
+<li id="ref-151">Orsama, Obes Facts 2014;7:36–47</li>
+<li id="ref-152">Ota et al., Gait Posture 2020;80:62–67</li>
+<li id="ref-153">Paluch et al., Lancet Public Health 2022;7:e219–28</li>
+<li id="ref-154">Pareja-Blanco et al., Scand J Med Sci Sports 2017;27:724–35</li>
+<li id="ref-155">Pelland JC, Remmert JF, Robinson ZP, Hinson SR, Zourdos MC (PRRHZ). Sports Med. 2026;56(2):481-505. PMID 41343037 <a class="doi" href="https://doi.org/10.1007/s40279-025-02344-w">doi:10.1007/s40279-025-02344-w</a></li>
+<li id="ref-156">Phys Ther Sci 2016;28(6):1795–1800</li>
+<li id="ref-157">Plotkin D, et al. PeerJ. 2022;10:e14142. PMID 36199287 <a class="doi" href="https://doi.org/10.7717/peerj.14142">doi:10.7717/peerj.14142</a></li>
+<li id="ref-158">Pontzer et al., Curr Biol 2016;26:410–7</li>
+<li id="ref-159">Racette, Obesity 2008;16:1826–30</li>
+<li id="ref-160">N. A. Ratamess et al., "Progression models in resistance training for healthy adults", Med Sci Sports Exerc 2009;41(3):687–708</li>
+<li id="ref-161">Reed and Pipe, Curr Opin Cardiol 2014;29:475–80</li>
+<li id="ref-162">Refalo et al., Sports Med 2023;53:649–65</li>
+<li id="ref-163">Refalo MC, et al. J Sports Sci. 2024;42(1):85-101. PMID 38393985 <a class="doi" href="https://doi.org/10.1080/02640414.2024.2321021">doi:10.1080/02640414.2024.2321021</a></li>
+<li id="ref-164">Reynolds et al., J Strength Cond Res 2006;20:584–92</li>
+<li id="ref-165">Riegel, American Scientist 1981;69:285–90</li>
+<li id="ref-166">Roberts et al., J Physiol 2015;593:4285–301</li>
+<li id="ref-167">Robinson et al., Sports Med 2024;54:2209–31</li>
+<li id="ref-168">Rodríguez-Rosell et al., J Strength Cond Res 2020;34:2537–47</li>
+<li id="ref-169">Rolls, Physiol Behav 2009;97:609–15</li>
+<li id="ref-170">Romero-Corral et al., Int J Obes 2008;32:959–66</li>
+<li id="ref-171">Rosenbaum &amp; Leibel, Int J Obes 2010;34:S47–55</li>
+<li id="ref-172">Rothman, Int J Obes 2008;32:S56–S59</li>
+<li id="ref-173">Roza &amp; Shizgal, Am J Clin Nutr 1984;40:168–82</li>
+<li id="ref-174">Sanghvi et al., Am J Clin Nutr 2015;102:353–8</li>
+<li id="ref-175">Sawka et al., Med Sci Sports Exerc 2007;39(2):377–90</li>
+<li id="ref-176">Schoenfeld &amp; Aragon, J Int Soc Sports Nutr 2018;15:10</li>
+<li id="ref-177">Schoenfeld and Grgic, SAGE Open Med 2020;8:2050312120901559</li>
+<li id="ref-178">Schoenfeld BJ, et al. Med Sci Sports Exerc. 2019;51(1):94-103. PMID 30153194 <a class="doi" href="https://doi.org/10.1249/MSS.0000000000001764">doi:10.1249/MSS.0000000000001764</a></li>
+<li id="ref-179">Schoenfeld et al., J Strength Cond Res 2016;30:1805–12</li>
+<li id="ref-180">Schoenfeld et al., J Strength Cond Res 2017;31:3508–23</li>
+<li id="ref-181">B. J. Schoenfeld, J Strength Cond Res 2010;24:3497–506</li>
+<li id="ref-182">Schoenfeld, Ogborn and Krieger, J Sports Sci 2017;35:1073–82 (SOK). </li>
+<li id="ref-183">Schoenfeld, Ogborn and Krieger, Sports Med 2015;45:577–85 (SOK). </li>
+<li id="ref-184">Schoenfeld, Ogborn and Krieger, Sports Med 2016;46:1689–97 (SOK). </li>
+<li id="ref-185">Schwanbeck SR, et al. J Strength Cond Res. 2020;34(7):1851-1859. PMID 32358310 <a class="doi" href="https://doi.org/10.1519/JSC.0000000000003349">doi:10.1519/JSC.0000000000003349</a></li>
+<li id="ref-186">Seiler, Int J Sports Physiol Perform 2010;5:276–91</li>
+<li id="ref-187">Shattock &amp; Tipton, J Physiol 2012;590:3219–30</li>
+<li id="ref-188">Shcherbina et al., J Pers Med 2017;7:3</li>
+<li id="ref-189">Singer A, et al. Front Sports Act Living. 2024;6:1429789. PMID 39205815 <a class="doi" href="https://doi.org/10.3389/fspor.2024.1429789">doi:10.3389/fspor.2024.1429789</a></li>
+<li id="ref-190">Sinnott, Sky Telesc 1984;68:159</li>
+<li id="ref-191">S. Standring (ed.), Gray's Anatomy, 42nd ed., Elsevier 2020</li>
+<li id="ref-192">Steinberg, Bennett, Askew &amp; Tate, J Acad Nutr Diet 2015;115:511–518 (SBAT). </li>
+<li id="ref-193">Stratford et al., Physiother Can 1995;47(4):258–63</li>
+<li id="ref-194">Studenski et al., J Gerontol A Biol Sci Med Sci 2014;69:547–58</li>
+<li id="ref-195">Studenski et al., JAMA 2011;305:50–8</li>
+<li id="ref-196">Stöggl and Sperlich, Front Physiol 2014;5:33</li>
+<li id="ref-197">M. K. Sullivan, J. J. Dejulia and T. W. Worrell, "Effect of pelvic position and stretching method on hamstring muscle flexibility", Med Sci Sports Exerc 1992;24(12):1383–9</li>
+<li id="ref-198">Sánchez-Medina and González-Badillo, Med Sci Sports Exerc 2011;43:1725–34 (MGB). </li>
+<li id="ref-199">Sánchez-Moreno et al., Int J Sports Physiol Perform 2017;12:1378–84</li>
+<li id="ref-200">Tanaka et al., J Am Coll Cardiol 2001;37:153–6</li>
+<li id="ref-201">Tanaka, Monahan and Seals, J Am Coll Cardiol 2001;37:153–6 (TMS). </li>
+<li id="ref-202">Tanaka, Sports Med 2009;39:377–87</li>
+<li id="ref-203">Tanda, J Hum Sport Exerc 2011;6:511–20</li>
+<li id="ref-204">Tillaar &amp; Fimland, J Sports Sci 2011;29(5):533–538</li>
+<li id="ref-205">Tipton et al., Eur J Appl Physiol 2000;83:17–21</li>
+<li id="ref-206">Tipton et al., Exp Physiol 2017;102:1335–55</li>
+<li id="ref-207">Tipton, Clin Sci 1989;77:581–8</li>
+<li id="ref-208">Trexler, Smith-Ryan &amp; Norton, JISSN 2014;11:7 (TSRN). </li>
+<li id="ref-209">Urban et al., J Acad Nutr Diet 2016;116:590–598</li>
+<li id="ref-210">Urban et al., JAMA 2011;306:287–293</li>
+<li id="ref-211">van Diggelen &amp; Enge, ION GNSS+ 2015</li>
+<li id="ref-212">Vickers and Vertosick, BMC Sports Sci Med Rehabil 2016;8:26</li>
+<li id="ref-213">S. R. Ward, C. M. Eng, L. H. Smallwood and R. L. Lieber, Clin Orthop Relat Res 2009;467:1074–82</li>
+<li id="ref-214">Watson et al., Sleep 2015;38:843–4</li>
+<li id="ref-215">Weakley et al., Eur J Appl Physiol 2017;117:1877–89</li>
+<li id="ref-216">Weinsier et al., Am J Med 1995;98:115–7</li>
+<li id="ref-217">Westenhoefer, Stunkard &amp; Pudel, Int J Eat Disord 1999;26:53–64 (WSP). </li>
+<li id="ref-218">Westerterp, Nutr Metab 2004;1:5</li>
+<li id="ref-219">White et al., Obstet Gynecol Int 2011;2011:138451</li>
+<li id="ref-220">Whittaker &amp; Wu, J Steroid Biochem Mol Biol 2021;210:105878</li>
+<li id="ref-221">Wilding et al., N Engl J Med 2021;384:989–1002</li>
+<li id="ref-222">Wilson et al., J Strength Cond Res 2012;26:2293–307</li>
+<li id="ref-223">D. A. Winter, Biomechanics and Motor Control of Human Movement, 4th ed., Wiley 2009</li>
+<li id="ref-224">Wishnofsky, Am J Clin Nutr 1958;6:542–6</li>
+<li id="ref-225">Zourdos et al., J Strength Cond Res 2016;30:267–75</li>
 <li>J Phys Ther Sci 2016;28(6 <span class="muted">(author named in the text)</span></li>
 </ol>
 <footer>Generated from Recomp's Docs/Methods.md. This page loads nothing from other sites: no fonts, scripts or trackers. Questions: info@casuallyamused.com</footer>
