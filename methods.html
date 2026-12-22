@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Every number Recomp works out: the formula, the data it uses, the published source and its limits.">
-<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:d408b0fee6bd24981e3804c8e63cc45ab09b96e6c8d9f92bae4a2e6a35aa2f45">
+<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:9e781f50391038b9ce7af0ff399e9e77acc7703ef7e01e062330b5aec0f407bb">
 <title>Recomp: methods and sources</title>
 <style>:root{color-scheme:light dark;--fg:#1c1c1e;--muted:#6c6c70;--bg:#fff;--card:#f2f2f7;--line:#d1d1d6;--accent:#1f8a5b}
 @media (prefers-color-scheme:dark){:root{--fg:#f2f2f7;--muted:#a1a1a6;--bg:#000;--card:#1c1c1e;--line:#38383a;--accent:#3ccf8e}}
@@ -511,7 +511,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>Lower-intensity cardio</strong> (walking, hiking, elliptical, stairs, cycling, rowing, swimming and the like; <code>TrainWeek.cardioActivities</code>) counts with at least 10 minutes in zone 2 or higher. Zone 2 starts at 60% of your heart-rate reserve (Karvonen et al., Ann Med Exp Biol Fenn 1957;35:307–15), with max heart rate from <a class="cite" href="#ref-194">Tanaka 2001</a> (208 − 0.7 × age) and resting heart rate from your 4-week average (<code>RecompEngine.zoneBounds</code>). The minutes are the workout's own, binned on this device at import from the heart-rate samples HealthKit gives for it; a measured max or lactate-threshold heart rate set for Activities doesn't change them (they use the same age-based reserve zones as the week's zone minutes). ACSM classes 40–59% of reserve as moderate and 60% or more as vigorous (Garber et al., Med Sci Sports Exerc 2011;43:1334–59), so zone 2+ is at least vigorous on ACSM's scale and a typical brisk walk may not count.
 </li>
-<li><strong>Lower-intensity cardio without heart rate</strong> (no watch) falls back: a walk under 10 minutes doesn't count; any other such workout does.
+<li><strong>Lower-intensity cardio without heart rate</strong> (no watch) falls back to duration: it counts at 10 minutes or more, walks, rides and swims alike, so a workout never counts more easily without heart rate than with it.
 </li>
 <li>The 10 minutes is a Recomp design choice: the US Physical Activity Guidelines (2nd edition, 2018) and ACSM's current guidance count bouts of any length, dropping the earlier 10-minute bout rule. HealthKit has no reliable flag for a workout recorded in passing (<code>HKMetadataKeyWasUserEntered</code> marks typed-in entries, and a walk Apple Watch detected is saved like any other once confirmed), so heart rate is the signal used for the easier types.
 </li>
