@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Every number Recomp works out: the formula, the data it uses, the published source and its limits.">
-<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:28dd514a9cf975661a2d450771d0ba411f8b15a5f988df48a3953d155f0f1f45">
+<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:15af3e3ea70adb3e424a4384f7ec865b7524909f5c7fe49e35064e7caf1a5aff">
 <title>Recomp: methods and sources</title>
 <style>:root{color-scheme:light dark;--fg:#1c1c1e;--muted:#6c6c70;--bg:#fff;--card:#f2f2f7;--line:#d1d1d6;--accent:#1f8a5b}
 @media (prefers-color-scheme:dark){:root{--fg:#f2f2f7;--muted:#a1a1a6;--bg:#000;--card:#1c1c1e;--line:#38383a;--accent:#3ccf8e}}
@@ -960,7 +960,9 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 </li>
 <li><strong>About the same (design judgment):</strong> changes smaller than a metric's day-to-day noise are called "about the same": 75 kcal a day, 5 g of protein or carbs, 3 g of fat, 500 steps, 15 minutes of sleep, 3 ms HRV, 1 bpm resting heart rate, 0.5 lb weight (daily water swings are 1–2% of weight; "Your data" above), 0.5 points of body fat, 1 lb lean mass, 0.1 BMI, 8 fl oz water, 2 hard sets, 5 readiness points, 5% of a nutrient's goal or limit.
 </li>
-<li><strong>Your story's opening line (<code>BodyStory.trendLine</code>):</strong> the change in the smoothed trend weight from your first weigh-in to your latest, the window the change is measured over. Under 14 days it's said in days, from 14 in whole weeks; "over the last" when the latest weigh-in is today, otherwise "up to your latest weigh-in". A change under the 0.5 lb weight noise above reads "about the same". Fat and lean come from scans, a different window, so they're in the "What it was made of" chapter, not this line. The body-system tiles under it name their own window, first scan to latest, with the first scan's date. When lean mass is down, the Muscle tile notes that lean mass includes water and glycogen, which drop early in a deficit (about 3 g of water is stored with each gram of glycogen; Kreitzman et al., Am J Clin Nutr 1992), so lean can dip while muscle holds.
+<li><strong>Your story's opening line (<code>BodyStory.trendLine</code>):</strong> the change in the smoothed trend weight from your first weigh-in to your latest, the window the change is measured over. Under 14 days it's said in days, from 14 in whole weeks; "over the last" when the latest weigh-in is today, otherwise "up to your latest weigh-in". A change under the 0.5 lb weight noise above reads "about the same". Fat and lean come from scans, a different window, so they're in the "What it was made of" chapter, not this line. The body-system tiles under it name their own window, first scan to latest, with the first scan's date. When lean mass is down, the Muscle tile (one line, <span class="formula">"Lean −0.5 lb · muscle +0.2 lb/mo"</span>; tap for the window) notes that lean mass includes water and glycogen, which drop early in a deficit (about 3 g of water is stored with each gram of glycogen; Kreitzman et al., Am J Clin Nutr 1992), so lean can dip while muscle holds.
+</li>
+<li><strong>Where a chart opens (<code>ChartRange.initial</code>):</strong> the shortest range the account can use that holds at least two points of the chart's main series, else All; daily charts open at a month. Your pick stays when you come back to the card.
 </li>
 <li><strong>A chart range with too few points:</strong> Pip says "One point so far" only when the whole history is one point; otherwise it says the range is too short to show a change.
 </li>
