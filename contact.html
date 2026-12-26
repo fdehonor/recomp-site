@@ -1,18 +1,22 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Contact Recomp</title></head><body><main>
 <header><a class="brand" href="./">Recomp</a><nav><a href="./">Support</a><a href="privacy">Privacy</a><a href="contact" aria-current="page">Contact</a></nav></header>
 <h1>Contact Recomp</h1>
-<p>Ask for help, ask about privacy, or report content. We act on reports within 24 hours.</p>
+<p>Ask for help, ask about privacy, report content or appeal a decision. We reply within 24 hours.</p>
 <p>To report something in the app, use its Report button.</p>
 <form id="contact" method="post" action="/api/contact">
 <label>Topic
 <select name="topic" required>
 <option value="help">Help with the app</option>
+<option value="urgent">Urgent report</option>
 <option value="report">Report content</option>
+<option value="appeal">Appeal a decision</option>
 <option value="privacy">Privacy or deleting data</option>
 <option value="other">Something else</option>
 </select></label>
 <label>Message<textarea name="message" required maxlength="2000" rows="7"></textarea></label>
 <p class="note">Don't include health, password or payment details.</p>
+<label>Reference code (optional)<input name="ref" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ref 7K3Q"></label>
+<p class="note">If the app showed you a code, like Ref 7K3Q, add it so we can find the item.</p>
 <label>Name (optional)<input name="name" maxlength="100" autocomplete="name"></label>
 <label>Email, for a reply (optional)<input name="email" type="email" maxlength="200" autocomplete="email"></label>
 <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
