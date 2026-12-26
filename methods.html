@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Every number Recomp works out: the formula, the data it uses, the published source and its limits.">
-<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:4e1ba4891ab45462d7bf8807a60dc22214d487b3a78738f5db404511346297e8">
+<meta name="generator" content="Scripts/build-methods-page.py from Docs/Methods.md sha256:1e39646781d362b8cc08b79b55bb434c53e36148faf63be534c92feb5228643f">
 <title>Recomp: methods and sources</title>
 <style>:root{color-scheme:light dark;--fg:#1c1c1e;--muted:#6c6c70;--bg:#fff;--card:#f2f2f7;--line:#d1d1d6;--accent:#1f8a5b}
 @media (prefers-color-scheme:dark){:root{--fg:#f2f2f7;--muted:#a1a1a6;--bg:#000;--card:#1c1c1e;--line:#38383a;--accent:#3ccf8e}}
@@ -107,6 +107,7 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li class="l2"><a href="#exercise-demo-review">Exercise demo review</a></li>
 <li class="l2"><a href="#group-classes-classes-swift-classstore-swift">Group classes</a></li>
 <li class="l2"><a href="#rep-tracking-on-apple-watch-wristreps-swift-wriststimulus-sw">Rep tracking on Apple Watch</a></li>
+<li class="l2"><a href="#word-lists-for-content-checks-feedfilter-swift-server-recomp">Word lists for content checks</a></li>
 <li class="l2"><a href="#references">References</a></li></ol></nav>
 
 <h2 id="1-daily-burn">1. Daily burn</h2>
@@ -1652,6 +1653,11 @@ footer{margin-top:56px;color:var(--muted);font-size:14px}
 <li><strong>Heart-rate recovery:</strong> the fall in heart rate from the end of a set to 60 s into the rest (or to the next set if sooner). Shown as measured, not interpreted. The heart rate is Apple Health's, so it stays on the iPhone that received the set: it isn't in the iCloud copy, the main data file (which device backups include) or an export (<code>SetHeartRate</code>, Shared/Core/DeviceOnlyData.swift).
 </li>
 <li><strong>Logging sets on the watch (<code>WatchSetLog.swift</code>, <code>Watch/StrengthLogWatch.swift</code>):</strong> weight on the Digital Crown in the equipment's step (barbell 2.5 kg / 5 lb, a pair of the smallest common plates; dumbbell 2 kg / 5 lb; machine and cable stacks 5 kg / 10 lb; kettlebell 4 kg / 10 lb; design choices from common kit, since stacks vary). Prefilled from your last set of the exercise in this workout, else the plan's suggestion (built from last time); reps from the watch's count when it has one, marked so you check them. Each confirmed set goes to the iPhone at once, queued on the watch while the phone is away; request ids per set version stop repeats, and the phone merges by set id, so retries, edits and the whole session sent at the end never double a set. Rest: the routine's rest, else the planner's for the exercise (Hypertrophy.prescription), else 2 minutes; a tap when it's over. Tests: <code>WatchSetLogTests</code>.
+</li>
+</ul>
+<h2 id="word-lists-for-content-checks-feedfilter-swift-server-recomp">Word lists for content checks (<code>FeedFilter.swift</code>, <code>Server/recomp-pay/src/blocklist-en.js</code>)</h2>
+<ul>
+<li><strong>Credit:</strong> the blocked-word and explicit-sexual-term lists used to check captions, reviews and replies are a curated, modified subset of the "List of Dirty, Naughty, Obscene, and Otherwise Bad Words" (English) by Shutterstock and contributors (<a href="https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words">github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words</a>, commit 5faf2ba), licensed CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0">creativecommons.org/licenses/by/4.0</a>). Changes: only slurs and harassment terms, and only explicit sexual terms, are kept, plus Recomp's own short lists; general profanity and anatomy, medical and fitness words are left out, and words are matched whole.
 </li>
 </ul>
 <h2 id="references">References</h2>
